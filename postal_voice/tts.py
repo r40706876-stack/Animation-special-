@@ -102,6 +102,9 @@ def tts_model(text, voice, style, model):
                             return a
                     last = "audio nahi"; continue
                 last = f"{r.status_code} {r.text[:160]}"
+                if r.status_code == 429:  # kaun sa kota, kitna: saaf likho
+                    q = re.findall(r'"(?:quotaId|quotaValue|quotaMetric)":\s*"([^"]+)"', r.text)
+                    print("   429:", k[-4:], model, q[:6], flush=True)
                 if r.status_code in (400, 404) and "interactions" not in url:
                     continue  # doosra roop try
                 if r.status_code == 429 and "day" not in r.text.lower():
