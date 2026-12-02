@@ -37,19 +37,20 @@ def wanted(subject):
     return bool(re.search(r"result|merit|marks|successful|selected", s))
 
 
+JS = """() => [...document.querySelectorAll('tr')].map(tr => {
+  const a = tr.querySelector("a[href*='pdfbind'], a[href*='id=']");
+  return a ? {href: a.getAttribute('href') || '', txt: tr.innerText.replace(/\\s+/g, ' ').trim()} : null;
+}).filter(Boolean)"""
+
+
 def rows_on_page(page):
     rows = []
-    for tr in page.query_selector_all("tr"):
-        a = tr.query_selector("a[href*='pdfbind'], a[href*='id=']")
-        txt = " ".join(tr.inner_text().split())
-        if not a or len(txt) < 30:
+    for x in page.evaluate(JS):
+        m = re.search(r"id=(\d+)", x["href"])
+        if not m or len(x["txt"]) < 30:
             continue
-        href = a.get_attribute("href") or ""
-        m = re.search(r"id=(\d+)", href)
-        if not m:
-            continue
-        d = re.search(r"\d{2}/\d{2}/\d{4}", txt)
-        rows.append({"id": int(m.group(1)), "date": d.group(0) if d else "", "subject": txt})
+        d = re.search(r"\d{2}/\d{2}/\d{4}", x["txt"])
+        rows.append({"id": int(m.group(1)), "date": d.group(0) if d else "", "subject": x["txt"]})
     return rows
 
 
@@ -79,8 +80,18 @@ def main():
             if not nxt:
                 print("aage page nahi mila, ruk gaye")
                 break
-            nxt.click()
+            first = rows_on_page(page)[0]["id"] if rows_on_page(page) else None
+            try:
+                with page.expect_navigation(timeout=120000):
+                    nxt.click()
+            except Exception:
+                page.wait_for_timeout(5000)
             page.wait_for_load_state("networkidle", timeout=120000)
+            for _ in range(20):  # naya page sach mein aaya?
+                now = rows_on_page(page)
+                if now and now[0]["id"] != first:
+                    break
+                page.wait_for_timeout(1000)
         b.close()
     json.dump(found, open(os.path.join(OUT, "listing.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for r in found:
