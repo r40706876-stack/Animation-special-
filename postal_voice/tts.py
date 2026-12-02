@@ -45,8 +45,36 @@ def to_pcm(b64, mime):
     return pcm
 
 
+_models = []
+DEAD_MODEL = set()  # (key, model) jinka aaj ka kota khatam
+
+
+def models():
+    if not _models:
+        names = []
+        try:
+            r = requests.get(f"{BASE}/models", params={"key": KEYS[0], "pageSize": 200}, timeout=30)
+            names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+                     if "tts" in m["name"].lower() and "3.8" in m["name"]]
+        except Exception as e:
+            print("model list nahi mili:", type(e).__name__)
+        _models.extend(dict.fromkeys([cfg["model"]] + names))
+        print("models:", _models, flush=True)
+    return _models
+
+
 def tts(text, voice, style):
-    model = cfg["model"]
+    for model in models():
+        if all((k, model) in DEAD_MODEL for k in KEYS):
+            continue
+        try:
+            return tts_model(text, voice, style, model)
+        except RuntimeError as e:
+            print(" ", model, "->", str(e)[:120], flush=True)
+    raise RuntimeError("sab model ka kota khatam")
+
+
+def tts_model(text, voice, style, model):
     bodies = [
         (f"{BASE}/models/{model}:generateContent",
          {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}],
@@ -59,7 +87,7 @@ def tts(text, voice, style):
     last = ""
     for rnd in range(5):
         for k in KEYS:
-            if k in DEAD:
+            if (k, model) in DEAD_MODEL:
                 continue
             for url, body in bodies:
                 try:
@@ -79,9 +107,9 @@ def tts(text, voice, style):
                 if r.status_code == 429 and "day" not in r.text.lower():
                     break  # minute limit: agli key
                 if r.status_code in (429, 401, 403):
-                    DEAD.add(k)
+                    DEAD_MODEL.add((k, model))
                 break
-        if all(k in DEAD for k in KEYS):
+        if all((k, model) in DEAD_MODEL for k in KEYS):
             break
         print("  minute limit, 65s ruko", flush=True)
         time.sleep(65)
@@ -93,19 +121,67 @@ def trim(a):
     return a[max(0, idx[0] - 600):idx[-1] + 1400] if idx.size else a
 
 
+def split_by_silence(a, n):
+    """Ek lambi awaaz ko n hisson mein kaato, sabse lambe thehraav par (Bakra News wala tareeka)."""
+    if n == 1:
+        return [a]
+    hop = SR // 100
+    e = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)])
+    quiet = e < max(.01, e.max() * .04)
+    gaps, s0 = [], None
+    for k, q in enumerate(quiet):
+        if q and s0 is None:
+            s0 = k
+        if not q and s0 is not None:
+            if k - s0 >= 18:
+                gaps.append((k - s0, (s0 + k) // 2))
+            s0 = None
+    if len(gaps) < n - 1:
+        raise ValueError(f"{n - 1} thehraav chahiye, mile {len(gaps)}")
+    cuts = sorted(c for _, c in sorted(gaps, reverse=True)[:n - 1])
+    pts = [0] + [c * hop for c in cuts] + [len(a)]
+    return [a[pts[k]:pts[k + 1]] for k in range(n)]
+
+
+def save(i, a):
+    with wave.open(str(out / f"voice{i}.wav"), "wb") as w:
+        w.setparams((1, 2, SR, 0, "NONE", "x")); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
+
+
 old = json.loads((cache / "lines.json").read_text()) if cache and (cache / "lines.json").exists() else []
-done = [None] * len(cfg["lines"])  # lines.json: sirf bani hui line (adhoora run bhi cache banta hai)
+done = [None] * len(cfg["lines"])  # lines.json: sirf bani hui line
+todo = {}
 for i, (who, mood, text) in enumerate(cfg["lines"]):
-    dst = out / f"voice{i}.wav"
     hit = next((j for j, r in enumerate(old) if r == [who, mood, text] and (cache / f"voice{j}.wav").exists()), None)
     if hit is not None:
-        dst.write_bytes((cache / f"voice{hit}.wav").read_bytes()); print("reuse", i)
-        done[i] = [who, mood, text]; (out / "lines.json").write_text(json.dumps(done, ensure_ascii=False, indent=1)); continue
-    style = cfg["styles"][who] + cfg.get("moods", {}).get(mood, "")
-    a = trim(tts(text, cfg["voices"][who], style))
-    with wave.open(str(dst), "wb") as w:
-        w.setparams((1, 2, SR, 0, "NONE", "x")); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
-    print("line", i, who, mood, round(len(a) / SR, 2), "sec", flush=True)
-    done[i] = [who, mood, text]
+        (out / f"voice{i}.wav").write_bytes((cache / f"voice{hit}.wav").read_bytes()); print("reuse", i)
+        done[i] = [who, mood, text]
+    else:
+        todo.setdefault(who, []).append(i)
+(out / "lines.json").write_text(json.dumps(done, ensure_ascii=False, indent=1))
+
+for who, idx in todo.items():
+    rows = [cfg["lines"][i] for i in idx]
+    style = cfg["styles"][who]
+    if len(idx) > 1:
+        style += (" Speak these lines in order, with a full one-second pause after each line. Mood per line: "
+                  + "; ".join(f"{k + 1}) {cfg.get('moods', {}).get(r[1], 'natural').strip()}" for k, r in enumerate(rows))
+                  + ". Say the written words exactly, nothing added or dropped.")
+    else:
+        style += cfg.get("moods", {}).get(rows[0][1], "")
+    a = tts("\n\n".join(r[2] for r in rows) + "\n", cfg["voices"][who], style)
+    print(who, len(idx), "lines ek call mein:", round(len(a) / SR, 2), "sec", flush=True)
+    try:
+        parts = split_by_silence(a, len(idx))
+        for r, p in zip(rows, parts):
+            exp = len(r[2]) * .06
+            if not (.3 * exp < len(p) / SR < 3 * exp):
+                raise ValueError("hisse ki lambai gadbad")
+    except ValueError as e:  # kaatna theek na baithe: poori awaaz bhi rakh lo, tab line-line
+        save(100 + idx[0], a)
+        print(" ", who, "kaat nahi paaye:", e, "- line-line bana rahe", flush=True)
+        parts = [trim(tts(r[2], cfg["voices"][who], cfg["styles"][who] + cfg.get("moods", {}).get(r[1], ""))) for r in rows]
+    for i, r, p in zip(idx, rows, parts):
+        save(i, trim(p)); done[i] = r
+        print("line", i, who, r[1], round(len(trim(p)) / SR, 2), "sec", flush=True)
     (out / "lines.json").write_text(json.dumps(done, ensure_ascii=False, indent=1))
-    time.sleep(22)  # free TTS: minute ki limit se bachne ke liye thoda ruko
