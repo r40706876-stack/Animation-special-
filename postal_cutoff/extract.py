@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 PDFS = "/tmp/postal_pdfs"
 KEYS = list(dict.fromkeys(k for k in re.split(r"[,\s]+", os.environ.get("GEMINI_API_KEYS", "") + "," + os.environ.get("GEMINI_API_KEY", "")) if k))
-MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash,gemini-3-flash-preview,gemini-2.5-flash,gemini-2.5-pro,gemini-2.5-flash-lite").split(",") if m]
+MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-3.5-flash,gemini-3-flash-preview,gemini-2.5-flash,gemini-2.5-pro").split(",") if m]
 TARGETS = [c.strip() for c in os.environ.get("TARGET_CIRCLES", "UP,Bihar,MP,Rajasthan,Maharashtra").split(",") if c.strip()]
 DEAD = set()
 PDF_URL = "https://utilities.cept.gov.in/dop/pdfbind.ashx?id={}"
@@ -46,10 +46,12 @@ def call(parts):
                 if r.status_code in (429, 404, 403, 400):
                     DEAD.add((k, m)); break
                 time.sleep(10)
+    if all((k, m) in DEAD for k in KEYS for m in MODELS):
+        raise RuntimeError("HTTP 429 sab keys/models ki aaj ki limit khatam. " + last)
     raise RuntimeError("Gemini fail: " + last)
 
 
-def img_part(doc, i, dpi=130):
+def img_part(doc, i, dpi=115):
     path = f"/tmp/pg_{i}.png"
     doc[i].render(scale=dpi / 72).to_pil().save(path)
     return {"inline_data": {"mime_type": "image/png", "data": base64.b64encode(open(path, "rb").read()).decode()}}
@@ -194,7 +196,8 @@ def main():
                        if re.search(rx, str(info.get("circle", "")), re.I)), str(info.get("circle", "")))
         print(i, circle, info, flush=True)
         d = {"id": i, "url": PDF_URL.format(i), "circle": circle, "pages": len(doc), "info": info, "rows": []}
-        if circle in TARGETS and info.get("doc") in ("selection_list", "all_marks") and str(info.get("vacancy_year")) == "2026":
+        # sirf asli chayan suchi padho (sab ke ank wali list mein chayan likha nahi hota - quota barbaad)
+        if circle in TARGETS and info.get("doc") == "selection_list" and str(info.get("vacancy_year")) == "2026" and info.get("candidates") in ("GDS", "mixed"):
             try:
                 d["rows"] = read_rows(doc, info)
             except RuntimeError as e:

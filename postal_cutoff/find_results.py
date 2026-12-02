@@ -34,10 +34,12 @@ def wanted(subject):
         return False
     if not re.search(r"mts|multi.?tasking|postman|mail\s*guard", s):
         return False
+    if re.search(r"pa\s*/\s*sa|lgo|postal assistant|sorting assistant|/20(1\d|2[0-5])\b|exam/20(1\d|2[0-5])|20(1\d|2[0-5])\s*\(", s):
+        return False  # PA/SA ya purane saal ka
     return bool(re.search(r"result|merit|marks|successful|selected", s))
 
 
-JS = """() => [...document.querySelectorAll('tr')].map(tr => {
+JS = """() => [...document.querySelectorAll('tr')].filter(tr => !tr.querySelector('tr')).map(tr => {
   const a = tr.querySelector("a[href*='pdfbind'], a[href*='id=']");
   return a ? {href: a.getAttribute('href') || '', txt: tr.innerText.replace(/\\s+/g, ' ').trim()} : null;
 }).filter(Boolean)"""
