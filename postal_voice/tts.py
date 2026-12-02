@@ -57,7 +57,7 @@ def tts(text, voice, style):
           "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]}}),
     ]
     last = ""
-    for rnd in range(3):
+    for rnd in range(5):
         for k in KEYS:
             if k in DEAD:
                 continue
@@ -83,7 +83,8 @@ def tts(text, voice, style):
                 break
         if all(k in DEAD for k in KEYS):
             break
-        time.sleep(30)
+        print("  minute limit, 65s ruko", flush=True)
+        time.sleep(65)
     raise RuntimeError("TTS fail: " + last)
 
 
@@ -93,14 +94,18 @@ def trim(a):
 
 
 old = json.loads((cache / "lines.json").read_text()) if cache and (cache / "lines.json").exists() else []
+done = [None] * len(cfg["lines"])  # lines.json: sirf bani hui line (adhoora run bhi cache banta hai)
 for i, (who, mood, text) in enumerate(cfg["lines"]):
     dst = out / f"voice{i}.wav"
     hit = next((j for j, r in enumerate(old) if r == [who, mood, text] and (cache / f"voice{j}.wav").exists()), None)
     if hit is not None:
-        dst.write_bytes((cache / f"voice{hit}.wav").read_bytes()); print("reuse", i); continue
+        dst.write_bytes((cache / f"voice{hit}.wav").read_bytes()); print("reuse", i)
+        done[i] = [who, mood, text]; (out / "lines.json").write_text(json.dumps(done, ensure_ascii=False, indent=1)); continue
     style = cfg["styles"][who] + cfg.get("moods", {}).get(mood, "")
     a = trim(tts(text, cfg["voices"][who], style))
     with wave.open(str(dst), "wb") as w:
         w.setparams((1, 2, SR, 0, "NONE", "x")); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
     print("line", i, who, mood, round(len(a) / SR, 2), "sec", flush=True)
-(out / "lines.json").write_text(json.dumps(cfg["lines"], ensure_ascii=False, indent=1))
+    done[i] = [who, mood, text]
+    (out / "lines.json").write_text(json.dumps(done, ensure_ascii=False, indent=1))
+    time.sleep(22)  # free TTS: minute ki limit se bachne ke liye thoda ruko
