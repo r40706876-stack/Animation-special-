@@ -1,0 +1,40 @@
+name: Postal Edge voice (Golu + Bhaiya, Gemini TTS)
+# Sirf haath se. Har line ki awaaz -> branch (config ka out_branch). Pehle se bani line dobara nahi banti.
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Kaun si script"
+        default: "postal_voice/naye_niyam.json"
+permissions:
+  contents: write
+concurrency:
+  group: postal-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEYS: "${{ secrets.GEMINI_KEY_2 }},${{ secrets.GEMINI_KEY_3 }},${{ secrets.GEMINI_KEY_4 }},${{ secrets.GEMINI_KEY_5 }},${{ secrets.GEMINI_API_KEY_PDF }},${{ secrets.GEMINI_API_KEY }}"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: postal_voice
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests numpy
+      - name: Pichli awaaz (cache)
+        run: |
+          B=$(python -c "import json;print(json.load(open('${{ inputs.config }}'))['out_branch'])")
+          echo "B=$B" >> $GITHUB_ENV
+          git fetch -q --depth 1 origin "$B" && mkdir -p /tmp/cache && git --work-tree=/tmp/cache checkout FETCH_HEAD -- . && ls /tmp/cache || echo "cache nahi"
+      - name: Awaaz banao
+        run: python -u postal_voice/tts.py "${{ inputs.config }}" /tmp/voice /tmp/cache
+      - name: Branch par rakho
+        if: always()
+        run: |
+          [ -d /tmp/voice ] || exit 0
+          cd /tmp/voice && git init -q && git checkout -q -b "$B" && git add . && git -c user.name=bot -c user.email=bot@x commit -qm "voice (run ${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"

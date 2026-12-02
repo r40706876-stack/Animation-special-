@@ -1,0 +1,26 @@
+{
+ "out_branch": "postal-voice-naye-niyam",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {"golu": "hi-in-assistant-10", "bhaiya": "hi-in-concierge-10"},
+ "styles": {
+  "golu": "A youthful Hindi boy character in a short animation. Light higher register, natural, clear. Avoid a cartoon squeak.",
+  "bhaiya": "Warm adult male Hindi postman, a calm senior speaking to a youngster. Natural conversation, slightly brisk, clear. Avoid announcer delivery."
+ },
+ "lines": [
+  ["golu", "sad", "सिर्फ़ दो नंबर से रह गया! काश... नए नियम भी पढ़ लिए होते।"],
+  ["golu", "low", "पुरानी नोट्स से पढ़ा, पेपर में नया नियम आ गया।"],
+  ["bhaiya", "", "जैसे पत्र, पहले दो किलो तक, अब सिर्फ़ पाँच सौ ग्राम। और ये अकेला नहीं बदला..."],
+  ["bhaiya", "", "पिछले दो साल में ऐसे कई नियम बदले हैं। सिर्फ़ पुराना पढ़ा, तो यहीं नंबर कटते हैं।"],
+  ["bhaiya", "", "सच बताओ, आप अभी पुरानी नोट्स से पढ़ रहे हो या नई से? कमेंट में एक शब्द लिखो।"],
+  ["golu", "confused", "पर एग्ज़ाम में तो दोनों पूछे जाते हैं! दिमाग में सब मिक्स हो जाता है।"],
+  ["bhaiya", "", "इसलिए पोस्टल एज में रटवाते नहीं। हर नियम चित्र से, पुराना और नया आमने-सामने। और चित्र से देखा हुआ, रटे हुए से ज़्यादा देर याद रहता है।"],
+  ["golu", "happy", "दो हज़ार सत्ताईस में ये दो नंबर नहीं जाएँगे!"],
+  ["bhaiya", "", "अगली वीडियो में: एम टी एस चुनें या पोस्टमैन? अभी फॉलो करो।"]
+ ],
+ "moods": {
+  "sad": " Heartbroken and quietly upset, like someone who just missed selection by two marks; a soft sigh before kaash.",
+  "low": " Disappointed, lower energy, honest.",
+  "confused": " Frustrated and confused, a little exasperated.",
+  "happy": " Hopeful and determined, bright energy."
+ }
+}
