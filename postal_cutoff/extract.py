@@ -79,7 +79,8 @@ Do NOT write any names or roll numbers. For each row return:
  "marks": the marks number used for merit (the total/merit column as described: {basis}),
  "max": maximum of that marks column if printed else null,
  "pct": percentage column value if printed else null,
- "status": "selected" if this row is a selected/successful candidate, "not_selected" if the table says not selected/failed/absent, else "unknown"}}
+ "status": "selected" ONLY if this candidate was actually selected/recommended/allotted a real division or unit (if the table has a 'Unit Allotted' / 'Division allotted' column, it must name a real unit). "not_selected" if not selected, not qualified, absent, or remark like 'Non availability of vacancy' / no unit allotted. "unknown" if the row is blacked out / redacted or unreadable.}}
+If a row's marks cell is blacked out or unreadable, set "marks": null and "status": "unknown".
 Return {{"rows": [...]}}. Use exactly what is printed; if a cell is unreadable use null. Skip vacancy tables (they have no candidate)."""
 
 
@@ -126,7 +127,12 @@ def summarize(docs):
             m = num(r.get("marks"))
             if m is None:
                 continue
+            if r.get("status") != "selected":
+                continue
             cat = (r.get("sel_cat") or r.get("own_cat") or "?").upper().strip()
+            if re.search(r"PH|PWD|OH|VH|HH", cat):
+                r["pwbd"] = True
+            cat = re.sub(r"[-\s(]*(PH|PWD|OH|VH|HH|\d).*$", "", cat).strip() or cat  # UR-01 -> UR
             key = (d["circle"], r.get("post") or "?", cat)
             g = groups.setdefault(key, {"circle": d["circle"], "post": key[1], "cat": cat, "n": 0, "max": None, "min": None,
                                         "min_pwbd_incl": None, "max_marks": num(r.get("max")) or num(info.get("max_marks")),
