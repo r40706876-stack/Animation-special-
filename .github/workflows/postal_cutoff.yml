@@ -1,0 +1,70 @@
+name: Postal Edge - GDS cutoff 2026 (official result PDFs)
+# India Post ke aadhikarik result PDF se: har circle + varg ka sabse ooncha ank aur aakhri chayan ka ank.
+# Sirf sarkari PDF ka data - koi naam/roll number save nahi hota.
+
+on:
+  workflow_dispatch:
+    inputs:
+      circles:
+        description: "Kaun se circle"
+        default: "UP,Bihar,MP,Rajasthan,Maharashtra"
+      extra_ids:
+        description: "List mein na mile to PDF id yahan (comma se), warna khaali"
+        default: ""
+      max_pages:
+        description: "Result list ke kitne page palatne hain"
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postal-cutoff
+  cancel-in-progress: false
+
+jobs:
+  cutoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PDF || secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEYS: "${{ secrets.GEMINI_API_KEY_PDF }},${{ secrets.GEMINI_KEY_2 }},${{ secrets.GEMINI_KEY_3 }},${{ secrets.GEMINI_KEY_4 }},${{ secrets.GEMINI_KEY_5 }},${{ secrets.GEMINI_API_KEY }}"
+      TARGET_CIRCLES: ${{ inputs.circles }}
+      EXTRA_IDS: ${{ inputs.extra_ids }}
+      MAX_PAGES: ${{ inputs.max_pages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            postal_cutoff
+            .github
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Tools
+        run: |
+          pip install requests playwright pypdfium2 pillow
+          python -m playwright install chromium || echo "runner ka Google Chrome use hoga"
+
+      - name: Result list se PDF dhoondho
+        run: python -u postal_cutoff/find_results.py
+
+      - name: PDF padho (Gemini) + cutoff nikalo
+        timeout-minutes: 160
+        continue-on-error: true
+        run: python -u postal_cutoff/extract.py
+
+      - name: Nateeja dikhao
+        if: always()
+        run: cat postal_cutoff/out/summary.md >> "$GITHUB_STEP_SUMMARY" || echo "summary nahi bani" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Repo mein save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add postal_cutoff/out || true
+          git commit -m "Postal cutoff 2026: official PDF data (run ${{ github.run_number }})" || echo "kuch naya nahi"
+          git pull --rebase origin main && git push
