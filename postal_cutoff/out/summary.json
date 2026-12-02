@@ -1,1 +1,1796 @@
-[]
+[
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "EWS",
+  "n": 8,
+  "max": 94.0,
+  "min": 94.0,
+  "min_pwbd_incl": 94.0,
+  "max_marks": 100.0,
+  "min_src": {
+   "id": 15734,
+   "page": 6,
+   "sno": 72,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15734,
+   "page": 6,
+   "sno": 72,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Bihar_MTS_EWS.png"
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "EWS (PH-III)",
+  "n": 1,
+  "max": 88.0,
+  "min": null,
+  "min_pwbd_incl": 88.0,
+  "max_marks": 100.0,
+  "min_src": null,
+  "max_src": {
+   "id": 15734,
+   "page": 8,
+   "sno": 117,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "OBC",
+  "n": 24,
+  "max": 94.0,
+  "min": 92.0,
+  "min_pwbd_incl": 92.0,
+  "max_marks": 100.0,
+  "min_src": {
+   "id": 15734,
+   "page": 7,
+   "sno": 102,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15734,
+   "page": 6,
+   "sno": 73,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Bihar_MTS_OBC.png"
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "OBC (PH-II)",
+  "n": 1,
+  "max": 86.0,
+  "min": null,
+  "min_pwbd_incl": 86.0,
+  "max_marks": 100.0,
+  "min_src": null,
+  "max_src": {
+   "id": 15734,
+   "page": 8,
+   "sno": 126,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "SC",
+  "n": 18,
+  "max": 94.0,
+  "min": 84.0,
+  "min_pwbd_incl": 84.0,
+  "max_marks": 100.0,
+  "min_src": {
+   "id": 15734,
+   "page": 8,
+   "sno": 128,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15734,
+   "page": 6,
+   "sno": 71,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Bihar_MTS_SC.png"
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "ST",
+  "n": 7,
+  "max": 92.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": 100.0,
+  "min_src": {
+   "id": 15734,
+   "page": 8,
+   "sno": 131,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15734,
+   "page": 8,
+   "sno": 109,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Bihar_MTS_ST.png"
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "UR",
+  "n": 68,
+  "max": 100.0,
+  "min": 94.0,
+  "min_pwbd_incl": 94.0,
+  "max_marks": 100.0,
+  "min_src": {
+   "id": 15734,
+   "page": 6,
+   "sno": 67,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15734,
+   "page": 4,
+   "sno": 2,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Bihar_MTS_UR.png"
+ },
+ {
+  "circle": "Bihar",
+  "post": "MTS",
+  "cat": "UR (PH-I)",
+  "n": 2,
+  "max": 94.0,
+  "min": null,
+  "min_pwbd_incl": 66.0,
+  "max_marks": 100.0,
+  "min_src": null,
+  "max_src": {
+   "id": 15734,
+   "page": 7,
+   "sno": 90,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-01",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 35,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 35,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_01.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-02",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 37,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 37,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_02.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-03",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 42,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 42,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_03.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-04",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 50,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 50,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_04.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-05",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 53,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 53,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_05.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "EWS-06",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 54,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 54,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_EWS_06.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-01",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 34,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 34,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_01.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-02",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 36,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 36,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_02.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-03",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 38,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 38,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_03.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-04",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 41,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 41,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_04.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-05",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 43,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 43,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_05.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-06",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 44,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 44,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_06.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-07",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 45,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 45,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_07.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-08",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 49,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 49,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_08.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-09",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 51,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 51,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_09.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "OBC-10",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 52,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 52,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_OBC_10.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "PH(OH)",
+  "n": 1,
+  "max": 74.0,
+  "min": null,
+  "min_pwbd_incl": 74.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 60,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "PH(VH)",
+  "n": 1,
+  "max": 74.0,
+  "min": null,
+  "min_pwbd_incl": 74.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 59,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "PH-1 (2025)",
+  "n": 1,
+  "max": 64.0,
+  "min": null,
+  "min_pwbd_incl": 64.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 61,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "PH-2 (2025)",
+  "n": 1,
+  "max": 64.0,
+  "min": null,
+  "min_pwbd_incl": 64.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 62,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-01",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 30,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 30,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_01.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-02",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 32,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 32,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_02.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-03",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 33,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 33,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_03.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-04",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 39,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 39,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_04.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-05",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 40,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 40,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_05.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-06",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 46,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 46,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_06.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "SC-07",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 48,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 48,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_SC_07.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-01",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 31,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 31,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_01.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-02",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 47,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 47,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_02.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-03",
+  "n": 1,
+  "max": 78.0,
+  "min": 78.0,
+  "min_pwbd_incl": 78.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 55,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 55,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_03.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-04",
+  "n": 1,
+  "max": 78.0,
+  "min": 78.0,
+  "min_pwbd_incl": 78.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 56,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 56,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_04.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-05",
+  "n": 1,
+  "max": 78.0,
+  "min": 78.0,
+  "min_pwbd_incl": 78.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 57,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 57,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_05.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "ST-06",
+  "n": 1,
+  "max": 78.0,
+  "min": 78.0,
+  "min_pwbd_incl": 78.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 58,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 6,
+   "sno": 58,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_ST_06.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-01",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 1,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 1,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_01.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-02",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 2,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 2,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_02.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-03",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 3,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 3,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_03.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-04",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 4,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 4,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_04.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-05",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 5,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 5,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_05.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-06",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 6,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 6,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_06.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-07",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 7,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 7,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_07.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-08",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 8,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 8,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_08.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-09",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 9,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 9,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_09.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-10",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 10,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 10,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_10.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-11",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 11,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 11,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_11.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-12",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 12,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 12,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_12.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-13",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 13,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 13,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_13.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-14",
+  "n": 1,
+  "max": 82.0,
+  "min": 82.0,
+  "min_pwbd_incl": 82.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 14,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 14,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_14.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-15",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 15,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 15,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_15.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-16",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 16,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 16,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_16.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-17",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 17,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 17,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_17.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-18",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 18,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 18,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_18.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-19",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 19,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 19,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_19.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-20",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 20,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 20,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_20.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-21",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 21,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 21,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_21.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-22",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 22,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 22,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_22.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-23",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 23,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 23,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_23.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-24",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 24,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 4,
+   "sno": 24,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_24.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-25",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 25,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 25,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_25.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-26",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 26,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 26,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_26.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-27",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 27,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 27,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_27.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-28",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 28,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 28,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_28.png"
+ },
+ {
+  "circle": "Rajasthan",
+  "post": "MTS",
+  "cat": "UR-29",
+  "n": 1,
+  "max": 80.0,
+  "min": 80.0,
+  "min_pwbd_incl": 80.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 29,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15481,
+   "page": 5,
+   "sno": 29,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/Rajasthan_MTS_UR_29.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "EWS",
+  "n": 13,
+  "max": 96.0,
+  "min": 94.0,
+  "min_pwbd_incl": 94.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15686,
+   "page": 9,
+   "sno": 125,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15686,
+   "page": 8,
+   "sno": 97,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/UP_MTS_EWS.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "OBC",
+  "n": 26,
+  "max": 96.0,
+  "min": 94.0,
+  "min_pwbd_incl": 68.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15686,
+   "page": 9,
+   "sno": 128,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15686,
+   "page": 7,
+   "sno": 95,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/UP_MTS_OBC.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "SC",
+  "n": 17,
+  "max": 96.0,
+  "min": 94.0,
+  "min_pwbd_incl": 94.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15686,
+   "page": 10,
+   "sno": 144,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15686,
+   "page": 8,
+   "sno": 103,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/UP_MTS_SC.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "SC-HH",
+  "n": 1,
+  "max": 54.0,
+  "min": null,
+  "min_pwbd_incl": 54.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15686,
+   "page": 13,
+   "sno": 220,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "ST",
+  "n": 18,
+  "max": 94.0,
+  "min": 46.0,
+  "min_pwbd_incl": 46.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15686,
+   "page": 13,
+   "sno": 223,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15686,
+   "page": 11,
+   "sno": 172,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/UP_MTS_ST.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "UR",
+  "n": 61,
+  "max": 96.0,
+  "min": 96.0,
+  "min_pwbd_incl": 74.0,
+  "max_marks": null,
+  "min_src": {
+   "id": 15686,
+   "page": 1,
+   "sno": 1,
+   "supplementary": false
+  },
+  "max_src": {
+   "id": 15686,
+   "page": 1,
+   "sno": 1,
+   "supplementary": false
+  },
+  "supplementary_min": null,
+  "proof": "proof/UP_MTS_UR.png"
+ },
+ {
+  "circle": "UP",
+  "post": "MTS",
+  "cat": "UR-HH",
+  "n": 1,
+  "max": 58.0,
+  "min": null,
+  "min_pwbd_incl": 58.0,
+  "max_marks": null,
+  "min_src": null,
+  "max_src": {
+   "id": 15686,
+   "page": 13,
+   "sno": 215,
+   "supplementary": false
+  },
+  "supplementary_min": null
+ }
+]
