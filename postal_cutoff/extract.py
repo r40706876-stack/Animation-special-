@@ -21,19 +21,19 @@ PDF_URL = "https://utilities.cept.gov.in/dop/pdfbind.ashx?id={}"
 
 
 def call(parts):
+    """Har key x model ek-ek baar; minute wali limit par agli key par jao (ruko mat). Sab ruke to 30s ruk kar dobara."""
     last = ""
-    for k in KEYS:
-        for m in MODELS:
-            if (k, m) in DEAD:
-                continue
-            for attempt in range(3):
+    body = {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    for rnd in range(5):
+        for k in KEYS:
+            for m in MODELS:
+                if (k, m) in DEAD:
+                    continue
                 try:
                     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-                                      params={"key": k}, timeout=300,
-                                      json={"contents": [{"parts": parts}],
-                                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}})
+                                      params={"key": k}, timeout=300, json=body)
                 except requests.RequestException as e:
-                    last = f"{m}: network {e}"; time.sleep(10); continue
+                    last = f"{m}: network {e}"; continue
                 if r.status_code == 200:
                     try:
                         out = r.json()["candidates"][0]["content"]["parts"]
@@ -41,13 +41,13 @@ def call(parts):
                     except Exception as e:
                         last = f"{m}: parse {e}"; continue
                 last = f"{m}: HTTP {r.status_code} {r.text[:150]}"
-                if r.status_code == 429 and "PerMinute" in r.text and attempt < 2:
-                    time.sleep(45); continue
+                if r.status_code == 429 and "PerMinute" in r.text:
+                    continue  # is minute ki limit - agli key/model
                 if r.status_code in (429, 404, 403, 400):
-                    DEAD.add((k, m)); break
-                time.sleep(10)
-    if all((k, m) in DEAD for k in KEYS for m in MODELS):
-        raise RuntimeError("HTTP 429 sab keys/models ki aaj ki limit khatam. " + last)
+                    DEAD.add((k, m))
+        if all((k, m) in DEAD for k in KEYS for m in MODELS):
+            raise RuntimeError("HTTP 429 sab keys/models ki aaj ki limit khatam. " + last)
+        time.sleep(30)
     raise RuntimeError("Gemini fail: " + last)
 
 
@@ -163,11 +163,15 @@ def proof(summary, docs_by_id):
 
 
 def main():
+    if not KEYS:
+        sys.exit("Gemini key nahi mili - kuch nahi chalaya")
+    print("Gemini keys:", len(KEYS), flush=True)
     os.makedirs(os.path.join(OUT, "docs"), exist_ok=True)
     os.makedirs(PDFS, exist_ok=True)
     listing = json.load(open(os.path.join(OUT, "listing.json"), encoding="utf-8")) if os.path.exists(os.path.join(OUT, "listing.json")) else []
     extra = [int(x) for x in re.split(r"[,\s]+", os.environ.get("EXTRA_IDS", "")) if x.isdigit()]
-    ids = [r["id"] for r in listing if r.get("circle") in TARGETS or not r.get("circle")] + extra
+    # EXTRA_IDS diye hain to SIRF wahi PDF padho (faltu Gemini kharch nahi)
+    ids = extra if extra else [r["id"] for r in listing if r.get("circle") in TARGETS] + [r["id"] for r in listing if not r.get("circle")]
     ids = list(dict.fromkeys(ids))
     print("PDFs to check:", ids, flush=True)
     docs = []

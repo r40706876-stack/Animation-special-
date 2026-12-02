@@ -49,6 +49,7 @@ jobs:
           python -m playwright install chromium || echo "runner ka Google Chrome use hoga"
 
       - name: Result list se PDF dhoondho
+        if: ${{ inputs.extra_ids == '' }}
         run: python -u postal_cutoff/find_results.py
 
       - name: PDF padho (Gemini) + cutoff nikalo
