@@ -1,0 +1,71 @@
+{
+ "out_branch": "postal-voice-mts-seedhi",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "golu": "hi-in-assistant-10",
+  "bhaiya": "hi-in-concierge-10"
+ },
+ "styles": {
+  "golu": "A youthful Hindi boy character in a short animation. Light higher register, natural, clear. Avoid a cartoon squeak.",
+  "bhaiya": "Warm adult male Hindi postman, a calm senior speaking to a youngster. Natural conversation, slightly brisk, clear. Avoid announcer delivery."
+ },
+ "lines": [
+  [
+   "golu",
+   "hurt",
+   "दो नंबर से एम टी एस गया... अब एम टी एस दूँगा ही नहीं! सीधा पोस्टमैन।"
+  ],
+  [
+   "bhaiya",
+   "stop",
+   "और पाँच साल पूरे होने तक? तब तक जी डी एस ही रहेगा?"
+  ],
+  [
+   "bhaiya",
+   "",
+   "एम टी एस बनते ही बड़े शहर में करीब छत्तीस हज़ार नौ सौ महीना। ये स्लिप सेव कर लो।"
+  ],
+  [
+   "bhaiya",
+   "",
+   "और एम टी एस बनकर भी, विभाग की परीक्षा से पोस्टमैन बनने का रास्ता खुला रहता है।"
+  ],
+  [
+   "golu",
+   "happy",
+   "मतलब एम टी एस रुकावट नहीं... सीढ़ी है!"
+  ],
+  [
+   "golu",
+   "excited",
+   "रमेश भी एम टी एस छोड़ने की सोच रहा है... उसे अभी भेजता हूँ!"
+  ],
+  [
+   "bhaiya",
+   "",
+   "आप क्या दोगे, एम टी एस या सीधा पोस्टमैन? कमेंट में एक शब्द।"
+  ],
+  [
+   "bhaiya",
+   "",
+   "पेपर वन दोनों में एक ही है। पोस्टल एज के वीडियो कोर्स में हर नियम चित्र से, ये देखो।"
+  ],
+  [
+   "golu",
+   "curious",
+   "पर तीन साल गिने कब तक जाते हैं?"
+  ],
+  [
+   "bhaiya",
+   "",
+   "अगली वीडियो में। फॉलो करो।"
+  ]
+ ],
+ "moods": {
+  "hurt": " Hurt and angry after missing selection by two marks, voice cracking a little, then stubborn and defiant on 'सीधा पोस्टमैन'.",
+  "stop": " Firm, stopping a youngster from a bad decision, caring not harsh.",
+  "happy": " Realisation and joy, bright, relieved.",
+  "excited": " Excited and quick, already reaching for the phone.",
+  "curious": " Curious, genuinely asking."
+ }
+}
