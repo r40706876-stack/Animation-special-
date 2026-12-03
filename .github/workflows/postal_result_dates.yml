@@ -1,0 +1,38 @@
+name: Postal Edge - GDS MTS result kab aaya (2025 vs 2026)
+# Sirf India Post ki result list padhta hai. Koi PDF, koi Gemini nahi.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Result list ke kitne page palatne hain"
+        default: "45"
+
+permissions:
+  contents: write
+
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MAX_PAGES: ${{ inputs.max_pages }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tools
+        run: |
+          pip install playwright
+          python -m playwright install chromium || echo "runner ka Google Chrome use hoga"
+      - name: Result list padho
+        run: python -u postal_cutoff/result_dates.py
+      - name: Nateeja save karo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add postal_cutoff/out/result_dates.json postal_cutoff/out/result_dates.md || true
+          git commit -m "Postal: GDS MTS result dates 2025 vs 2026" || exit 0
+          git pull --rebase -q && git push
