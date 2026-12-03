@@ -124,7 +124,7 @@ def trim(a):
     return a[max(0, idx[0] - 600):idx[-1] + 1400] if idx.size else a
 
 
-def split_by_silence(a, n):
+def split_by_silence(a, n, weights=None):
     """Ek lambi awaaz ko n hisson mein kaato, sabse lambe thehraav par (Bakra News wala tareeka)."""
     if n == 1:
         return [a]
@@ -136,12 +136,23 @@ def split_by_silence(a, n):
         if q and s0 is None:
             s0 = k
         if not q and s0 is not None:
-            if k - s0 >= 18:
+            if k - s0 >= 12:
                 gaps.append((k - s0, (s0 + k) // 2))
             s0 = None
     if len(gaps) < n - 1:
         raise ValueError(f"{n - 1} thehraav chahiye, mile {len(gaps)}")
-    cuts = sorted(c for _, c in sorted(gaps, reverse=True)[:n - 1])
+    if weights:  # har line ki lambai ke hisaab se andaaze wali jagah ke paas ka lamba thehraav
+        tot = len(e)
+        exp = np.cumsum(weights)[:-1] / sum(weights) * tot
+        cuts, last = [], -1
+        for b in exp:
+            cand = [(g - .12 * abs(c - b), c) for g, c in gaps if c > last]
+            if not cand:
+                raise ValueError("thehraav kam pade")
+            last = max(cand)[1]
+            cuts.append(last)
+    else:
+        cuts = sorted(c for _, c in sorted(gaps, reverse=True)[:n - 1])
     pts = [0] + [c * hop for c in cuts] + [len(a)]
     return [a[pts[k]:pts[k + 1]] for k in range(n)]
 
@@ -175,7 +186,7 @@ for who, idx in todo.items():
     a = tts("\n\n".join(r[2] for r in rows) + "\n", cfg["voices"][who], style)
     print(who, len(idx), "lines ek call mein:", round(len(a) / SR, 2), "sec", flush=True)
     try:
-        parts = split_by_silence(a, len(idx))
+        parts = split_by_silence(a, len(idx), [len(r[2]) for r in rows])
         for r, p in zip(rows, parts):
             exp = len(r[2]) * .06
             if not (.3 * exp < len(p) / SR < 3 * exp):
