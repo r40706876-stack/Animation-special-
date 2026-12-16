@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q requests numpy librosa "setuptools<80" resemblyzer
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q requests "numpy<2.3" librosa "setuptools<80" resemblyzer
       - name: Reference
         run: |
           mkdir -p /tmp/ref /tmp/old; cp postal_voice/golu_ref/*.wav /tmp/ref/
