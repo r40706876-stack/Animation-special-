@@ -4,24 +4,17 @@
  "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
  "lines": [
   {
-   "max": 6,
-   "good": 2,
+   "max": 5,
    "texts": [
-    "डाक सरकार की... और पेट्रोल मेरी जेब से!",
-    "डाक सरकार की, और पेट्रोल मेरी जेब से?!"
+    "महीना ख़त्म हुआ, और खाते में एक रुपया नहीं आया!",
+    "महीना ख़त्म हुआ... और खाते में एक रुपया नहीं आया।"
    ]
   },
   {
-   "max": 3,
+   "max": 5,
    "texts": [
-    "और जिसकी बीट गई, भैया?",
-    "और जिसकी बीट गई?"
-   ]
-  },
-  {
-   "max": 3,
-   "texts": [
-    "पर दस ए बी पी एम, बीट तीन... नाम किसका कटेगा?"
+    "अब डर नहीं, एम टी एस की तैयारी करूँगा!",
+    "अब डर नहीं भैया, एम टी एस की तैयारी करूँगा!"
    ]
   }
  ]

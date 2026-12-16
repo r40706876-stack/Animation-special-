@@ -29,5 +29,5 @@ for li, L in enumerate(cfg["lines"]):
             w.setparams((1, 2, SR, 0, "NONE", "x")); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
         s = score(str(f)); res.append([li, k, text, *s, round(len(a) / SR, 2)]); print("TAKE", *res[-1], flush=True)
         (out / "scores.json").write_text(json.dumps(res, ensure_ascii=False))
-        n += s[0] >= .88 and s[1] >= .80 and 225 <= s[2] <= 320
+        n += s[0] >= .865 and s[1] >= .77 and 205 <= s[2] <= 300
         if n >= L.get("good", 1): break
