@@ -1,0 +1,18 @@
+{
+ "out_branch": "postal-voice-petrol-course",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "bhaiya": "hi-in-concierge-10"
+ },
+ "styles": {
+  "bhaiya": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery."
+ },
+ "moods": {},
+ "lines": [
+  [
+   "bhaiya",
+   "",
+   "नियम रटो मत... देखो! हम विज़ुअल से पढ़ाते हैं, बिल्कुल ज़ीरो से। पहले डेमो देख लो, फिर तैयारी शुरू करना!"
+  ]
+ ]
+}
