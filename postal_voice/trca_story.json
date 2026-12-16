@@ -1,0 +1,42 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "lines": [],
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "साहब बोले... टारगेट लाओ, नहीं तो तनख्वाह भूल जाओ!",
+    "महीना ख़त्म हुआ... और खाते में एक रुपया नहीं आया।",
+    "दो सौ घर... सबके खाते खुले हैं। नया लाऊँ कहाँ से?",
+    "तो भैया, मेरा रुका हुआ पैसा?",
+    "तो क्या अब टारगेट ख़त्म?",
+    "अब डर नहीं, एम टी एस की तैयारी करूँगा!"
+   ],
+   "takes": 4,
+   "good": [
+    0.86,
+    0.78
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "ये पढ़, दिल्ली से चिट्ठी आई है... सिर्फ़ टारगेट पूरा न होने पर टी आर सी ए रोकना, सही नहीं।",
+    "ऐसे मामले सी पी एम जी दोबारा देखें, यही लिखा है।",
+    "ऐसी हर चिट्ठी आसान हिंदी में चाहिए, तो फ़ॉलो कर लो।",
+    "नहीं! वो इलाका देखकर तय हो। पर लगातार काम नहीं किया, तो कार्रवाई हो सकती है।",
+    "अपने जी डी एस ग्रुप में अभी डाल दो... अगली धमकी से पहले, ये चिट्ठी सबके पास हो!",
+    "आपको कितना टारगेट मिला? कमेंट करो।",
+    "तो रटना मत! चित्रों से समझो, बिल्कुल ज़ीरो से। पहले डेमो देखो।"
+   ],
+   "takes": 2,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
