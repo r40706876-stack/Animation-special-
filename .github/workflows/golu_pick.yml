@@ -1,0 +1,37 @@
+name: Golu voice pick (asli Golu se milan)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEYS: "${{ secrets.GEMINI_KEY_2 }},${{ secrets.GEMINI_KEY_3 }},${{ secrets.GEMINI_KEY_4 }},${{ secrets.GEMINI_KEY_5 }},${{ secrets.GEMINI_API_KEY_PDF }},${{ secrets.GEMINI_API_KEY }}"
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: postal_voice}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q requests numpy librosa "setuptools<80" resemblyzer
+      - name: Reference
+        run: |
+          mkdir -p /tmp/ref /tmp/old; cp postal_voice/golu_ref/*.wav /tmp/ref/
+          for B in postal-voice-mts-seedhi postal-voice-naye-niyam; do
+            git fetch -q --depth 1 origin $B; mkdir -p /tmp/$B; git --work-tree=/tmp/$B checkout FETCH_HEAD -- .
+            python - $B <<'P'
+          import json,sys,shutil
+          d='/tmp/'+sys.argv[1]
+          for i,l in enumerate(json.load(open(d+'/lines.json'))):
+              if l and l[0]=='golu' and len(l[2])>18: shutil.copy(f'{d}/voice{i}.wav',f'/tmp/ref/{sys.argv[1][13:]}_{i}.wav')
+          P
+          done
+          git checkout -q -f ${{ github.sha }} -- postal_voice
+          git fetch -q --depth 1 origin postal-voice-petrol-golu && git --work-tree=/tmp/old checkout FETCH_HEAD -- . && git reset -q
+          git checkout -q -f ${{ github.sha }} -- postal_voice
+      - run: python -u postal_voice/golu_pick.py postal_voice/golu_pick.json /tmp/voice /tmp/ref /tmp/old
+      - if: always()
+        run: |
+          cd /tmp/voice && git init -q && git checkout -q -b postal-voice-golu-pick && git add . && git -c user.name=bot -c user.email=bot@x commit -qm voice
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" postal-voice-golu-pick
