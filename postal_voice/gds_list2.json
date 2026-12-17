@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "lines": [],
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "क्या? दूसरी लिस्ट तो आई ही नहीं!",
+    "तो आज वाला आदेश?",
+    "मतलब उम्मीद बाकी है!",
+    "और इंतज़ार कर रहे दोस्त को अभी भेजो!"
+   ],
+   "takes": 4,
+   "good": [
+    0.86,
+    0.78
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "इकतीस दिसंबर के बाद, जी डी एस की कोई नई लिस्ट नहीं आएगी!",
+    "भर्ती के नोटिफ़िकेशन में यही लिखा है।",
+    "वो पहली लिस्ट वालों का है। जाँच और ट्रेनिंग पूरी, तो पुलिस रिपोर्ट से पहले ही ऑर्डर, जनवरी के रोज़गार मेले में।",
+    "दूसरी लिस्ट? पिछली तीन बार करीब एक महीने में आई, इस बार दो महीने पार। अब या तो इकतीस दिसंबर तक आए, या विभाग तारीख़ बढ़ाए।",
+    "दसवीं के नंबर और राज्य कमेंट करो। लिस्ट आते ही यहीं बताएँगे, फ़ॉलो कर लो।"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
