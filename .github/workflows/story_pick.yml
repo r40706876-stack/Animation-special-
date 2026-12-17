@@ -1,5 +1,5 @@
 name: Kahani ki awaaz (asli kirdaar se milan)
-on: {workflow_dispatch: {}}
+on: {workflow_dispatch: {inputs: {name: {default: trca_story}, branch: {default: postal-voice-trca-story}}}}
 permissions: {contents: write}
 jobs:
   pick:
@@ -29,8 +29,8 @@ jobs:
           done
           git checkout -q -f ${{ github.sha }} -- postal_voice
           git checkout -q -f ${{ github.sha }} -- postal_voice
-      - run: python -u postal_voice/story_pick.py postal_voice/trca_story.json /tmp/voice /tmp/ref
+      - run: python -u postal_voice/story_pick.py postal_voice/${{ inputs.name }}.json /tmp/voice /tmp/ref
       - if: always()
         run: |
-          cd /tmp/voice && git init -q && git checkout -q -b postal-voice-trca-story && git add . && git -c user.name=bot -c user.email=bot@x commit -qm voice
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" postal-voice-trca-story
+          cd /tmp/voice && git init -q && git checkout -q -b ${{ inputs.branch }} && git add . && git -c user.name=bot -c user.email=bot@x commit -qm voice
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ${{ inputs.branch }}
