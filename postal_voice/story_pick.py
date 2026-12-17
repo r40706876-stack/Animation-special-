@@ -9,7 +9,7 @@ enc = VoiceEncoder("cpu", verbose=False); ref = sys.argv[3]
 emb = lambda f: enc.embed_utterance(preprocess_wav(f))
 def mean(L): m = np.mean(L, axis=0); return m / np.linalg.norm(m)
 def f0(f):
-    y, sr = librosa.load(f, sr=16000); p, v, _ = librosa.pyin(y, fmin=80, fmax=500, sr=sr); return round(float(np.nanmedian(p)))
+    y, sr = librosa.load(f, sr=16000); p, v, _ = librosa.pyin(y, fmin=80, fmax=500, sr=sr); return round(float(np.nanmedian(p))) if np.isfinite(p).any() else 0
 res = []
 for who, S in cfg["sets"].items():
     R = [emb(f) for f in sorted(glob.glob(f"{ref}/{who}_*.wav"))]; C = mean(R)
