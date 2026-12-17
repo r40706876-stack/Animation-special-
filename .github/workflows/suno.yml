@@ -1,0 +1,30 @@
+name: Awaaz sunkar shabd aur samay (Whisper, muft)
+on: {workflow_dispatch: {inputs: {branches: {required: true}, out: {required: true}}}}
+permissions: {contents: write}
+jobs:
+  suno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: postal_voice}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q faster-whisper
+      - env: {BR: "${{ inputs.branches }}"}
+        run: |
+          mkdir -p /tmp/w /tmp/o
+          for B in $BR; do git fetch -q --depth 1 origin "$B"; mkdir -p "/tmp/w/$B"; git --work-tree="/tmp/w/$B" checkout FETCH_HEAD -- .; done
+          python - <<'P'
+          import glob,json,os
+          from faster_whisper import WhisperModel
+          m=WhisperModel("large-v3-turbo",device="cpu",compute_type="int8");o={}
+          for f in sorted(glob.glob("/tmp/w/*/*.wav")):
+              s,_=m.transcribe(f,language="hi",word_timestamps=True,beam_size=5,condition_on_previous_text=False)
+              o[f[7:]]=[[w.word.strip(),round(w.start,2),round(w.end,2),round(w.probability,2)] for x in s for w in x.words]; print(f," ".join(w[0] for w in o[f[7:]]),flush=True)
+          json.dump(o,open("/tmp/o/words.json","w"),ensure_ascii=False)
+          P
+      - env: {OUT: "${{ inputs.out }}"}
+        run: |
+          cd /tmp/o && git init -q && git checkout -q -b "$OUT" && git add . && git -c user.name=bot -c user.email=bot@x commit -qm words
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$OUT"
