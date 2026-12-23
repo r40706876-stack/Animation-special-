@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "माँ... इस संक्रांति भी नहीं आ पाऊँगा।",
+    "भैया, घर चार सौ किलोमीटर दूर है। ट्रांसफर कब होगा?",
+    "कौन सी गलती?",
+    "मेरा तो पुराना नंबर है!",
+    "माँ, इस बार कोशिश पक्की है!"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.78
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पोर्टल की तारीख़ अभी नहीं आई। पर एक गलती की... तो खुलने पर भी अर्ज़ी नहीं लगेगी!",
+    "मोबाइल नंबर! डिवीज़न से पोर्टल में अपडेट नहीं, तो अर्ज़ी नहीं।",
+    "कल ही बदलवा ले। और घर से दूर हर साथी को ये अभी भेज दे, पोर्टल खुलने से पहले।",
+    "तुम घर से कितने किलोमीटर दूर हो? कमेंट करो।",
+    "तब तक पढ़ाई... बिल्कुल ज़ीरो से, चित्रों से, पोस्टल एज डॉट इन पर।"
+   ],
+   "takes": 2,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
