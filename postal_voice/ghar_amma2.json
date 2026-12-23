@@ -1,0 +1,17 @@
+{
+ "out_branch": "postal-voice-ghar-amma2",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "amma": "Gacrux"
+ },
+ "styles": {
+  "amma": "Elderly Hindi village grandmother, about 75. Warm and loving, a little soft with age but clear. Blessing a young postman as if he were her own grandson. Natural, never theatrical."
+ },
+ "lines": [
+  [
+   "amma",
+   "",
+   "इस बार तो पक्का आएगा मेरा बेटा। देखो, मैंने लड्डू भी बना लिए।"
+  ]
+ ]
+}
