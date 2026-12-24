@@ -1,0 +1,40 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "सच में भैया? दिखाओ!",
+    "मतलब पहली बार सिर्फ़ तीन सौ?",
+    "तो पैंसठ की उम्र में और ज़्यादा?",
+    "बीस में लगा... तो पचास के बाद सालाना बढ़त बंद?"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "जी डी एस में अट्ठाईस साल... और वेतन, एम टी एस के पहले महीने जितना?",
+    "देख! दस हज़ार मूल वेतन, ऊपर से डी ए। कुल सोलह हज़ार तीन सौ।",
+    "हर साल बढ़ता है, सौ पर तीन रुपये।",
+    "दस साल बाद, बाईस हज़ार। बीस साल बाद, साढ़े उनतीस हज़ार। तीस साल बाद, करीब चालीस हज़ार!",
+    "नहीं! वेतन की सीढ़ी में इकतीस पायदान हैं। तीस साल में आख़िरी आ जाता है।",
+    "आज के नियम से, हाँ। फिर डी ए या वेतन आयोग से ही बढ़ेगा। ये चार्ट सेव कर लो।",
+    "किस उम्र में लगे थे? लिखो, हम बताएँगे, रिटायरमेंट पर कितना बनेगा।",
+    "और एम टी एस बनना है? पहले डेमो देखो, पोस्टल एज डॉट इन पर।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
