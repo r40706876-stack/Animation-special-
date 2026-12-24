@@ -97,7 +97,7 @@ def depth_out(near,far):
     S.view_layers[0].use_pass_z=True; S.use_nodes=True; N,L=S.node_tree.nodes,S.node_tree.links; N.clear(); r=N.new('CompositorNodeRLayers'); c=N.new('CompositorNodeComposite'); L.new(r.outputs['Image'],c.inputs['Image']); m=N.new('CompositorNodeMapRange'); m.inputs[1].default_value=near; m.inputs[2].default_value=far; m.inputs[3].default_value=0; m.inputs[4].default_value=1; m.use_clamp=True; L.new(r.outputs['Depth'],m.inputs[0]); o=N.new('CompositorNodeOutputFile'); o.base_path=OUT; o.format.file_format='PNG'; o.format.color_mode='BW'; o.format.color_depth='16'; o.file_slots[0].path=f'{SET}_z_'; L.new(m.outputs[0],o.inputs[0])
 INFO={}; anim=None; expo=0
 if SET=='bahar':
-    sky(30,215,.30); expo=-.1
+    sky(30,215,.095); expo=-.05
     g=mat('mitti','#B98B5A',.95,bump=.7,scale=9,var=.3); obj(mesh([(-60,-14,0),(60,-14,0),(60,80,0),(-60,80,0)],[(0,1,2,3)]),g)
     w=mat('chuna','#F3E2B8',.9,bump=.25,scale=22,var=.10); red=mat('geru','#9C2A20',.85,bump=.2,scale=22,var=.15); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); bl=wood('darwaza','#1F5C56','#2F7D74',3,.5,(8,1,1)); iron=mat('loha','#2A2624',.45,.7); st=mat('patthar','#A99A86',.85,bump=.5,scale=14,var=.2)
     box((0,3.6,1.9),(8.4,3.6,3.8),w,.03); box((0,1.79,.45),(8.42,.06,.9),red,.01); box((0,1.9,3.95),(8.9,4.2,.18),wh,.03); box((0,-.05,4.2),(8.9,.14,.5),wh,.03)
@@ -110,15 +110,15 @@ if SET=='bahar':
     for x in(-2.9,2.9):
         box((x,1.76,1.65),(1.4,.1,1.3),bl,.02); box((x,1.73,1.65),(1.16,.06,1.06),mat('kaanch','#20333B',.08,.0,coat=1),.005)
         for k in range(7): cyl((x-.48+k*.16,1.68,1.65),.011,1.1,iron,10)
-    dabba(2.35,-.75,1.05); cyc((-2.9,-.75),mat('tyre','#171513',.8),mat('chrome','#C9CCD0',.2,1))
+    dabba(2.45,-1.0,1.15); cyc((-2.35,-1.0),mat('tyre','#171513',.8),mat('chrome','#C9CCD0',.2,1))
     for x,y in((-2.2,.25),(2.9,.3),(3.5,.25)): lathe((x,y,.24),[(.13,0),(.19,.2),(.21,.28),(.18,.29),(.17,.24)],mat('gamla','#B4562F',.85,bump=.3)); leaves((x,y,.72),.27,420,mat('pauda','#4C8C33',.5,var=.3),.07,1)
     box((1.05,1.45,.45),(.9,.35,.06),wood('bench','#6A4327','#9A6A3F')); [box((1.05+dx,1.45,.33),(.05,.3,.2),iron) for dx in(-.38,.38)]
-    tree(-6.4,3.5,6.4,2.6,15000); tree(6.9,6.5,7.2,2.8,12000)
+    tree(-4.9,6.8,8.2,2.9,16000); tree(4.4,8.5,8.8,3.0,14000); [leaves((x,y,.35),.55,700,mat('jhaadi%d'%(i%2),['#3E7A2C','#6A9A3C'][i%2],.6,var=.3),.08,.8) for i,(x,y) in enumerate(((-3.9,-1.1),(3.8,-.9),(-4.5,-2.0),(4.4,-2.2)))]
     for i in range(16): x=-34+i*4.6; leaves((x,34+5*math.sin(i*2.1),2.2),3.2+math.sin(i),900,mat('door','#6C9455',.8,var=.2),.42,.8)
     grass(26000,(-11,11),(-5,16),mat('ghaas','#6F9A3E',.7,var=.3),.13,lambda x,y:(-4.7<x<4.7 and y>-.6) or abs(x+.25*math.sin(y*2))<1.7+.25*math.sin(x*5+y*3) )
     tube((7.4,1.5,0),(7.4,1.5,7.5),.09,mat('khamba','#8C8A84',.9)); tube((6.6,1.5,6.9),(8.2,1.5,6.9),.05,iron)
     for z in(6.95,6.9): tube((6.8 if z>6.92 else 8,1.5,z),(-20,4,z-.4),.008,iron)
-    look((0,-9.2,1.75),(0,1,2.35),35,None); depth_out(5,45)
+    look((0,-9.6,1.7),(0,1,2.45),25,None); depth_out(5,45)
 if SET=='andar':
     flat('#BFD6EA',.35); expo=.15
     w=mat('dw1','#F1DFB4',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#8E2A24',.7,bump=.15,scale=26,var=.1); wd=wood('lakdi','#5B3418','#94602F',2.2,.38); wd2=wood('lakdi2','#6F4422','#A87440',2.2,.4,(12,1,1)); iron=mat('loha','#2A2624',.4,.8)
@@ -133,13 +133,13 @@ if SET=='andar':
     for y in(-.6,-.08,.45,.98,1.5): box((-3.22,y,1.95),(.07,.05,1.6),wd)
     for y in np.linspace(-.5,1.4,13): cyl((-3.25,float(y),1.95),.009,1.6,iron,8)
     l=bpy.data.lights.new('s','SUN'); l.energy=5.5; l.angle=.012; l.color=hx('#FFDFA8')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((1,.55,-.62))).to_track_quat('-Z','Y').to_euler()
-    area((-3.0,.4,2.0),(1,.8,1.0),1.6,55,'#DDEBFF'); area((0,-2.6,3.5),(0,2,1),2.6,75,'#FFE9C8')
+    area((-3.0,.4,2.0),(1,.8,1.0),1.6,55,'#DDEBFF'); area((0,-2.6,3.5),(0,2,1),2.6,150,'#FFEBD0')
     # chitthi ke khaane
     X,Z=.55,2.12; box((X,2.86,Z),(2.62,.30,1.72),wd,.015); 
     for a in range(6):
         for b in range(5):
             x=X-1.03+a*.412; z=Z-.66+b*.33; box((x,2.70,z),(.375,.05,.295),mat('andhera','#2C170B',.9),.004)
-            for q in range(random.randint(0,6)): c=random.choice(['#FFF8E6','#F2DFAF','#DCE9F5','#F7EFD9','#E9C9A0']); box((x-.12+q*.042,2.665,z-.03+random.uniform(-.01,.02)),(.012,.06,.20+random.uniform(-.03,.02)),mat('chit'+c,c,.85),.001,(0,random.uniform(-.16,.10),0))
+            for q in range(random.randint(3,8)): c=random.choice(['#FFF8E6','#F6E3B4','#E9B9A0','#F2DFAF','#DCE9F5','#F7EFD9','#E9C9A0']); box((x-.12+q*.042,2.665,z-.03+random.uniform(-.01,.02)),(.012,.06,.20+random.uniform(-.03,.02)),mat('chit'+c,c,.85),.001,(0,random.uniform(-.16,.10),0))
         box((X-1.236+a*.412,2.69,Z),(.03,.07,1.64),wd2,.004)
     for b in range(6): box((X,2.69,Z-.825+b*.33),(2.5,.07,.03),wd2,.004)
     # ghadi, calendar
@@ -159,17 +159,17 @@ if SET=='andar':
     look((0,-4.5,1.62),(0,2.4,1.72),30,None); depth_out(2,12)
 def coin(): return [(.0001,-.0011),(.0118,-.0011),(.0125,-.0008),(.0125,.0008),(.0118,.0011),(.0108,.0011),(.0105,.0007),(.0001,.0007)]
 if SET=='sikke':
-    flat('#3A2A20',.5); expo=.1
+    flat('#E8D3B0',.55); expo=-.1
     box((0,0,-.01),(1.2,1.0,.02),wood('mez','#4A2812','#8A5529',5,.32,(1,14,1)),0); gold=mat('sona','#F2B53A',.24,1,bump=.10,scale=300); cop=mat('sona2','#FFD873',.18,1,bump=.08,scale=300)
     def stack(x,y,n,m,z0=0): 
         L=[]
         for i in range(n): L.append(lathe((x+random.uniform(-.0006,.0006),y+random.uniform(-.0006,.0006),.0012+z0+i*.0023),coin(),m,40,(0,0,random.random()*6)))
         return L
     for i in range(10): stack(-.062+(i%5)*.031,.052+(i//5)*.031,10,gold)
-    three=[(-.028,-.016),(0,-.022),(.028,-.016)]; T=[stack(x,y,1,cop)[0] for x,y in three]
-    six=[stack(-.062+i%4*.031,-.030-(i//4)*.031,(10 if i<6 else 3),cop) for i in range(7)]
+    three=[(-.030,-.018),(0,-.026),(.030,-.018)]; T=[stack(x,y,1,cop)[0] for x,y in three]
+    six=[stack(-.0465+i%4*.031,-.012-(i//4)*.031,(10 if i<6 else 3),cop) for i in range(7)]
     area((-.25,-.10,.38),(0,0,0),.16,3.4,'#FFE2B0'); area((.3,.22,.28),(0,.02,0),.2,1.8,'#BFD4FF'); area((0,-.4,.25),(0,0,0),.3,.7,'#FFF3DC')
-    look((0,-.33,.235),(0,.012,.012),55,3.2)
+    area((0,.25,.35),(0,0,0),.35,2.2,'#FFFFFF'); look((0,-.34,.30),(0,.018,.004),44,7)
     def anim(f):
         a=f<30     # 0-29: teen sikke; 30-79: tirsath
         for i,o in enumerate(T): u=min(1,max(0,(f-3-i*7)/9)); o.location.z=.0012+(1-u*u)*.16 if u<1 else .0012; o.rotation_euler=((1-u)*2.2,(1-u)*1.4,0); o.hide_render=not a or u<=0
@@ -177,7 +177,7 @@ if SET=='sikke':
         for s in six:
             for o in s: u=min(1,max(0,(f-32-k*.55)/7)); zz=.0012+s.index(o)*.0023; o.location.z=zz+(1-u*u)*.15; o.hide_render=a or u<=0; k+=1
 if SET=='seedhi':
-    sky(24,200,.26); expo=0
+    sky(27,205,.092); expo=-.05
     st=mat('sangmar','#EFE3CB',.42,bump=.12,scale=16,var=.10,coat=.2); rd=mat('kaaleen','#A3151B',.9,bump=.5,scale=90,var=.12); gold=mat('sona','#E9AE3A',.25,1); wall=mat('diw','#D9C39A',.85,bump=.3,scale=10,var=.15)
     n,ry,rz=31,.44,.235; W=2.3
     for i in range(n):
@@ -187,7 +187,7 @@ if SET=='seedhi':
     for sx in(-1,1): tube((sx*(W/2-.08),0,rz+.62),(sx*(W/2-.08),(n-1)*ry,n*rz+.62),.024,gold)
     top=n*rz; yt=(n-1)*ry
     for s,k in((0,1),(10,10),(20,20),(30,30)): 
-        y,z=s*ry,(s+1)*rz; x=-(W/2+.42); box((x,y+.05,z-.2),(.8,.5,.4),st,.02); tube((x,y+.1,z),(x,y+.1,z+.95),.022,gold); box((x,y+.1,z+1.12),(.86,.05,.44),mat('phrame','#8E1118',.4),.02); pic((x,y+.070,z+1.12),.82,.40,f'm{k}',rough=.5)
+        y,z=s*ry,(s+1)*rz; x=-(W/2+.30); box((x,y+.05,z-.2),(.8,.5,.4),st,.02); tube((x,y+.1,z),(x,y+.1,z+.95),.022,gold); box((x,y+.1,z+1.12),(.86,.05,.44),mat('phrame','#8E1118',.4),.02); pic((x,y+.070,z+1.12),.82,.40,f'm{k}',rough=.5)
     # aage kuch nahi: laal rok
     for k in range(9): box((-1.0+k*.25,yt+.34,top+.50),(.25,.07,.20),mat('rok%d'%(k%2),['#D8232A','#FFFFFF'][k%2],.5),.003,(0,0,0))
     for sx in(-1,1): tube((sx*1.05,yt+.34,top-.1),(sx*1.05,yt+.34,top+.62),.03,mat('loha','#2A2624',.4,.8))
@@ -207,11 +207,11 @@ if SET=='seedhi':
     def anim(f):
         """0-239 chadhna (kadam s: 0->30), 240-299 MTS ki taraf"""
         s=30*ease(f/239); g=ease((f-240)/59); y,z=s*ry,(s+1)*rz
-        p=Vector((.45,y-6.3,z+1.55)).lerp(Vector((2.55,MY-9.2,H+1.9)),g); t=Vector((-.05,y+.5,z+1.15)).lerp(Vector((2.45,MY,H+.95)),g); look(p,t,40,None)
+        p=Vector((.30,y-6.6,z+1.75)).lerp(Vector((2.55,MY-9.2,H+1.9)),g); t=Vector((-.05,y+.5,z+1.15)).lerp(Vector((2.45,MY,H+.95)),g); look(p,t,33,None)
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; bpy.context.view_layer.update()
         INFO[f]=dict(kadam=round(s,3),golu=q((0,y-.02,z)),golu_up=q((0,y-.02,z+1.5)),mts=q((MX,MY-.2,H+.1)),mts_up=q((MX,MY-.2,H+1.6)))
 if SET=='mez':
-    flat('#1B2550',.35); expo=.1
+    flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 
     o=box((0,.02,.19),(.172,.012,.35),ph,.012,(-.22,0,0)); box((0,.10,.10),(.05,.012,.22),ph,.004,(.55,0,0))
     SCR=[Vector((sx*.0785,.0,sz*.166)) for sz in(1,-1) for sx in(-1,1)]
@@ -221,10 +221,10 @@ if SET=='mez':
     lathe((-.36,.34,0),[(.07,0),(.07,.012),(.012,.02),(.010,.34)],mat('peetal','#C99A3C',.3,1),40); lathe((-.36,.34,.32),[(.12,0),(.06,.13),(.055,.13),(.115,0)],mat('shade','#F6D9A0',.8,emit=1.4),48); area((-.36,.33,.32),(-.2,0,0),.1,5,'#FFC878'); area((.5,-.5,.7),(0,0,.1),.4,5,'#FFE3BF'); area((0,.9,.8),(0,0,.2),.6,4,'#7C95FF')
     box((0,1.7,.7),(5,.05,3),mat('neeldiw','#2B3A6B',.9,bump=.15,scale=20)); random.seed(3)
     for k in range(16): bpy.ops.mesh.primitive_uv_sphere_add(radius=.012,location=(random.uniform(-.7,.7),1.62,random.uniform(.25,1.0))); bpy.context.object.data.materials.append(mat('jhalar%d'%(k%3),['#FFC35A','#FF8A5A','#FFE9B0'][k%3],.5,emit=22))
-    look((0,-1.02,.30),(0,.02,.195),62,2.2); bpy.context.view_layer.update()
+    look((0,-1.12,.34),(0,.02,.185),46,3.2); bpy.context.view_layer.update()
     INFO['screen']=[[round(x,5) for x in w2c(S,co,o.matrix_world@(v+Vector((0,-.0065,0))))] for v in SCR]
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.025; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=6; S.cycles.sample_clamp_indirect=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False
-R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
+R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 import time
 for f in range(A,B,STEP):
     t=time.time(); S.frame_set(f); 
