@@ -266,6 +266,62 @@ if SET=='raasta':
         look(Vector((0,-7.4+.5*a-1.0*g,1.75+1.0*g)),Vector((0,3,1.95-.15*g)),30-1.5*g,None); bpy.context.view_layer.update()
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; Y=E.location.y
         INFO[f]=dict(golu=q((0,0,0)),golu_up=q((0,0,1.6)),ghar=q((0,Y-.75,.2)),ghar_up=q((0,Y-.75,1.8)))
+def kursi(x,y,z,s=1,ry=0):
+    """daftar ki ghoomne wali kursi"""
+    b4=set(bpy.data.objects); g=mat('gaddi','#1F4E8C',.55,bump=.15,scale=60,var=.1); k=mat('kaala','#17181F',.35,.3); cr=mat('chrome','#C9CDD4',.18,1)
+    for a in range(5): tube((0,0,.09),(.30*math.cos(a*1.257),.30*math.sin(a*1.257),.06),.022,k); bpy.ops.mesh.primitive_uv_sphere_add(radius=.035,location=(.30*math.cos(a*1.257),.30*math.sin(a*1.257),.035)); bpy.context.object.data.materials.append(k)
+    cyl((0,0,.25),.028,.32,cr,20); box((0,0,.45),(.52,.50,.11),g,.045); box((0,.25,.82),(.50,.09,.62),g,.045,(-.10,0,0))
+    for sx in(-1,1): tube((sx*.29,.05,.45),(sx*.29,.05,.66),.018,k); box((sx*.29,-.02,.68),(.06,.32,.04),k,.015)
+    e=bpy.data.objects.new('k',None); C.objects.link(e)
+    for o in set(bpy.data.objects)-b4-{e}: o.parent=e
+    e.location=(x,y,z); e.scale=(s,)*3; e.rotation_euler=(0,0,ry); return e
+if SET=='khambe':
+    sky(30,205,.112); expo=-.05
+    far=mat('khet','#8FAE5A',.95,bump=.4,scale=2,var=.35); obj(mesh([(-2500,-60,-.02),(2500,-60,-.02),(2500,4000,-.02),(-2500,4000,-.02)],[(0,1,2,3)]),far)
+    obj(mesh([(-9,-12,.004),(9,-12,.004),(9,4.2,.004),(-9,4.2,.004)],[(0,1,2,3)]),mat('mitti','#C79C68',.95,bump=.6,scale=9,var=.25)); grass(22000,(-9,9),(4.0,16),mat('ghaas','#6F9A3E',.7,var=.3),.16)
+    for i in range(6):
+        for sx in(-1,1): tree(sx*(4.6+1.5*(i%2)),9+i*3.5,5.2+math.sin(i*1.7),2.1,5200)
+    # peeche shaakha daakghar
+    w=mat('chuna','#F0D9A2',.9,bump=.25,scale=14,var=.12); r=mat('geru','#A8402C',.85,bump=.2,scale=22,var=.15); box((0,11,1.5),(7.4,3,3.0),w,.03); box((0,9.47,.45),(7.42,.06,.9),r,.01); box((0,10.6,3.12),(8.2,4.2,.22),mat('chhat2','#B5492B',.8,bump=.3,scale=30),.04); pic((0,9.40,2.45),3.6,.56,'dg')
+    for x in(-2.5,2.5): box((x,9.46,1.6),(1.2,.08,1.1),mat('khid','#2F6FAE',.5),.02); box((x,9.42,1.6),(1.0,.04,.9),mat('kaanch','#20333B',.1,coat=1),0)
+    box((0,9.44,1.05),(1.2,.08,2.0),wood('lakdi','#5B3418','#94602F',2.2,.5),.02)
+    H=.375; BW=1.18
+    def khamba(x,n,hue):
+        L=[]
+        for k in range(n):
+            b4=set(bpy.data.objects); box((0,0,H/2),(BW,.8,H-.012),wood('bl'+hue,'#8A5A2E','#C08A4E',2.4,.5) ,.022); pic((0,-.408,H/2),BW-.10,H-.07,f'b{k+1}'); e=bpy.data.objects.new('e',None); C.objects.link(e)
+            for o in set(bpy.data.objects)-b4-{e}: o.parent=e
+            e.location=(x,0,k*H); L.append(e)
+        return L
+    LX,RX=-1.30,1.30; Lt=khamba(LX,5,'g'); Rt=khamba(RX,8,'r'); kl=kursi(LX+.30,.12,5*H,.72,-.25); kr=kursi(RX,.05,8*H,.95,.2)
+    def anim(f):
+        """0: aathwan khaana hawa me, girkar baithta hai (f 9). kursi upar uchhalti hai"""
+        u=min(1,f/8); d=.34*(1-u*u) if f<8 else .05*abs(math.sin((f-8)*.75))*math.exp(-(f-8)*.28); Rt[7].location.z=7*H+d; Rt[7].rotation_euler=(0,.10*(1-u),0); kr.location.z=8*H+d*1.55; kr.rotation_euler=(0,.12*(1-u),.2)
+        g=min(1,f/30); look(Vector((.10-.10*g,-8.7+.35*g,1.75)),Vector((0,0,2.02)),43,None); bpy.context.view_layer.update()
+        q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+        INFO[f]=dict(golu=q((0,-.55,0)),golu_up=q((0,-.55,1.5)),sur=q((LX-.22,-.05,5*H)),sur_up=q((LX-.22,-.05,5*H+1.5)),taj=q((RX,0,8*H)))
+if SET=='kadam':
+    flat('#BFD6EA',.42); expo=.12; wd=wood('lakdi','#5B3418','#94602F',2.2,.38); wd2=wood('lakdi2','#6F4422','#A87440',2.2,.4,(12,1,1)); w=mat('dw1','#F1DFB4',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#8E2A24',.7,bump=.15,scale=26,var=.1); iron=mat('loha','#2A2624',.4,.8)
+    fl=mat('farsh','#D9C6A0',.35,bump=.05,var=.12,coat=.25)
+    for i in range(-5,6):
+        for j in range(-9,9): box((i*.62,j*.62,-.02),(.612,.612,.04),fl if (i+j)%2 else mat('farsh2','#A34A3B',.35,var=.12,coat=.25),.004)
+    box((0,5.0,2.4),(6.6,.1,5.0),w); box((0,4.93,1.9),(6.6,.04,.10),wd); box((0,4.94,.95),(6.6,.04,1.9),r); box((3.25,0,2.4),(.1,11,5.0),w); box((3.19,0,.55),(.04,11,1.1),r); box((0,0,4.86),(6.6,11,.1),mat('chhat','#F7F2E6',.9))
+    for y0,y1,z0,z1 in((-5.5,-.2,0,5),(2.6,5.1,0,5),(-.2,2.6,0,1.3),(-.2,2.6,3.2,5)): box((-3.25,(y0+y1)/2,(z0+z1)/2),(.12,y1-y0,z1-z0),w,0)
+    for y in(-.2,.7,1.65,2.6): box((-3.22,y,2.25),(.07,.05,1.9),wd)
+    l=bpy.data.lights.new('s','SUN'); l.energy=5; l.angle=.012; l.color=hx('#FFDFA8')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((1,.40,-.60))).to_track_quat('-Z','Y').to_euler()
+    area((-3.0,1.2,2.3),(1,1.2,1.0),1.8,70,'#DDEBFF'); area((0,-3.6,4.5),(0,1.5,1),3.0,330,'#FFEBD0'); area((0,2.2,4.6),(0,3.4,1.6),1.8,120,'#FFF3DC')
+    # teen kadam + manch
+    ST=[('C',-.9,.34),('B',.35,.80),('A',1.6,1.26)]; WW=3.0
+    for n,y,h in ST: box((0,y+.62+1.2,h/2),(WW,1.25+2.4,h),wd2,.02); pic((0,y-.009,h-.23+.0),WW-.08,.40,'k'+n); box((0,y+.02,h-.012),(WW+.05,.08,.03),wd,.01)
+    top=1.74; box((0,3.75,top/2),(WW,1.8,top),wd2,.02); box((0,2.87,top-.012),(WW+.05,.08,.03),wd,.01); box((0,2.86,top-.24),(WW-.1,.02,.40),r,.005)
+    box((.0,3.35,top+.40),(1.55,.62,.78),wd,.02); box((0,3.30,top+.81),(1.70,.74,.05),wd2,.012); k=mat('kaala','#17181F',.3,.2)
+    box((.38,3.42,top+1.08),(.50,.05,.34),k,.015); box((.38,3.391,top+1.08),(.45,.004,.29),mat('scr','#8FD0FF',.3,emit=1.6),0); box((.38,3.45,top+.88),(.06,.05,.12),k,.005); box((.36,3.16,top+.845),(.40,.14,.02),k,.006)
+    for q in range(6): box((-.45+random.uniform(-.02,.02),3.25,top+.842+q*.012),(.28,.20,.010),mat('patra%d'%(q%3),['#FFF8E6','#F2DFAF','#E8EEF6'][q%3],.85),.001,(0,0,random.uniform(-.2,.2)))
+    kursi(-.05,3.95,top,1.05,.15); tube((-.62,4.7,4.8),(-.62,4.7,4.35),.012,iron); tube((.62,4.7,4.8),(.62,4.7,4.35),.012,iron); box((0,4.7,3.98),(1.66,.07,.80),wd,.02); pic((0,4.655,3.98),1.58,.72,'pa')
+    look((0,-6.9,2.55),(0,1.4,2.02),33,None); depth_out(4,13); bpy.context.view_layer.update(); q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+    for n,y,h in ST:
+        for i,x in enumerate((-.75,0,.75)): INFO[n+str(i)]=q((x,y+.55,h)); INFO[n+str(i)+'_up']=q((x,y+.55,h+1.5))
+    INFO['P']=q((-.05,3.2,top))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 

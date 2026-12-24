@@ -18,3 +18,10 @@ board('ant',(900,360),'#C4161C',[('सीढ़ी ख़त्म',170,'#FFFFFF
 
 for k in range(1,6): board(f'y{k}',(640,360),'#FFF6DC',[(str(k),230,'#C4161C',120),('साल',130,'#30232B',275)],'#C4161C')
 board('ghar',(900,260),'#8A4B2B',[('मेरा घर',170,'#FFF3D0',130)],'#F7D06A')
+
+# 'b1'..: PA reel
+for k in range(1,9): board(f'b{k}',(640,240),'#FFF6DC' if k<6 else '#FFE1DC',[(f'{k} साल',150,'#17803F' if k<6 else '#C4161C',118)],'#17803F' if k<6 else '#C4161C')
+board('pa',(700,320),'#17457A',[('PA',230,'#FFE08A',155)],'#FFE08A')
+board('dg',(1800,280),'#A3151B',[('डाकघर',190,'#FFF3D0',140)],'#F7D06A')
+for n,a,c in (('A','पहली लाइन','#17803F'),('B','दूसरी लाइन','#C77A12'),('C','सबसे आख़िर','#C4161C')):
+    im=Image.new('RGB',(2400,340),c); d=ImageDraw.Draw(im); d.rectangle((10,10,2390,330),outline='#FFF1CC',width=12); d.ellipse((60,30,340,310),fill='#FFFDF5'); d.text((200,165),n,font=f(230),fill=c,anchor='mm'); d.text((410,170),a,font=f(170),fill='#FFFFFF',anchor='lm'); im.save(f'{O}/k{n}.png')
