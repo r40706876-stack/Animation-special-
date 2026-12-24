@@ -228,7 +228,7 @@ if SET=='raasta':
     box((0,-.75,2.38),(4.8,.12,.12),lk,.01)
     box((0,.27,1.15),(1.15,.08,2.1),lk,.02); box((0,.225,1.12),(.98,.03,1.95),mat('andar','#3A2312',.9),0); box((-.62,.05,1.12),(.05,.5,1.95),bl,.01,(0,0,.5)); box((.62,.05,1.12),(.05,.5,1.95),bl,.01,(0,0,-.5))
     for x in(-1.55,1.55): box((x,.27,1.5),(.8,.08,.9),bl,.02); box((x,.23,1.5),(.62,.03,.72),mat('kaanch','#20333B',.1,coat=1),0); [cyl((x-.22+k*.11,.21,1.5),.01,.72,lk,8) for k in range(5)]
-    box((0,-.86,2.72),(1.9,.06,.58),lk,.02); pic((0,-.895,2.72),1.82,.52,'ghar')
+    box((0,-1.42,2.78),(2.1,.06,.64),lk,.02); pic((0,-1.455,2.78),2.02,.58,'ghar')
     for x in(-2.15,2.15): lathe((x,-.95,.2),[(.13,0),(.19,.2),(.21,.28),(.18,.29),(.17,.24)],mat('gamla','#B4562F',.85,bump=.3)); leaves((x,-.95,.72),.28,420,mat('pauda','#4C8C33',.5,var=.3),.07,1)
     E=bpy.data.objects.new('gharE',None); C.objects.link(E)
     for o in set(bpy.data.objects)-before-{E}: o.parent=E
@@ -254,11 +254,14 @@ if SET=='raasta':
     for k in range(12): cyl((.2+k*.34,0,0),.06,.34,mat('rok%d'%(k%2),['#D8232A','#FFFFFF'][k%2],.4),20,(0,math.pi/2,0))
     P=bpy.data.objects.new('p',None); C.objects.link(P)
     for o in set(bpy.data.objects)-b4-{P}: o.parent=P
-    P.location=(-2.05,2.4,1.12); box((-2.15,2.4,.62),(.26,.26,1.24),mat('rokk','#D8232A',.4),.03); box((2.12,2.4,.56),(.12,.12,1.12),mat('loha','#2A2624',.4,.8),.01)
+    P.location=(-2.05,2.4,1.12); KH=[box((-2.15,2.4,.62),(.26,.26,1.24),mat('rokk','#D8232A',.4),.03),box((2.12,2.4,.56),(.12,.12,1.12),mat('loha','#2A2624',.4,.8),.01)]
     def anim(f):
         """0-29 ghar paas aata hai, 30-62 ghar bhaagta hai, bore 1..5 nikalte hain, rok girti hai"""
         a=min(1,f/29); g=ease((f-30)/32); E.location=(0,(7.2-1.6*a)+(50-5.6)*g,0)
         for k,(e,s) in enumerate(YP): u=min(1,max(0,(f-35-k*5)/6)); q=max(.0001,(1+2.7*(u-1)**3+1.7*(u-1)**2) if u<1 else 1); e.scale=(s*q,)*3
+        pu=min(1,max(.001,(f-44)/6)); P.scale=(pu,)*3; P.location.z=1.12*pu
+        for o,h in zip(KH,(.62,.56)): o.scale.z=pu; o.location.z=h*pu
+        for o in list(P.children)+KH: o.hide_render=f<44
         r=ease((f-54)/9); r=r+.05*math.sin((f-63)*.9)*math.exp(-(f-63)*.25) if f>=63 else r; P.rotation_euler=(0,-math.pi/2*.94*(1-r),0)
         look(Vector((0,-7.4+.5*a-1.0*g,1.75+1.0*g)),Vector((0,3,1.95-.15*g)),30-1.5*g,None); bpy.context.view_layer.update()
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; Y=E.location.y
