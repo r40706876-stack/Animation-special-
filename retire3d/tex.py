@@ -1,0 +1,17 @@
+"""Hindi likhai wale textures (Blender devanagari theek nahi jodta, isliye PIL + RAQM)."""
+import sys,os
+from PIL import Image,ImageDraw,ImageFont
+F=sys.argv[1]; O=sys.argv[2]; os.makedirs(O,exist_ok=True)
+def f(s,w=800):
+    x=ImageFont.truetype(F,s,layout_engine=ImageFont.Layout.RAQM); x.set_variation_by_axes([w]); return x
+def board(n,wh,bg,lines,border=None):
+    im=Image.new('RGB',wh,bg); d=ImageDraw.Draw(im); W,H=wh
+    if border: d.rounded_rectangle((14,14,W-14,H-14),20,outline=border,width=9)
+    for t,s,c,y in lines: d.text((W/2,y),t,font=f(s),fill=c,anchor='mm')
+    im.save(f'{O}/{n}.png')
+board('naam',(1600,340),'#A3151B',[('शाखा डाकघर',190,'#FFF3D0',150),('BRANCH POST OFFICE',62,'#F7D06A',275)],'#F7D06A')
+board('patr',(300,360),'#B3151B',[('डाक',150,'#FFF3D0',130),('POST',70,'#F7D06A',270)])
+board('cal',(420,560),'#FBF7EC',[('दिसंबर',90,'#B3151B',75),('2026',70,'#30232B',165),('24',230,'#30232B',360)])
+board('mts',(1000,340),'#17457A',[('MTS',190,'#FFFFFF',130),('पहला महीना',90,'#FFE08A',270)],'#FFE08A')
+for n,a in((1,'आज'),(10,'10 साल'),(20,'20 साल'),(30,'30 साल')): board(f'm{n}',(640,300),'#FFF6DC',[(a,150,'#8E1118',150)],'#8E1118')
+board('ant',(900,360),'#C4161C',[('सीढ़ी ख़त्म',170,'#FFFFFF',180)],'#FFFFFF')
