@@ -1,0 +1,43 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "एक लाख?",
+    "मतलब पहली बार सिर्फ़ तीन सौ?",
+    "वाह! तो पैंसठ की उम्र में और ज़्यादा?",
+    "बीस में लगा... तो पचास के बाद सालाना बढ़त बंद?",
+    "जो मुझे तीस साल में, उसे पहले महीने में? रमेश को अभी भेजता हूँ!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "आज जी डी एस बने हो... तो रिटायरमेंट पर तुम्हारा वेतन कितना होगा?",
+    "रुक! पहले तीन छोटे नियम समझ।",
+    "तेरा मूल वेतन, यानी टी आर सी ए, दस हज़ार। हर साल बढ़ता है, सौ पर तीन रुपये।",
+    "हाँ। ऊपर से डी ए, आज सौ पर तिरसठ रुपये। तो कुल बने, सोलह हज़ार तीन सौ।",
+    "दस साल बाद, बाईस हज़ार। बीस साल बाद, साढ़े उनतीस। तीस साल बाद, करीब चालीस हज़ार!",
+    "नहीं! टी आर सी ए की सीढ़ी में इकतीस पायदान हैं। तीस साल में आख़िरी आ जाता है।",
+    "आज के नियम से, हाँ। फिर डी ए या वेतन आयोग से ही बढ़ेगा। ये चार्ट सेव कर लो।",
+    "और एम टी एस को करीब सैंतीस हज़ार... पहले महीने से!",
+    "तुम लिखो... किस उम्र में लगे थे? हम बताएँगे, रिटायरमेंट पर कितना बनेगा।",
+    "तैयारी बिल्कुल ज़ीरो से, चित्रों से। पहले डेमो देखो, पोस्टल एज डॉट इन पर।"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
