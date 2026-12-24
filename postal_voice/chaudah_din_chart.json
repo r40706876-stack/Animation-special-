@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "lines": [],
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पिछले नियम से, एक जनवरी दो हज़ार चौबीस तक जॉइन किया है, तो दो हज़ार सत्ताईस में एम टी एस का पेपर दे पाओगे। और एक जनवरी दो हज़ार बाईस तक जॉइन किया है, तो पोस्टमैन का भी दे पाओगे!"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
