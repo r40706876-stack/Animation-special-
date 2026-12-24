@@ -211,6 +211,58 @@ if SET=='seedhi':
         p=Vector((.30,y-6.6,z+1.75)).lerp(Vector((2.75,MY-11.2,H+2.3)),g); t=Vector((-.05,y+.5,z+1.15)).lerp(Vector((2.72,MY,H+.75)),g); look(p,t,33-3*g,None)
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; bpy.context.view_layer.update()
         INFO[f]=dict(kadam=round(s,3),golu=q((0,y-.02,z)),golu_up=q((0,y-.02,z+1.5)),mts=q((MX,MY-.2,H+.1)),mts_up=q((MX,MY-.2,H+1.6)))
+if SET=='raasta':
+    sky(30,212,.112); expo=-.05
+    def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
+    before=set(bpy.data.objects)
+    w=mat('chuna','#F0D9A2',.9,bump=.25,scale=14,var=.12); red=mat('geru','#A8402C',.85,bump=.2,scale=22,var=.15); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); bl=wood('darwaza','#1D4E86','#2F6FAE',3,.5,(8,1,1)); lk=wood('lakdi','#5B3418','#94602F',2.2,.5); st=mat('patthar','#A99A86',.85,bump=.5,scale=14,var=.2)
+    box((0,2.0,1.35),(4.6,3.4,2.7),w,.03); box((0,.28,.3),(4.62,.06,.6),red,.01); box((0,-.25,.1),(5.0,1.3,.2),st,.03)
+    ty=mat('khaprail','#B5492B',.8,bump=.4,scale=30,var=.25)
+    for side in(-1,1):
+        a=.52
+        for r in range(9):   # khaprail ki kataar
+            d=(r+.5)*.40; y=2.0+side*(.05+d*math.cos(a)); z=4.05-d*math.sin(a); box((0,y,z),(5.5,.46,.09),ty,.03,(-side*a+side*.06,0,0))
+            for q in range(18): cyl((-2.6+q*.306,y,z+.05),.075,.46,ty,10,(math.pi/2-side*a,0,0)) if side<0 else None
+    obj(mesh([(-2.3,.3,2.7),(-2.3,3.7,2.7),(-2.3,2.0,3.9)],[(0,1,2)]),w); obj(mesh([(2.3,.3,2.7),(2.3,3.7,2.7),(2.3,2.0,3.9)],[(0,1,2)]),w)
+    for x in(-2.2,-.95,.95,2.2): cyl((x,-.75,1.25),.07,2.2,lk,14)
+    box((0,-.75,2.38),(4.8,.12,.12),lk,.01)
+    box((0,.27,1.15),(1.15,.08,2.1),lk,.02); box((0,.225,1.12),(.98,.03,1.95),mat('andar','#3A2312',.9),0); box((-.62,.05,1.12),(.05,.5,1.95),bl,.01,(0,0,.5)); box((.62,.05,1.12),(.05,.5,1.95),bl,.01,(0,0,-.5))
+    for x in(-1.55,1.55): box((x,.27,1.5),(.8,.08,.9),bl,.02); box((x,.23,1.5),(.62,.03,.72),mat('kaanch','#20333B',.1,coat=1),0); [cyl((x-.22+k*.11,.21,1.5),.01,.72,lk,8) for k in range(5)]
+    box((0,-.86,2.72),(1.9,.06,.58),lk,.02); pic((0,-.895,2.72),1.82,.52,'ghar')
+    for x in(-2.15,2.15): lathe((x,-.95,.2),[(.13,0),(.19,.2),(.21,.28),(.18,.29),(.17,.24)],mat('gamla','#B4562F',.85,bump=.3)); leaves((x,-.95,.72),.28,420,mat('pauda','#4C8C33',.5,var=.3),.07,1)
+    E=bpy.data.objects.new('gharE',None); C.objects.link(E)
+    for o in set(bpy.data.objects)-before-{E}: o.parent=E
+    far=mat('khet','#8FAE5A',.95,bump=.4,scale=2,var=.35); obj(mesh([(-2500,-60,-.02),(2500,-60,-.02),(2500,4000,-.02),(-2500,4000,-.02)],[(0,1,2,3)]),far)
+    V=[];F=[]; ys=[-14+i*.8 for i in range(150)]
+    for i,y in enumerate(ys): V+=[(-1.75-.12*math.sin(y*1.7),y,.004),(1.75+.12*math.sin(y*1.3+1),y,.004)]; F+=[(2*i-2,2*i-1,2*i+1,2*i)] if i else []
+    obj(mesh(V,F),mat('mitti','#BE9160',.95,bump=.7,scale=9,var=.3))
+    grass(30000,(-9,9),(-5,24),mat('ghaas','#6F9A3E',.7,var=.3),.16,lambda x,y:abs(x)<1.85)
+    for i in range(7):
+        for sx in(-1,1): tree(sx*(7.6+1.2*math.sin(i*2.3+sx)),6+i*8.5+sx*1.5,6.2+math.sin(i*1.7),2.3,5200)
+    for i in range(10): 
+        for sx in(-1,1): leaves((sx*(3.4+.4*math.sin(i*3)),1+i*5.2+sx,.35),.6,650,mat('jhaadi%d'%(i%2),['#3E7A2C','#6A9A3C'][i%2],.6,var=.3),.09,.8)
+    for i in range(14): x=-420+i*65; bpy.ops.mesh.primitive_uv_sphere_add(radius=60+22*math.sin(i*1.9),location=(x,430+30*math.sin(i*2.3),-38),segments=48,ring_count=24); o=bpy.context.object; o.scale.z=.62; o.data.materials.append(mat('pahaad%d'%(i%2),['#8FA9B8','#9DB5B0'][i%2],1)); [setattr(q,'use_smooth',True) for q in o.data.polygons]
+    cl=mat('baadal','#FFFFFF',1.0,emit=.25)
+    for i,(cx,cy,cz) in enumerate(((-16,70,24),(14,80,30),(-4,95,36),(24,70,20),(-28,85,33))):
+        for q in range(7): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=random.uniform(1.3,2.8),location=(cx+q*1.5-4,cy+random.uniform(-1,1),cz+random.uniform(-.5,.8))); o=bpy.context.object; o.scale.z=.62; o.data.materials.append(cl); [setattr(f,'use_smooth',True) for f in o.data.polygons]
+    YP=[]
+    for k,(x,y,s) in enumerate(((-2.0,6.5,1.0),(2.1,10.5,1.25),(-2.2,15.5,1.55),(2.3,22,1.95),(-2.4,30,2.5))):
+        b4=set(bpy.data.objects); tube((0,.03,0),(0,.03,1.0),.035,mat('loha','#2A2624',.4,.8)); box((0,.0,1.35),(1.28,.05,.76),mat('phrame','#8E1118',.4),.02); pic((0,-.03,1.35),1.22,.69,f'y{k+1}'); e=bpy.data.objects.new('e',None); C.objects.link(e)
+        for o in set(bpy.data.objects)-b4-{e}: o.parent=e
+        e.location=(x,y,0); YP.append((e,s))
+    b4=set(bpy.data.objects)
+    for k in range(12): cyl((.2+k*.34,0,0),.06,.34,mat('rok%d'%(k%2),['#D8232A','#FFFFFF'][k%2],.4),20,(0,math.pi/2,0))
+    P=bpy.data.objects.new('p',None); C.objects.link(P)
+    for o in set(bpy.data.objects)-b4-{P}: o.parent=P
+    P.location=(-2.05,2.4,1.12); box((-2.15,2.4,.62),(.26,.26,1.24),mat('rokk','#D8232A',.4),.03); box((2.12,2.4,.56),(.12,.12,1.12),mat('loha','#2A2624',.4,.8),.01)
+    def anim(f):
+        """0-29 ghar paas aata hai, 30-62 ghar bhaagta hai, bore 1..5 nikalte hain, rok girti hai"""
+        a=min(1,f/29); g=ease((f-30)/32); E.location=(0,(7.2-1.6*a)+(50-5.6)*g,0)
+        for k,(e,s) in enumerate(YP): u=min(1,max(0,(f-35-k*5)/6)); q=max(.0001,(1+2.7*(u-1)**3+1.7*(u-1)**2) if u<1 else 1); e.scale=(s*q,)*3
+        r=ease((f-54)/9); r=r+.05*math.sin((f-63)*.9)*math.exp(-(f-63)*.25) if f>=63 else r; P.rotation_euler=(0,-math.pi/2*.94*(1-r),0)
+        look(Vector((0,-7.4+.5*a-1.0*g,1.75+1.0*g)),Vector((0,3,1.95-.15*g)),30-1.5*g,None); bpy.context.view_layer.update()
+        q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; Y=E.location.y
+        INFO[f]=dict(golu=q((0,0,0)),golu_up=q((0,0,1.6)),ghar=q((0,Y-.75,.2)),ghar_up=q((0,Y-.75,1.8)))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 
