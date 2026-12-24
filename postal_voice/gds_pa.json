@@ -1,0 +1,41 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "आठ साल? क्यों भैया?",
+    "मतलब, आठ साल बाद मैं पी ए बन जाऊँगा?",
+    "मतलब मैं लाइन में सबसे पीछे हूँ!",
+    "ये तो रमेश को भी नहीं पता होगा! अभी भेजता हूँ।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पी ए बनने के लिए सुरेश को पाँच साल... और तुझे आठ साल?",
+    "सत्रह जून दो हज़ार बाईस तक जी डी एस लगे, तो पाँच साल। उसके बाद लगे, तो आठ साल।",
+    "पक्का नहीं। पी ए की सीट तीन लाइन में मिलती है।",
+    "पहली लाइन, ए। पोस्टमैन को तीन साल, या एम टी एस को पाँच साल।",
+    "दूसरी लाइन, बी। जो जी डी एस से एम टी एस या पोस्टमैन बना। उसके जी डी एस वाले साल भी जुड़ेंगे।",
+    "तीसरी लाइन, सी। सीधे जी डी एस। ए और बी से सीट बची, तभी मिलेगी।",
+    "हाँ। इसलिए पहले एम टी एस या पोस्टमैन बन, और आगे की लाइन में आ जा। ये चार्ट सेव कर लो।",
+    "अपनी जॉइनिंग तारीख लिखो। साल और लाइन, हम बताएँगे।",
+    "तैयारी चित्रों से, बिल्कुल ज़ीरो से। पहले डेमो देखो, पोस्टल एज डॉट इन पर।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
