@@ -20,7 +20,7 @@ for k in range(1,6): board(f'y{k}',(640,360),'#FFF6DC',[(str(k),230,'#C4161C',12
 board('ghar',(900,260),'#8A4B2B',[('मेरा घर',170,'#FFF3D0',130)],'#F7D06A')
 
 # 'b1'..: PA reel
-for k in range(1,9): board(f'b{k}',(640,240),'#FFF6DC' if k<6 else '#FFE1DC',[(f'{k} साल',150,'#17803F' if k<6 else '#C4161C',118)],'#17803F' if k<6 else '#C4161C')
+for k in range(1,9): board(f'b{k}',(640,240),'#0E6B33' if k<6 else '#B01218',[(f'{k} साल',160,'#FFFDF0',118)],'#FFE9A8')
 board('pa',(700,320),'#17457A',[('PA',230,'#FFE08A',155)],'#FFE08A')
 board('dg',(1800,280),'#A3151B',[('डाकघर',190,'#FFF3D0',140)],'#F7D06A')
 for n,a,c in (('A','पहली लाइन','#17803F'),('B','दूसरी लाइन','#C77A12'),('C','सबसे आख़िर','#C4161C')):

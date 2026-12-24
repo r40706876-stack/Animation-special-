@@ -276,7 +276,7 @@ def kursi(x,y,z,s=1,ry=0):
     for o in set(bpy.data.objects)-b4-{e}: o.parent=e
     e.location=(x,y,z); e.scale=(s,)*3; e.rotation_euler=(0,0,ry); return e
 if SET=='khambe':
-    sky(30,205,.112); expo=-.05
+    sky(30,205,.10); expo=-.32
     far=mat('khet','#8FAE5A',.95,bump=.4,scale=2,var=.35); obj(mesh([(-2500,-60,-.02),(2500,-60,-.02),(2500,4000,-.02),(-2500,4000,-.02)],[(0,1,2,3)]),far)
     obj(mesh([(-9,-12,.004),(9,-12,.004),(9,4.2,.004),(-9,4.2,.004)],[(0,1,2,3)]),mat('mitti','#C79C68',.95,bump=.6,scale=9,var=.25)); grass(22000,(-9,9),(4.0,16),mat('ghaas','#6F9A3E',.7,var=.3),.16)
     for i in range(6):
@@ -297,7 +297,7 @@ if SET=='khambe':
     def anim(f):
         """0: aathwan khaana hawa me, girkar baithta hai (f 9). kursi upar uchhalti hai"""
         u=min(1,f/8); d=.34*(1-u*u) if f<8 else .05*abs(math.sin((f-8)*.75))*math.exp(-(f-8)*.28); Rt[7].location.z=7*H+d; Rt[7].rotation_euler=(0,.10*(1-u),0); kr.location.z=8*H+d*1.55; kr.rotation_euler=(0,.12*(1-u),.2)
-        g=min(1,f/30); look(Vector((.10-.10*g,-8.7+.35*g,1.75)),Vector((0,0,2.02)),43,None); bpy.context.view_layer.update()
+        g=min(1,f/30); look(Vector((.10-.10*g,-9.3+.35*g,1.75)),Vector((0,0,2.06)),43,None); bpy.context.view_layer.update()
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
         INFO[f]=dict(golu=q((0,-.55,0)),golu_up=q((0,-.55,1.5)),sur=q((LX-.22,-.05,5*H)),sur_up=q((LX-.22,-.05,5*H+1.5)),taj=q((RX,0,8*H)))
 if SET=='kadam':
@@ -311,9 +311,9 @@ if SET=='kadam':
     l=bpy.data.lights.new('s','SUN'); l.energy=5; l.angle=.012; l.color=hx('#FFDFA8')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((1,.40,-.60))).to_track_quat('-Z','Y').to_euler()
     area((-3.0,1.2,2.3),(1,1.2,1.0),1.8,70,'#DDEBFF'); area((0,-3.6,4.5),(0,1.5,1),3.0,330,'#FFEBD0'); area((0,2.2,4.6),(0,3.4,1.6),1.8,120,'#FFF3DC')
     # teen kadam + manch
-    ST=[('C',-.9,.34),('B',.35,.80),('A',1.6,1.26)]; WW=3.0
+    ST=[('C',-.9,.48),('B',.35,.96),('A',1.6,1.44)]; WW=3.0
     for n,y,h in ST: box((0,y+.62+1.2,h/2),(WW,1.25+2.4,h),wd2,.02); pic((0,y-.009,h-.23+.0),WW-.08,.40,'k'+n); box((0,y+.02,h-.012),(WW+.05,.08,.03),wd,.01)
-    top=1.74; box((0,3.75,top/2),(WW,1.8,top),wd2,.02); box((0,2.87,top-.012),(WW+.05,.08,.03),wd,.01); box((0,2.86,top-.24),(WW-.1,.02,.40),r,.005)
+    top=1.92; box((0,3.75,top/2),(WW,1.8,top),wd2,.02); box((0,2.87,top-.012),(WW+.05,.08,.03),wd,.01); box((0,2.845,top-.24),(WW-.1,.02,.40),mat('neela','#17457A',.4),.005)
     box((.0,3.35,top+.40),(1.55,.62,.78),wd,.02); box((0,3.30,top+.81),(1.70,.74,.05),wd2,.012); k=mat('kaala','#17181F',.3,.2)
     box((.38,3.42,top+1.08),(.50,.05,.34),k,.015); box((.38,3.391,top+1.08),(.45,.004,.29),mat('scr','#8FD0FF',.3,emit=1.6),0); box((.38,3.45,top+.88),(.06,.05,.12),k,.005); box((.36,3.16,top+.845),(.40,.14,.02),k,.006)
     for q in range(6): box((-.45+random.uniform(-.02,.02),3.25,top+.842+q*.012),(.28,.20,.010),mat('patra%d'%(q%3),['#FFF8E6','#F2DFAF','#E8EEF6'][q%3],.85),.001,(0,0,random.uniform(-.2,.2)))
@@ -322,6 +322,14 @@ if SET=='kadam':
     for n,y,h in ST:
         for i,x in enumerate((-.75,0,.75)): INFO[n+str(i)]=q((x,y+.55,h)); INFO[n+str(i)+'_up']=q((x,y+.55,h+1.5))
     INFO['P']=q((-.05,3.2,top))
+    for X in(-2.0,2.0):
+        box((X,4.86,3.35),(1.10,.22,1.35),wd,.015)
+        for a in range(3):
+            for b in range(4):
+                x=X-.345+a*.345; z=2.86+b*.325; box((x,4.745,z),(.31,.04,.29),mat('andhera','#2C170B',.9),.004)
+                for q_ in range(random.randint(3,7)): c=random.choice(['#FFF8E6','#F6E3B4','#E9B9A0','#F2DFAF','#DCE9F5']); box((x-.11+q_*.036,4.715,z-.03),(.012,.05,.19+random.uniform(-.03,.02)),mat('chit'+c,c,.85),.001,(0,random.uniform(-.14,.10),0))
+    for X in(-1.32,1.32):
+        lathe((X,3.2,top),[(.12,0),(.17,.2),(.19,.27),(.16,.28),(.15,.23)],mat('gamla','#B4562F',.85,bump=.3)); leaves((X,3.2,top+.52),.27,520,mat('pauda','#4C8C33',.5,var=.3),.075,1)
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 
