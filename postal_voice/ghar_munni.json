@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "पाँच साल घर नहीं जा पाऊँगा? ट्रांसफर मिलने के बाद भी?",
+    "मैंने तो सीधा सोचा है! पहले यहीं गुजरात में थोड़ा पास आ जाऊँ... फिर घर, बिहार।",
+    "तो भैया... रास्ता बंद?",
+    "रमेश भी यही गलती करने वाला है... उसे अभी भेजता हूँ!",
+    "माँ... मुन्नी की शादी की तारीख़ मुझसे पूछकर रखना!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "हाँ! जो तूने सोच रखा है, वही किया... तो नहीं।",
+    "यहीं फँसेगा! नया आदेश है। गुजरात में एक बार बदला, तो बिहार के लिए पाँच साल रुक।",
+    "बंद नहीं, उल्टा है! पहले सीधा बिहार, चाहे घर से दूर मिले। फिर एक साल बाद, घर के पास।",
+    "तुम भी लिखो... घर कहाँ है, और नौकरी कहाँ?",
+    "क्या पता, वहाँ का कोई जी डी एस यहाँ आना चाहता हो! म्यूचुअल साथी ढूँढो, पोस्टल एज डॉट इन पर, बिल्कुल फ्री।"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
