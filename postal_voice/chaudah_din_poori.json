@@ -1,0 +1,40 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "lines": [],
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "वही तो!",
+    "मतलब, दो हज़ार सत्ताईस का पेपर गया?",
+    "और जिसका साल बच गया?",
+    "और पी ए के लिए कितने साल?"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.8
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पर तेरे तो तीन साल पूरे हैं!",
+    "तीन साल पूरे हुए पंद्रह जनवरी को। पर गिनती बंद हो गई, एक जनवरी को!",
+    "हाँ, इस बार गया। पर तुम अपनी तारीख मिला लो! पिछले नियम से, एम टी एस के लिए, एक जनवरी दो हज़ार चौबीस तक। और पोस्टमैन के लिए, एक जनवरी दो हज़ार बाईस तक।",
+    "दो हज़ार चौबीस में लगा कोई साथी है? उसे ये अभी भेज दो।",
+    "अपनी जॉइनिंग की तारीख लिखो, तुम्हारा साल हम बताएँगे।",
+    "वो आज से पढ़े! पोस्टल एज पर पूरा सिलेबस चित्रों से, बिल्कुल ज़ीरो लेवल से। पहले डेमो देखो।",
+    "अगली वीडियो में!"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
