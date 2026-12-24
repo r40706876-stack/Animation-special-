@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "lines": [],
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "दो हज़ार बाईस, या दो हज़ार चौबीस वाला कोई साथी है? उसे ये अभी भेज दो।"
+   ],
+   "takes": 3,
+   "good": [
+    0.86,
+    0.8
+   ]
+  }
+ }
+}
