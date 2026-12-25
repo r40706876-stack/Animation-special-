@@ -1,0 +1,18 @@
+name: pdf_dekho
+on:
+  push:
+    branches: ['reel/gds-retire-3d']
+    paths: ['pdf_dekho.txt']
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: |
+          sudo apt-get install -y -q poppler-utils >/dev/null
+          mkdir /tmp/o
+          for i in $(cat pdf_dekho.txt); do curl -skL --retry 4 -m 200 "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=$i" -o /tmp/$i.pdf; pdfinfo /tmp/$i.pdf | grep Pages > /tmp/o/$i.info || true; pdftotext -layout /tmp/$i.pdf /tmp/o/$i.txt || true; pdftoppm -r 110 -gray -jpeg -jpegopt quality=60 -l 70 /tmp/$i.pdf /tmp/o/$i || true; done
+          ls -la /tmp/o | head -200
+          cd /tmp/o && git init -q . && git add -A && git -c user.name=bot -c user.email=b@b commit -qm pdf && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:pdf-dekho
