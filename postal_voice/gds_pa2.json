@@ -1,0 +1,20 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पहली लाइन, ए। अगर एम टी एस बनकर पाँच साल नौकरी कर ली, या पोस्टमैन बनकर तीन साल, तो तू यहाँ।",
+    "दूसरी लाइन, बी। अगर जी डी एस, और एम टी एस या पोस्टमैन की नौकरी मिलाकर, पाँच या आठ साल पूरे हो गए, तो तू यहाँ।",
+    "तीसरी लाइन, सी। अगर अभी सिर्फ़ जी डी एस है, और पाँच या आठ साल पूरे हो गए, तो तू यहाँ। पर सीट बची, तभी मिलेगी।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
