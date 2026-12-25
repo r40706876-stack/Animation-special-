@@ -330,7 +330,7 @@ if SET=='kadam':
                 for q_ in range(random.randint(3,7)): c=random.choice(['#FFF8E6','#F6E3B4','#E9B9A0','#F2DFAF','#DCE9F5']); box((x-.11+q_*.036,4.715,z-.03),(.012,.05,.19+random.uniform(-.03,.02)),mat('chit'+c,c,.85),.001,(0,random.uniform(-.14,.10),0))
     for X in(-1.32,1.32):
         lathe((X,3.2,top),[(.12,0),(.17,.2),(.19,.27),(.16,.28),(.15,.23)],mat('gamla','#B4562F',.85,bump=.3)); leaves((X,3.2,top+.52),.27,520,mat('pauda','#4C8C33',.5,var=.3),.075,1)
-if SET in('natija','dilli'):
+if SET in('natija','dilli','ulta'):
     flat('#BFD6EA',.42); expo=.10; wd=wood('lakdi','#5B3418','#94602F',2.2,.38); w=mat('dw1','#F1DFB4',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#8E2A24',.7,bump=.15,scale=26,var=.1)
     fl=mat('farsh','#D9C6A0',.35,bump=.05,var=.12,coat=.25); f2=mat('farsh2','#A34A3B',.35,var=.12,coat=.25)
     for i in range(-6,7):
@@ -351,11 +351,11 @@ if SET in('natija','dilli'):
     q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
     if SET=='dilli': HL,HR=.86,1.62; khamba(-X,HL,'n38','#2E9A57'); khamba(X,HR,'n96','#C9382C')
     else:
-        HL=HR=1.62; khamba(-X,HL,'n96','#D9A83A'); kr=khamba(X,HR,'n96','#D9A83A'); box((X,0,.004),(WW+.34,1.46,.008),mat('gaddha','#160D0A',.95),0)
+        HL,HR=(1.62,1.62) if SET=='natija' else (.86,1.62); khamba(-X,HL,'n96' if SET=='natija' else 'n38','#D9A83A' if SET=='natija' else '#2E9A57'); kr=khamba(X,HR,'n96','#D9A83A' if SET=='natija' else '#C9382C'); box((X,0,.004),(WW+.34,1.46,.008),mat('gaddha','#160D0A',.95),0)
         for a,b,cx,cy in((WW+.46,.07,0,-.76),(WW+.46,.07,0,.76),(.07,1.52,-(WW+.40)/2,0),(.07,1.52,(WW+.40)/2,0)): box((X+cx,cy,.018),(a,b,.036),mat('peela','#E0A32B',.4),.008)
     def anim(f):
         d=0
-        if SET=='natija': u=max(0,min(1,(f-2)/17)); d=(1.50)*(u*u*(3-2*u))+(.05*abs(math.sin((f-19)*.8))*math.exp(-(f-19)*.25)*-1 if f>19 else 0); kr.location.z=-d; kr.rotation_euler=(0,.035*math.sin(f*1.9)*(1-u)*(f>0),0)
+        if SET!='dilli': u=max(0,min(1,(f-2)/17)); d=(1.50)*(u*u*(3-2*u))+(.05*abs(math.sin((f-19)*.8))*math.exp(-(f-19)*.25)*-1 if f>19 else 0); kr.location.z=-d; kr.rotation_euler=(0,.035*math.sin(f*1.9)*(1-u)*(f>0),0)
         look(Vector((0,-9.6,2.05)),Vector((0,0,2.02)),42,None); bpy.context.view_layer.update()
         INFO[f]=dict(sur=q((-X,-.2,HL)),sur_up=q((-X,-.2,HL+1.5)),golu=q((X,-.2,HR-d)),golu_up=q((X,-.2,HR-d+1.5)),zam=q((X,-.56,0)))
 if SET=='mez':
