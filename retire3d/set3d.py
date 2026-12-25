@@ -330,6 +330,34 @@ if SET=='kadam':
                 for q_ in range(random.randint(3,7)): c=random.choice(['#FFF8E6','#F6E3B4','#E9B9A0','#F2DFAF','#DCE9F5']); box((x-.11+q_*.036,4.715,z-.03),(.012,.05,.19+random.uniform(-.03,.02)),mat('chit'+c,c,.85),.001,(0,random.uniform(-.14,.10),0))
     for X in(-1.32,1.32):
         lathe((X,3.2,top),[(.12,0),(.17,.2),(.19,.27),(.16,.28),(.15,.23)],mat('gamla','#B4562F',.85,bump=.3)); leaves((X,3.2,top+.52),.27,520,mat('pauda','#4C8C33',.5,var=.3),.075,1)
+if SET in('natija','dilli'):
+    flat('#BFD6EA',.42); expo=.10; wd=wood('lakdi','#5B3418','#94602F',2.2,.38); w=mat('dw1','#F1DFB4',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#8E2A24',.7,bump=.15,scale=26,var=.1)
+    fl=mat('farsh','#D9C6A0',.35,bump=.05,var=.12,coat=.25); f2=mat('farsh2','#A34A3B',.35,var=.12,coat=.25)
+    for i in range(-6,7):
+        for j in range(-12,10): box((i*.62,j*.62,-.02),(.612,.612,.04),fl if (i+j)%2 else f2,.004)
+    box((0,5.6,2.9),(8.2,.1,6.0),w); box((0,5.53,1.9),(8.2,.04,.10),wd); box((0,5.54,.95),(8.2,.04,1.9),r); box((0,0,5.8),(8.2,13,.1),mat('chhat','#F7F2E6',.9))
+    for sx in(-1,1): box((sx*4.0,0,2.9),(.1,13,6.0),w); box((sx*3.94,0,.95),(.04,13,1.9),r)
+    # suchna patt
+    box((0,5.46,3.15),(3.5,.08,1.75),wd,.02); box((0,5.41,3.15),(3.3,.02,1.55),mat('kapda','#2F5E46',.95,bump=.3,scale=60),0); pic((0,5.38,3.70),1.9,.36,'natija')
+    for k in range(8): box((-1.25+(k%4)*.83,5.385,3.18-.50*(k//4)),(.60,.008,.40),mat('kagaz%d'%(k%3),['#FFFDF2','#F6E9C6','#E9F0F7'][k%3],.85),0,(0,random.uniform(-.06,.06),0))
+    for sx in(-1,1):
+        lathe((sx*2.75,4.7,0),[(.22,0),(.30,.34),(.33,.44),(.28,.45),(.26,.38)],mat('gamla','#B4562F',.85,bump=.3)); leaves((sx*2.75,4.7,.98),.50,1500,mat('pauda','#4C8C33',.5,var=.3),.10,1.1)
+    l=bpy.data.lights.new('s','SUN'); l.energy=1.6; l.angle=.05; l.color=hx('#FFE3B8')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.35,.8,-.75))).to_track_quat('-Z','Y').to_euler(); area((0,-4.5,5.2),(0,1,1.2),3.4,420,'#FFEBD0'); area((0,2.5,5.4),(0,4.6,2.0),2.2,170,'#FFF3DC')
+    X=1.04; WW=1.56
+    def khamba(x,h,tx,c):
+        b4=set(bpy.data.objects); box((0,0,h/2),(WW,1.1,h),wood('kh'+tx,'#7A4A24','#B5824A',2.4,.45),.03); box((0,0,h-.03),(WW+.10,1.2,.07),mat('sona'+c,c,.35,.3),.015); ph=min(1.30,h-.16); pic((0,-.556,(h-.07)/2),WW-.12,ph,tx); e=bpy.data.objects.new('e',None); C.objects.link(e)
+        for o in set(bpy.data.objects)-b4-{e}: o.parent=e
+        e.location=(x,0,0); return e
+    q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+    if SET=='dilli': HL,HR=.86,1.62; khamba(-X,HL,'n38','#2E9A57'); khamba(X,HR,'n96','#C9382C')
+    else:
+        HL=HR=1.62; khamba(-X,HL,'n96','#D9A83A'); kr=khamba(X,HR,'n96','#D9A83A'); box((X,0,.004),(WW+.34,1.46,.008),mat('gaddha','#160D0A',.95),0)
+        for a,b,cx,cy in((WW+.46,.07,0,-.76),(WW+.46,.07,0,.76),(.07,1.52,-(WW+.40)/2,0),(.07,1.52,(WW+.40)/2,0)): box((X+cx,cy,.018),(a,b,.036),mat('peela','#E0A32B',.4),.008)
+    def anim(f):
+        d=0
+        if SET=='natija': u=max(0,min(1,(f-2)/17)); d=(1.50)*(u*u*(3-2*u))+(.05*abs(math.sin((f-19)*.8))*math.exp(-(f-19)*.25)*-1 if f>19 else 0); kr.location.z=-d; kr.rotation_euler=(0,.035*math.sin(f*1.9)*(1-u)*(f>0),0)
+        look(Vector((0,-9.6,2.05)),Vector((0,0,2.02)),42,None); bpy.context.view_layer.update()
+        INFO[f]=dict(sur=q((-X,-.2,HL)),sur_up=q((-X,-.2,HL+1.5)),golu=q((X,-.2,HR-d)),golu_up=q((X,-.2,HR-d+1.5)),zam=q((X,-.56,0)))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 

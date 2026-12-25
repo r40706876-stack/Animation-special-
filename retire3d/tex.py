@@ -25,3 +25,7 @@ board('pa',(700,320),'#17457A',[('PA',230,'#FFE08A',155)],'#FFE08A')
 board('dg',(1800,280),'#A3151B',[('डाकघर',190,'#FFF3D0',140)],'#F7D06A')
 for n,a,c in (('A','पहली लाइन','#17803F'),('B','दूसरी लाइन','#C77A12'),('C','सबसे आख़िर','#C4161C')):
     im=Image.new('RGB',(2400,340),c); d=ImageDraw.Draw(im); d.rectangle((10,10,2390,330),outline='#FFF1CC',width=12); d.ellipse((60,30,340,310),fill='#FFFDF5'); d.text((200,165),n,font=f(230),fill=c,anchor='mm'); d.text((410,170),a,font=f(170),fill='#FFFFFF',anchor='lm'); im.save(f'{O}/k{n}.png')
+
+board('n96',(840,760),'#17457A',[('96',430,'#FFE08A',285),('96 में से',150,'#FFFFFF',620)],'#FFE08A')
+board('n38',(840,414),'#17457A',[('38',270,'#FFE08A',150),('94 में से',100,'#FFFFFF',335)],'#FFE08A')
+board('natija',(1100,210),'#8E1118',[('MTS रिज़ल्ट 2026',130,'#FFE08A',104)],'#FFE08A')
