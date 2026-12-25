@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "अभी शेयर करता हूँ, अपने जी डी एस साथियों को।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "मान लो, दो लोगों के नंबर बराबर आ गए, और सीट एक ही बची। तब जन्मतारीख देखी जाती है। जो उम्र में बड़ा, सीट उसकी।",
+    "पूरा सिलेबस चित्रों से, हर मुश्किल नियम आसान भाषा में, बिल्कुल ज़ीरो से। पहले फ्री डेमो देखो, फिर तैयारी शुरू करो। पोस्टल एज डॉट इन पर।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
