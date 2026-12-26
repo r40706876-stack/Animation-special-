@@ -275,7 +275,7 @@ def kursi(x,y,z,s=1,ry=0):
     e=bpy.data.objects.new('k',None); C.objects.link(e)
     for o in set(bpy.data.objects)-b4-{e}: o.parent=e
     e.location=(x,y,z); e.scale=(s,)*3; e.rotation_euler=(0,0,ry); return e
-if SET=='khambe':
+if SET in('khambe','barabar'):
     sky(30,205,.10); expo=-.32
     far=mat('khet','#8FAE5A',.95,bump=.4,scale=2,var=.35); obj(mesh([(-2500,-60,-.02),(2500,-60,-.02),(2500,4000,-.02),(-2500,4000,-.02)],[(0,1,2,3)]),far)
     obj(mesh([(-9,-12,.004),(9,-12,.004),(9,4.2,.004),(-9,4.2,.004)],[(0,1,2,3)]),mat('mitti','#C79C68',.95,bump=.6,scale=9,var=.25)); grass(22000,(-9,9),(4.0,16),mat('ghaas','#6F9A3E',.7,var=.3),.16)
@@ -285,17 +285,23 @@ if SET=='khambe':
     w=mat('chuna','#F0D9A2',.9,bump=.25,scale=14,var=.12); r=mat('geru','#A8402C',.85,bump=.2,scale=22,var=.15); box((0,11,1.5),(7.4,3,3.0),w,.03); box((0,9.47,.45),(7.42,.06,.9),r,.01); box((0,10.6,3.12),(8.2,4.2,.22),mat('chhat2','#B5492B',.8,bump=.3,scale=30),.04); pic((0,9.40,2.45),3.6,.56,'dg')
     for x in(-2.5,2.5): box((x,9.46,1.6),(1.2,.08,1.1),mat('khid','#2F6FAE',.5),.02); box((x,9.42,1.6),(1.0,.04,.9),mat('kaanch','#20333B',.1,coat=1),0)
     box((0,9.44,1.05),(1.2,.08,2.0),wood('lakdi','#5B3418','#94602F',2.2,.5),.02)
-    H=.375; BW=1.18
+    H=.375 if SET=='khambe' else .315; BW=1.18
     def khamba(x,n,hue):
         L=[]
         for k in range(n):
-            b4=set(bpy.data.objects); box((0,0,H/2),(BW,.8,H-.012),wood('bl'+hue,'#8A5A2E','#C08A4E',2.4,.5) ,.022); pic((0,-.408,H/2),BW-.10,H-.07,f'b{k+1}'); e=bpy.data.objects.new('e',None); C.objects.link(e)
+            b4=set(bpy.data.objects); box((0,0,H/2),(BW,.8,H-.012),wood('bl'+hue,'#8A5A2E','#C08A4E',2.4,.5) ,.022); pic((0,-.408,H/2),BW-.10,H-.07,f'b{k+1}' if SET=='khambe' else ('hara' if hue=='g' else 'laal')); e=bpy.data.objects.new('e',None); C.objects.link(e)
             for o in set(bpy.data.objects)-b4-{e}: o.parent=e
             e.location=(x,0,k*H); L.append(e)
         return L
     LX,RX=-1.30,1.30; Lt=khamba(LX,5,'g'); Rt=khamba(RX,8,'r'); kl=kursi(LX+.30,.12,5*H,.72,-.25); kr=kursi(RX,.05,8*H,.95,.2)
     def anim(f):
         """0: aathwan khaana hawa me, girkar baithta hai (f 9). kursi upar uchhalti hai"""
+        if SET=='barabar':
+            up=sum((lambda u:u*u*(3-2*u)+.10*math.sin(u*math.pi)*(u<1))(max(0,min(1,(f-a)/6))) for a in(2,12,22)); off=(up-3)*H
+            for k,e in enumerate(Rt): e.location.z=k*H+off
+            kr.location.z=8*H+off; kr.rotation_euler=(0,.07*math.sin(f*1.1)*(f<30),.2)
+            look(Vector((0,-9.3+.01*f,1.75)),Vector((0,0,2.06)),43,None); bpy.context.view_layer.update(); q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+            INFO[f]=dict(golu=q((0,-.55,0)),golu_up=q((0,-.55,1.5)),sur=q((LX-.22,-.05,5*H)),sur_up=q((LX-.22,-.05,5*H+1.5)),taj=q((RX,0,8*H+off))); return
         u=min(1,f/8); d=.34*(1-u*u) if f<8 else .05*abs(math.sin((f-8)*.75))*math.exp(-(f-8)*.28); Rt[7].location.z=7*H+d; Rt[7].rotation_euler=(0,.10*(1-u),0); kr.location.z=8*H+d*1.55; kr.rotation_euler=(0,.12*(1-u),.2)
         g=min(1,f/30); look(Vector((.10-.10*g,-9.3+.35*g,1.75)),Vector((0,0,2.06)),43,None); bpy.context.view_layer.update()
         q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
