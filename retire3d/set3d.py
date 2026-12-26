@@ -364,6 +364,25 @@ if SET in('natija','dilli','ulta','palat'):
         if SET!='dilli': u=max(0,min(1,(f-2)/17)); d=(1.50)*(u*u*(3-2*u))+(.05*abs(math.sin((f-19)*.8))*math.exp(-(f-19)*.25)*-1 if f>19 else 0); kr.location.z=-d; kr.rotation_euler=(0,.035*math.sin(f*1.9)*(1-u)*(f>0),0)
         look(Vector((0,-9.6,2.05)),Vector((0,0,2.02)),42,None); bpy.context.view_layer.update()
         INFO[f]=dict(sur=q((-X,-.2,HL)),sur_up=q((-X,-.2,HL+1.5)),golu=q((X,-.2,HR-d)),golu_up=q((X,-.2,HR-d+1.5)),zam=q((X,-.56,0)))
+if SET=='pariksha':
+    flat('#CFE2F2',.44); expo=.10; wd=wood('lakdi','#5B3418','#94602F',2.2,.38); w=mat('dw1','#CFE3EA',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#2F6E8C',.7,bump=.15,scale=26,var=.1); fl=mat('farsh','#D8D2C2',.35,bump=.05,var=.12,coat=.25); f2=mat('farsh2','#B9B3A4',.35,var=.12,coat=.25); lo=mat('loha','#2A2F36',.4,.7)
+    for i in range(-6,7):
+        for j in range(-12,10): box((i*.62,j*.62,-.02),(.612,.612,.04),fl if (i+j)%2 else f2,.004)
+    box((0,5.6,2.9),(8.2,.1,6.0),w); box((0,5.53,1.3),(8.2,.04,.10),wd); box((0,5.54,.65),(8.2,.04,1.3),r); box((0,0,5.8),(8.2,13,.1),mat('chhat','#F7F2E6',.9))
+    for sx in(-1,1): box((sx*4.0,0,2.9),(.1,13,6.0),w); box((sx*3.94,0,.65),(.04,13,1.3),r)
+    box((0,5.46,2.95),(4.6,.08,1.7),wd,.02); box((0,5.41,2.95),(4.4,.02,1.5),mat('kapda','#1F5A44',.9,bump=.2,scale=60),0); pic((0,5.38,3.2),3.6,.60,'pariksha'); 
+    for sx in(-1,1):
+        for y in(1.9,3.5): box((sx*1.7,y,.78),(1.25,.62,.06),wd,.01); [box((sx*1.7+a,y+b,.39),(.05,.05,.78),lo) for a in(-.55,.55) for b in(-.25,.25)]; box((sx*1.7,y-.05,.82),(.42,.30,.012),mat('kagaz','#FFFDF2',.85),0,(0,0,.1*sx))
+    l=bpy.data.lights.new('s','SUN'); l.energy=1.6; l.angle=.05; l.color=hx('#FFEBD0')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.35,.8,-.75))).to_track_quat('-Z','Y').to_euler(); area((0,-4.5,5.2),(0,1,1.2),3.4,420,'#FFF3E2'); area((0,2.5,5.4),(0,4.6,2.0),2.2,170,'#FFF3DC')
+    X=1.04; WW,HH=1.80,2.25
+    def parcha(x,tx,c):
+        b4=set(bpy.data.objects); box((0,0,HH/2),(WW,.09,HH),mat('kin'+tx,c,.5),.02); pic((0,-.055,HH/2),WW-.12,HH-.12,tx); e=bpy.data.objects.new('e',None); C.objects.link(e)
+        for o in set(bpy.data.objects)-b4-{e}: o.parent=e
+        e.location=(x,.55,0); return e
+    gl=parcha(-X,'u5','#C9382C'); parcha(X,'u10','#2E9A57'); q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+    def anim(f):
+        u=max(0,min(1,(f-3)/13)); a=1.50*u*u+(.10*abs(math.sin((f-16)*.7))*math.exp(-(f-16)*.25)*-1 if f>16 else 0); gl.rotation_euler=(-a,.03*math.sin(f*1.7)*(1-u)*(f>0),0)
+        look(Vector((0,-9.6,2.05)),Vector((0,0,2.02)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(golu=q((-X,-.35,0)),golu_up=q((-X,-.35,1.5)),sur=q((X,-.35,0)),sur_up=q((X,-.35,1.5)),par=q((X,.5,HH)),parn=q((X,.5,HH*.5)))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 
