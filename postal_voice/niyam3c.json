@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "कौन से नियम बदल गए, भैया?"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "तूने पुराने नियम पढ़े, रह गया... सुरेश ने नए नियम पढ़े, एम टी एस बन गया!",
+    "जैसे, मनी ऑर्डर। पहले पाँच हज़ार तक होता था, अब दस हज़ार तक। और एक आदमी को, महीने में कुल पच्चीस हज़ार तक।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
