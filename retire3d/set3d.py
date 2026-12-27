@@ -364,8 +364,8 @@ if SET in('natija','dilli','ulta','palat'):
         if SET!='dilli': u=max(0,min(1,(f-2)/17)); d=(1.50)*(u*u*(3-2*u))+(.05*abs(math.sin((f-19)*.8))*math.exp(-(f-19)*.25)*-1 if f>19 else 0); kr.location.z=-d; kr.rotation_euler=(0,.035*math.sin(f*1.9)*(1-u)*(f>0),0)
         look(Vector((0,-9.6,2.05)),Vector((0,0,2.02)),42,None); bpy.context.view_layer.update()
         INFO[f]=dict(sur=q((-X,-.2,HL)),sur_up=q((-X,-.2,HL+1.5)),golu=q((X,-.2,HR-d)),golu_up=q((X,-.2,HR-d+1.5)),zam=q((X,-.56,0)))
-if SET=='darwaza':
-    flat('#FFE3BF',.40); expo=.05; w=mat('dw1','#E9C98A',.92,bump=.28,scale=16,var=.12); r=mat('dw2','#A23C2A',.85,bump=.2,scale=22,var=.12); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); lk=wood('lakdi','#4A2A14','#86552A',2.2,.38); bl=wood('neela','#1D4E86','#2F6FAE',3,.5,(8,1,1)); fl=mat('farsh','#C98F62',.55,bump=.12,scale=9,var=.15,coat=.1); f2=mat('farsh2','#B4784E',.55,bump=.12,scale=9,var=.15,coat=.1)
+if SET in('darwaza','raat'):
+    RT=SET=='raat'; flat('#27406E' if RT else '#FFE3BF',.10 if RT else .40); expo=.12 if RT else .05; w=mat('dw1','#E9C98A',.92,bump=.28,scale=16,var=.12); r=mat('dw2','#A23C2A',.85,bump=.2,scale=22,var=.12); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); lk=wood('lakdi','#4A2A14','#86552A',2.2,.38); bl=wood('neela','#1D4E86','#2F6FAE',3,.5,(8,1,1)); fl=mat('farsh','#C98F62',.55,bump=.12,scale=9,var=.15,coat=.1); f2=mat('farsh2','#B4784E',.55,bump=.12,scale=9,var=.15,coat=.1)
     for i in range(-6,7):
         for j in range(-14,4): box((i*.7,j*.7,-.02),(.69,.69,.04),fl if (i+j)%2 else f2,.006)
     box((0,1.6,4.6),(9,.1,9.4),w); box((0,1.53,.5),(9,.05,1.0),r); box((0,1.51,1.02),(9,.06,.06),wh)
@@ -381,10 +381,10 @@ if SET=='darwaza':
     box((PX,1.30,1.72),(1.7,.42,.06),lk,.015); lathe((PX,1.26,1.75),[(.05,0),(.13,.03),(.16,.08),(.15,.085)],mat('mitti2','#A6532B',.8,bump=.3,scale=30)); fm=lathe((PX,1.20,1.83),[(.004,0),(.030,.05),(.022,.11),(.002,.19)],mat('lau','#FFB347',.5,emit=26)); 
     for sx in(-1,1): cyl((PX+sx*.42,1.26,1.86),.012,.24,mat('agar','#5B3A22',.9)); cyl((PX+sx*.42,1.26,1.985),.010,.02,mat('angaar','#FF5A1F',.5,emit=9))
     dl=bpy.data.lights.new('d','POINT'); dl.energy=16; dl.color=hx('#FF9A3C')[:3]; dl.shadow_soft_size=.10; do=bpy.data.objects.new('d',dl); C.objects.link(do); do.location=(PX,.95,2.0)
-    l=bpy.data.lights.new('s','SUN'); l.energy=1.5; l.angle=.06; l.color=hx('#FFDCAE')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.55,.8,-.7))).to_track_quat('-Z','Y').to_euler(); area((0,-5,5.0),(0,1,1.6),3.4,330,'#FFF0DC')
+    l=bpy.data.lights.new('s','SUN'); l.energy=.10 if RT else 1.5; l.angle=.06; l.color=hx('#8FB2FF' if RT else '#FFDCAE')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.55,.8,-.7))).to_track_quat('-Z','Y').to_euler(); area((0,-5,5.0),(0,1,1.6),3.4,26 if RT else 330,'#9DB8F0' if RT else '#FFF0DC')
     q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
     def anim(f):
-        u=f/31; u=u*u*(3-2*u); ph.rotation_euler=(0,.05*math.sin(f*.55),0); dl.energy=16+5*math.sin(f*2.3)+3*math.sin(f*3.9); fm.scale=(1,1,1+.18*math.sin(f*1.9)); look(Vector((0,-9.9+1.15*u,2.02)),Vector((0,0,2.05)),42,None); bpy.context.view_layer.update()
+        u=f/31; u=u*u*(3-2*u); ph.rotation_euler=(0,.05*math.sin(f*.55),0); dl.energy=(46 if RT else 16)*(1+.30*math.sin(f*2.3)+.18*math.sin(f*3.9)); fm.scale=(1,1,1+.18*math.sin(f*1.9)); look(Vector((0,-9.9+1.15*u,2.02)),Vector((0,0,2.05)),42,None); bpy.context.view_layer.update()
         INFO[f]=dict(golu=q((-1.12,-.35,0)),beta=q((1.16,-.35,0)),pa=q((PX-PW/2+.12,1.42,PZ+PH/2-.12)),pb=q((PX+PW/2-.12,1.42,PZ-PH/2+.12)))
 if SET=='imarat':
     sky(32,212,.115); expo=-.42; w=mat('chuna','#F0DDB0',.9,bump=.22,scale=16,var=.10); w2=mat('chuna2','#E3B98A',.9,bump=.22,scale=16,var=.10); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); bl=wood('hara','#1F5C56','#2F7D74',3,.5,(8,1,1)); red=mat('laal','#B3151B',.35,coat=.4); iron=mat('loha','#2A2624',.45,.7); st=mat('patthar','#A99A86',.85,bump=.5,scale=14,var=.2); g=mat('mitti','#B98B5A',.95,bump=.6,scale=9,var=.25)
