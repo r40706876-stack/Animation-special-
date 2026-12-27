@@ -370,7 +370,7 @@ if SET=='pariksha':
         for j in range(-12,10): box((i*.62,j*.62,-.02),(.612,.612,.04),fl if (i+j)%2 else f2,.004)
     box((0,5.6,2.9),(8.2,.1,6.0),w); box((0,5.53,1.3),(8.2,.04,.10),wd); box((0,5.54,.65),(8.2,.04,1.3),r); box((0,0,5.8),(8.2,13,.1),mat('chhat','#F7F2E6',.9))
     for sx in(-1,1): box((sx*4.0,0,2.9),(.1,13,6.0),w); box((sx*3.94,0,.65),(.04,13,1.3),r)
-    box((0,5.46,3.3),(4.6,.08,1.7),wd,.02); box((0,5.41,3.3),(4.4,.02,1.5),mat('kapda','#1F5A44',.9,bump=.2,scale=60),0); pic((0,5.38,3.45),3.6,.60,'pariksha'); 
+    box((0,5.46,3.3),(4.6,.08,1.7),wd,.02); box((0,5.41,3.3),(4.4,.02,1.5),mat('kapda','#1F5A44',.9,bump=.2,scale=60),0); 
     l=bpy.data.lights.new('s','SUN'); l.energy=1.6; l.angle=.05; l.color=hx('#FFEBD0')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.35,.8,-.75))).to_track_quat('-Z','Y').to_euler(); area((0,-4.5,5.2),(0,1,1.2),3.4,420,'#FFF3E2'); area((0,2.5,5.4),(0,4.6,2.0),2.2,170,'#FFF3DC')
     X=1.04; WW,HH=1.88,3.95
     def parcha(x,tx,c):
