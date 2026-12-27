@@ -1,0 +1,33 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "पर पिताजी तो गुज़र गए, भैया! बेटे को ही तो दूँगा!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "texts": [
+    "पिता के नाम की चिट्ठी, तूने बेटे को दे दी? गलती कर दी!",
+    "वो पुराना नियम था। अब ऐसी चिट्ठी लावारिस मानी जाती है, और भेजने वाले को वापस जाती है। पेपर में, बेटे को लिखा, तो दो नंबर गए!",
+    "दूसरा। ऊपर की मंज़िल वाली चिट्ठी? पहले, दरवाज़े तक जाती थी। अब, नीचे लेटर बॉक्स में। बॉक्स नहीं लगाया, तो डाकघर से ले जाओ।",
+    "तीसरा। भेजी हुई डाक वापस चाहिए? पहले, बड़े अधिकारी का आदेश लगता था। अब, बस अर्ज़ी, और छह रुपये।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
