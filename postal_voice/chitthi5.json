@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman in his natural low voice, warning a youngster urgently. Fast, tense, one continuous flow with no pauses between words. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "मरे हुए की चिट्ठी बेटे को दी? दो नंबर गए!",
+    "मरे हुए के नाम की चिट्ठी बेटे को दी? दो नंबर गए!"
+   ],
+   "takes": 4,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
