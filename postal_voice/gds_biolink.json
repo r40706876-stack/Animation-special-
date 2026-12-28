@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman giving a youngster a quick helpful tip, brisk, friendly and clear. No pause at the comma. Say 'bio' as the English word 'bio'. Not an advertisement voice.",
+   "texts": [
+    "फ्री डेमो देखो, लिंक बायो में है।"
+   ],
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9
+   ]
+  }
+ }
+}
