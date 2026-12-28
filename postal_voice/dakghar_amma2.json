@@ -1,0 +1,27 @@
+{
+ "out_branch": "postal-voice-dakghar-amma2",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "amma": "Gacrux"
+ },
+ "styles": {
+  "amma": "Elderly Hindi village grandmother, about 75, clear voice. Panicked, afraid of losing her life savings, blurting it out. Fast and urgent, one breath, no pauses, stress on the first words. Natural, never theatrical."
+ },
+ "lines": [
+  [
+   "amma",
+   "",
+   "मेरे दस लाख डूब जाएँगे क्या? बैंकों पर साइबर हमले हो रहे हैं!"
+  ],
+  [
+   "amma",
+   "",
+   "हाय! मेरे दस लाख डूब जाएँगे क्या? बैंकों पर साइबर हमले हो रहे हैं!"
+  ],
+  [
+   "amma",
+   "",
+   "मेरे दस लाख डूब जाएँगे? बैंकों पर साइबर हमले हो रहे हैं!"
+  ]
+ ]
+}
