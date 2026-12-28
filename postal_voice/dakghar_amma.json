@@ -1,0 +1,27 @@
+{
+ "out_branch": "postal-voice-dakghar-amma",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "amma": "Gacrux"
+ },
+ "styles": {
+  "amma": "Elderly Hindi village grandmother, about 75, clear voice. Frightened and in a hurry after hearing bad news about banks. Fast, urgent, natural, no long pauses, never theatrical."
+ },
+ "lines": [
+  [
+   "amma",
+   "",
+   "बैंकों पर साइबर हमले! डाकघर में मेरे दस लाख सुरक्षित हैं?"
+  ],
+  [
+   "amma",
+   "",
+   "बैंकों पर साइबर हमले हो रहे हैं! डाकघर में मेरे दस लाख बचेंगे?"
+  ],
+  [
+   "amma",
+   "",
+   "तो ठग मेरा कुछ नहीं बिगाड़ पाएगा?"
+  ]
+ ]
+}
