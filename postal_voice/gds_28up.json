@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, brisk, clear, small pauses only. First line sounds shocking and urgent. Avoid announcer delivery.",
+   "texts": [
+    "यू पी में एक भी नहीं! एक गलत, और सीट गई।"
+   ],
+   "takes": 2,
+   "good": [
+    0.92,
+    0.92
+   ]
+  }
+ }
+}
