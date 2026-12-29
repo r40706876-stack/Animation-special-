@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague urgent news. Fast, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "जीडीएस भाई, तेरी रेटिंग लाल! साथ वाले की हरी!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
