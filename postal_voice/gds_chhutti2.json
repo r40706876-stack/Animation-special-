@@ -1,0 +1,32 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "ज़ीरो? तो मेरी छुट्टियाँ गईं, भैया?",
+    "और एम टी एस की?",
+    "ये तो सारे जी डी एस साथियों को भेजूँगा!"
+   ],
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman telling a younger colleague shocking news. Fast, punchy, one flow, no pause before 'zero'. Hit 'paisa' and 'zero' hard. Not an announcer.",
+   "texts": [
+    "बची छुट्टी का एम टी एस को पैसा! जी डी एस, तुझे ज़ीरो!"
+   ],
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ]
+  }
+ }
+}
