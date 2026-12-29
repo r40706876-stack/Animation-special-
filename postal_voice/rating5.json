@@ -1,0 +1,34 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, worried, quick, natural and clear. Avoid a cartoon squeak.",
+   "texts": [
+    "क्या? काम कम निकला, तो मेरी सैलरी कटेगी?",
+    "अच्छा, अगर मैं लाल में आया, तो मेरी सैलरी कटेगी क्या?"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague something urgent in everyday spoken Hindi. Fast, lively, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "फिर देखेंगे, रोज़ के कितने पॉइंट बने। चार घंटे वाले बीओ में, पचहत्तर से कम, तो लाल! साढ़े सत्तासी से ऊपर, तो हरा!",
+    "अब ये चार्ट समझ! पाँच घंटे वाला बीओ है, तो सौ से कम, लाल! एक सौ साढ़े बारह से ऊपर, हरा! बीच में, पीला!",
+    "हरे के आगे जितने प्लस, उतना अच्छा काम! और एबीपीएम, डाक सेवक के, काम के मिनट गिने जाएँगे।",
+    "नहीं! जनवरी से छह महीने, सिर्फ़ ट्रायल होगा। ट्रायल में लाल आया, तो सैलरी नहीं कटेगी! सलाह और ट्रेनिंग मिलेगी।"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
