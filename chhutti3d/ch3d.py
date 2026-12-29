@@ -96,7 +96,7 @@ def burst(Rr,c,t0,lab,inner,k,seed,fl,pw=1.):
     for o,cc in shards(Rr,lab,inner,k,seed):
         d=np.array(cc)/Rr;r=rs;v=d*np.array([2.3,1.5,1.4])*r.uniform(.6,1.25)*pw+np.array([0,-.35,1.3*r.uniform(.2,1.)*pw]);w=r.normal(size=3)*7;at=sim(np.array(c)+np.array(cc),v,w,t0,.022,fl,.05);key(o,at,lambda t:t>=t0)
 def go2(fov,cam_):
-    cam=camera(fov);S.render.use_motion_blur=True;S.render.motion_blur_shutter=.38
+    cam=camera(fov);S.render.use_motion_blur=True;S.render.motion_blur_shutter=.26
     cam.rotation_mode='QUATERNION'
     key(cam,lambda t:(cam_(t)[0],(Vector(cam_(t)[1])-Vector(cam_(t)[0])).to_track_quat('-Z','Y')))
     os.makedirs(OUT,exist_ok=True);H=S.render.resolution_y;vl=bpy.context.view_layer
@@ -150,6 +150,8 @@ if M=='H':   # hook: two hanging gullak in the yard of a post office; one gives 
         if s<0:
             for i in range(210):
                 v=(rs.normal(.08,.80),rs.normal(-.10,.45),rs.uniform(1.6,8.2));at=sim((X+rs.normal(0,.10),ty+rs.normal(0,.07),zl+rs.uniform(-.1,.15)),v,rs.normal(size=3)*5,t0,.012+.002*(i%9),fl,.42,2.2,i,.05);key(note(ntm,.25,rs.uniform(.01,.045)),at,lambda t,t0=t0:t>=t0)
+            for i in range(120):   # money keeps raining on this side while the other pot still hangs
+                tr=.35+i*.030;at=sim((rs.uniform(-1.05,.10),rs.uniform(-.55,.75),rs.uniform(3.2,3.5)),(rs.normal(0,.3),0,-1.2),rs.normal(size=3)*4,tr,.03+.002*(i%9),fl,.9,3.0,i,.05);key(note(ntm,.25,rs.uniform(.01,.045)),at,lambda t,tr=tr:t>=tr)
             for i in range(70):
                 v=(rs.normal(0,.9),rs.normal(-.2,.5),rs.uniform(.8,4.2));at=sim((X+rs.normal(0,.10),ty+rs.normal(0,.08),zl+rs.uniform(-.1,.1)),v,rs.normal(size=3)*14,t0,.006+.004*(i%4),fl,.02,0,i,.42);key(cyl(.034,.008,(0,0,0),gold,24),at,lambda t,t0=t0:t>=t0)
         else:
@@ -165,7 +167,7 @@ def room(wall1,wall2,das,sk,y=2.3):
 def slot(o,Rr):pass
 def drop_in(tm,x,y,ztop,ts,s=.13,h=1.5):
     for i,t0 in enumerate(ts):
-        o=tile_(tm,ed,s);dx=rs.normal(0,.05);a0=rs.uniform(-.5,.5);T=.34
+        o=tile_(tm,ed,s);dx=rs.normal(0,.05);a0=rs.uniform(-.5,.5);T=.42
         def fn(t,t0=t0,dx=dx,a0=a0):
             u=max(0,min(1,(t-t0)/T));return (x+dx*(1-u),y,ztop+h*(1-u*u)),Quaternion((0,1,0),a0*(1-u))
         key(o,fn,lambda t,t0=t0:t0<=t<t0+T+.02)
