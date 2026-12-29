@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, lively and natural. First line shocked and worried. Second line a quick curious question. Third line determined and happy. Last line excited. Quick, clear. Avoid a cartoon squeak.",
+   "texts": [
+    "ज़ीरो? तो मेरी छुट्टियाँ गईं, भैया?",
+    "और एम टी एस की?",
+    "अब तो एम टी एस ही बनना है!",
+    "ये तो सारे जी डी एस साथियों को भेजूँगा!"
+   ],
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman talking to a younger colleague, brisk, natural and clear, like a caring senior. First line fast and punchy like breaking news: happy on 'paisa', then flat and heavy on 'zero'. Contrast 'pehle' and 'ab'. No long pauses. Not an announcer.",
+   "texts": [
+    "बची छुट्टी का एम टी एस को पैसा! और जी डी एस भाई, तुझे ज़ीरो!",
+    "पहले चली जाती थीं। अब पैंतालीस दिन तक जुड़ेंगी!",
+    "तीन सौ दिन तक जुड़ती है! और रिटायर होते ही, उसका पैसा भी।",
+    "साल में, तुझे बीस पेड छुट्टी। उसे तीस!",
+    "पूरा सिलेबस चित्रों से पढ़। फ्री डेमो देखो, लिंक बायो में है।",
+    "और सुन! एक जनवरी को, तेरी दस नई छुट्टियाँ जुड़ेंगी!"
+   ],
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9
+   ]
+  }
+ }
+}
