@@ -492,6 +492,48 @@ if SET=='aangan':
     area((-.95,1.6,1.6),(-.9,-2,0),.9,42,'#FFB35C'); area((1.2,1.7,1.8),(1.2,-2,0),.7,30,'#FFB35C'); area((-1.5,-5.5,4.8),(0,0,1.0),3.0,150,'#C7D4FF'); area((1.8,-5.0,3.4),(0,0,1.2),2.0,120,'#FFDDB0'); bpy.ops.mesh.primitive_uv_sphere_add(radius=.62,location=(3.2,22,9.2)); bpy.context.object.data.materials.append(mat('chaand','#FFF4D0',.9,emit=5)); random.seed(4)
     for k in range(40): bpy.ops.mesh.primitive_uv_sphere_add(radius=.035,segments=8,ring_count=6,location=(random.uniform(-7,7),23,random.uniform(5.5,15))); bpy.context.object.data.materials.append(mat('taara','#FFFFFF',.9,emit=8))
     tree(-4.2,7.5,7.0,2.4,9000); look(Vector((0,-9.6,2.0)),Vector((0,0,2.05)),42,None); depth_out(5,20); bpy.context.view_layer.update(); q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]; INFO['p']=dict(amma=q((-1.05,-.9,0)),right=q((1.1,-.9,0)))
+if SET=='signal':
+    flat('#3E4F8C',.30); expo=.25; g=mat('sadakm','#7A6A58',.75,bump=.4,scale=10,var=.22,coat=.12); obj(mesh([(-60,-14,0),(60,-14,0),(60,40,0),(-60,40,0)],[(0,1,2,3)]),g)
+    w=mat('chuna','#F3E2B8',.9,bump=.25,scale=22,var=.10); red=mat('geru','#9C2A20',.85,bump=.2,scale=22,var=.15); wh=mat('safed','#F6F1E4',.8,bump=.1,scale=30); bl=wood('darwaza','#1F5C56','#2F7D74',3,.5,(8,1,1)); ir=mat('loha','#1D1B1E',.4,.7)
+    for sx in(-1,1):
+        X=sx*1.32; box((X,3.6,1.45),(2.46,3.0,2.9),w,.03); box((X,2.09,.40),(2.48,.05,.80),red,.01); box((X,3.5,2.96),(2.6,3.4,.14),wh,.03); box((X,2.03,2.52),(2.30,.10,.52),red,.02); pic((X,1.97,2.52),2.10,.42,'dakg',rough=.35)
+        box((X,2.08,1.05),(.98,.06,2.02),mat('chaukhat','#5A3B22',.6),.02); box((X,2.04,1.02),(.82,.02,1.88),mat('andh','#2A1A10',.7),0); [box((X+q*.54,1.82,1.02),(.05,.46,1.88),bl,.01,(0,0,q*.35)) for q in(-1,1)]
+        [cyl((X+q*.42,2.35,3.30),.05,.62,ir,16) for q in(-1,1)]
+    def lamp(X,c,n):
+        b4=set(bpy.data.objects); box((X,2.30,4.38),(1.86,.40,1.72),ir,.12); cyl((X,2.07,4.38),.76,.10,mat('steel','#AEB6C0',.25,.9),64,(math.pi/2,0,0)); m_=mat(n,c,.25,emit=1,coat=1); bpy.ops.mesh.primitive_uv_sphere_add(radius=.70,segments=64,ring_count=32,location=(X,2.10,4.38)); o=bpy.context.object; o.scale=(1,.34,1); o.data.materials.append(m_); bpy.ops.object.shade_smooth(); box((X,1.86,5.20),(1.70,.60,.07),ir,.02,(.25,0,0))
+        e=bpy.data.objects.new('l',None); C.objects.link(e)
+        for q in set(bpy.data.objects)-b4-{e}: q.parent=e
+        l=bpy.data.lights.new(n,'AREA'); l.size=1.2; k=bpy.data.objects.new(n,l); C.objects.link(k); k.location=(X,.9,4.1); k.rotation_euler=(Vector((X*.9,-1.6,0))-k.location).to_track_quat('-Z','Y').to_euler(); return e,m_,l
+    A_,ma,la=lamp(-1.32,'#FF1206','lalb'); B_,mb,lb_=lamp(1.32,'#08E03A','harab'); ha=bpy.data.materials['lalb'].node_tree.nodes['Principled BSDF']; hb=mb.node_tree.nodes['Principled BSDF']; lb_.color=(.05,1,.18)
+    area((0,-6.5,6.0),(0,0,1.0),4,430,'#FFF0DC'); tree(-4.3,8,7.0,2.6,9000); tree(4.4,8,7.4,2.6,9000)
+    q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+    def anim(f):   # 0-5 dono hare, 6 par baayi batti laal, dhadaam se jhoolti; phir dhadakti
+        r=f>=6; d=f-6; c=(1,.012,.004,1) if r else (.004,.62,.03,1); ha.inputs['Base Color'].default_value=c; ha.inputs['Emission Color'].default_value=c; la.color=(1,.03,.015) if r else (.05,1,.18); p=.5+.5*math.cos(d*.42) if r else .3; ha.inputs['Emission Strength'].default_value=(2.6+4.2*p) if r else 1.6; la.energy=(150+330*p) if r else 90; hb.inputs['Emission Strength'].default_value=2.6; lb_.energy=230
+        A_.location=(0,0,(-.16*math.exp(-d*.30)*abs(math.cos(d*.8)) if r else 0)); A_.rotation_euler=(0,(.05*math.exp(-d*.22)*math.sin(d*.9) if r else 0),0); u=min(1,f/47)
+        look(Vector((0,-9.9+.5*u,2.0)),Vector((0,0,2.05)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(tu=q((-1.18,-.9,0)),saath=q((1.18,-.9,0)),la=q((-1.32,1.9,4.38)),lb=q((1.32,1.9,4.38)))
+if SET=='meter':
+    flat('#BFD0EA',.32); expo=.10; wd=wood('lakdi','#5B3418','#94602F',2.2,.38); w=mat('dw1','#EAD9B4',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#8E2A24',.7,bump=.15,scale=26,var=.1); fl=mat('farsh','#D9C6A0',.30,bump=.05,var=.12,coat=.3); f2=mat('farsh2','#A34A3B',.30,var=.12,coat=.3); go=mat('sona','#E9AE3A',.25,1); ir=mat('loha','#201C1E',.35,.6)
+    for i in range(-6,7):
+        for j in range(-14,8):
+            x,y=i*.62,j*.62; box((x,y,-.02),(.612,.612,.04),fl if (i+j)%2 else f2,.004)
+    box((0,3.6,2.9),(8.2,.1,6.0),w); box((0,3.54,.45),(8.2,.04,.9),r,.01); box((0,3.53,.92),(8.2,.06,.06),wd); [box((sx*4.0,0,2.9),(.1,13,6.0),w) for sx in(-1,1)]
+    CZ=1.42; RR=2.02; cy0=1.2; T_=lambda s:math.pi*(1-min(1,max(0,s/150)))
+    def sect(a,b,r0,r1,y,th,m):
+        n=max(3,int((b-a)/2)); v=[]; F=[]
+        for i in range(n+1):
+            t=T_(a+(b-a)*i/n); 
+            for yy in(y,y+th): v+=[(r0*math.cos(t),yy,CZ+r0*math.sin(t)),(r1*math.cos(t),yy,CZ+r1*math.sin(t))]
+        for i in range(n): p=i*4; F+=[(p,p+4,p+5,p+1),(p+2,p+3,p+7,p+6),(p+1,p+5,p+7,p+3),(p,p+2,p+6,p+4)]
+        F+=[(0,1,3,2),(n*4,n*4+2,n*4+3,n*4+1)]; return obj(mesh(v,F),m)
+    sect(0,150,.0,RR+.16,cy0+.10,.22,ir); sect(0,150,RR+.06,RR+.18,cy0-.02,.14,go); box((0,cy0+.10,CZ-.16),(2*RR+.36,.44,.34),wood('aadhar','#6F4422','#A87440',2.4,.42),.03); box((0,cy0+.10,CZ-.34),(2*RR+.50,.50,.05),go,.01); [box((sx*1.7,cy0+.15,(CZ-.36)/2),(.26,.30,CZ-.36),wd,.02) for sx in(-1,1)]
+    for a,b,c in((0,75,'#E0160F'),(75,87.5,'#FFC400'),(87.5,100,'#7ED321'),(100,110,'#35B53A'),(110,120,'#149443'),(120,150,'#04703A')): sect(a+.35,b-.35,.98,RR,cy0,.10,mat('s%d'%a,c,.35,emit=.35,coat=1))
+    for s_ in range(0,151,10): t=T_(s_); o=box((( .90)*math.cos(t),cy0+.02,CZ+.90*math.sin(t)),(.09,.03,.022),mat('nish','#FFF3D0',.5),0,(0,-t,0))
+    nd=bpy.data.objects.new('n',None); C.objects.link(nd); nd.location=(0,cy0-.12,CZ); nm=mat('sui','#FFFFFF',.25,coat=1); o=obj(mesh([(-.10,-.02,0),(.10,-.02,0),(0,-.02,1.72),(-.10,.03,0),(.10,.03,0),(0,.03,1.72)],[(0,1,2),(3,5,4),(0,2,5,3),(1,4,5,2),(0,3,4,1)]),nm); o.parent=nd; o=cyl((0,-.02,0),.24,.14,go,48,(math.pi/2,0,0),.02); o.parent=nd; o=cyl((0,-.10,0),.12,.06,ir,32,(math.pi/2,0,0),.01); o.parent=nd
+    for x in(-2.35,2.35): lathe((x,2.7,0),[(.22,0),(.30,.34),(.33,.44),(.28,.45),(.26,.38)],mat('gamla','#B4562F',.85,bump=.3)) ; leaves((x,2.7,.98),.50,1500,mat('pauda','#4C8C33',.5,var=.3),.10,1.1)
+    area((0,-4.2,5.4),(0,1.0,1.8),3.0,330,'#FFEBD0'); area((0,2.2,5.4),(0,3.4,2.2),2.4,130,'#FFF3DC'); q=lambda v:[round(x,4) for x in w2c(S,co,Vector(v))]
+    def anim(f):   # f*2.5 = score, sui wahin
+        sc=f*2.5; nd.rotation_euler=(0,math.pi/2-T_(sc),0); look(Vector((0,-8.6,1.75)),Vector((0,0,1.02)),42,None); bpy.context.view_layer.update(); lab=lambda s,r_:q((r_*math.cos(T_(s)),cy0-.05,CZ+r_*math.sin(T_(s))))
+        INFO[f]=dict(hub=q((0,cy0-.2,CZ)),tip=lab(sc,1.7),r=lab(37,1.5),y=lab(81,1.5),g=lab(94,1.5),p3=lab(135,1.5),n75=lab(75,2.34),n87=lab(87.5,2.34),n120=lab(120,2.34),base=q((0,cy0-.2,CZ-.17)),golu=q((-1.05,-2.9,0)),bh=q((1.05,-2.9,0)))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 

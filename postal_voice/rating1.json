@@ -1,0 +1,37 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, worried, quick, natural and clear. Avoid a cartoon squeak.",
+   "texts": [
+    "लाल? मतलब मेरा पैसा कटेगा?",
+    "और मेरा पैसा?",
+    "ये चार्ट सेव कर लो, और साथ वाले बीपीएम को भेजो!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague urgent news. Fast, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "साथ वाला हरे में, तू लाल में! अब हर जीडीएस को नंबर मिलेंगे?",
+    "पहले देख, नंबर कैसे लगेंगे! महीने के सारे पॉइंट, भाग, जितने दिन बीओ चला।",
+    "चार घंटे वाला बीपीएम, पचहत्तर से नीचे, तो लाल! साढ़े सत्तासी से, हरा!",
+    "डाक साथी ऐप में तुझे भी दिखेगा, और ऊपर ऑफ़िस को भी!",
+    "जनवरी से छह महीने, सिर्फ़ ट्रायल! ट्रायल की रेटिंग से, पैसा नहीं कटेगा।",
+    "पर ध्यान रख, अभी ये प्रस्ताव है, पक्का आदेश नहीं।"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
