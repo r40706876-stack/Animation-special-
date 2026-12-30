@@ -1,1 +1,1 @@
-{"branch": "naya-saal-3d-b", "sc": 90, "spp": 16, "kaam": ["safe 0 15 ", "safe 15 29"]}
+{"branch": "naya-saal-3d-c", "sc": 90, "spp": 16, "kaam": ["ant 0 22", "ant 22 44", "ant 44 66", "ant 66 88", "ant 88 110", "ant 110 132", "ant 132 154", "ant 154 176", "tk3 0 22", "tk3 22 44", "tk3 44 66", "tk3 66 89", "tk3 89 111", "tk3 111 133", "tk3 133 156"]}
