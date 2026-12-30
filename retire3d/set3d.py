@@ -751,6 +751,7 @@ if SET=='had45':
     D_=dher(45,11,.68,.97,.285); cs=[sikka() for _ in D_]; EX=[sikka() for _ in range(9)]; [setattr(e,'location',v+Vector((0,.3,0))) or setattr(e,'rotation_euler',r) for e,(v,r) in zip(cs,D_)]
     area((-3.0,-5.4,5.6),(0,0,2),2.6,320,'#FFE6C4'); area((3.4,-3.6,4.4),(0,.3,1.8),1.9,170,'#CFE0FF'); area((0,2.4,6.2),(0,3.3,3),2.4,110,'#FF9A8A'); RL=batti('laal',(0,-2.2,4.4),(0,.3,2.2),1.0,'#FF2A18')
     def anim(f):   # 45 poore, uske upar wale takra kar bahar girte
+        n_=f; f=f*.55
         hit=0
         for i,e in enumerate(EX):
             p=(f-2-3.1*i)/1.0; an=-math.pi/2+(-1)**i*(.55+.32*(i%4)); 
@@ -761,7 +762,7 @@ if SET=='had45':
                 if z<.06: r_=.25+.30*min(q,9.4); z=.06; e.rotation_euler=(.05*i,0,i)
                 else: e.rotation_euler=(q*.8,q*.6,q*.3)
                 e.location=(r_*math.cos(an),.3+r_*math.sin(an),z)
-        RL.energy=20+130*hit; look(Vector((-.3+.012*f,-9.9,2.55)),Vector((0,0,2.10)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(n=Q3((0,-1.05,2.42)),up=Q3((0,.3,3.6)))
+        RL.energy=20+130*hit; look(Vector((-.3+.012*f,-9.9,2.55)),Vector((0,0,2.10)),42,None); bpy.context.view_layer.update(); INFO[n_]=dict(n=Q3((0,-1.05,2.42)),up=Q3((0,.3,3.6)))
 if SET=='tijband':
     wd,go=studio('#1E3B4F'); expo=.22; st=mat('ispat','#6E7B8C',.28,.9,coat=.4); dk=mat('andar','#141A24',.6); hr=mat('hattha','#D8101A',.25,coat=1)
     BX,BZ=0,2.35; [box(l,s_,st,.05) for l,s_ in(((BX,.9,BZ+1.55),(3.5,2.0,.24)),((BX,.9,BZ-1.55),(3.5,2.0,.24)),((BX-1.64,.9,BZ),(.24,2.0,3.1)),((BX+1.64,.9,BZ),(.24,2.0,3.1)),((BX,1.85,BZ),(3.3,.12,3.1)))]; box((BX,1.0,.36),(3.2,1.7,.72),wd,.04); box((BX,.95,BZ-.22),(3.05,1.7,.06),dk,.01)
@@ -785,8 +786,9 @@ if SET=='gair':
             e=bpy.data.objects.new('t',None); C.objects.link(e); e.location=(-1.44+c_*.72,.66,4.08-r_*.70); a=box((0,0,0),(.64,.09,.62),mat('khaana','#E7F2E4',.5,coat=.3),.03); a.parent=e; a=pic((0,-.05,0),.56,.54,'p_sahi',emit=.05); a.parent=e; a=pic((0,.05,0),.56,.54,'p_gair',(-math.pi/2,0,0),emit=.08); a.parent=e; TL.append(e)
     area((-3.2,-5.4,5.8),(0,0,2),2.6,330,'#FFE6C4'); area((3.4,-3.8,4.6),(0,.3,1.8),2.0,190,'#CFE0FF'); area((0,2.4,6.6),(0,3.3,3.4),2.4,120,'#A9B4FF'); RL=batti('laal',(0,-2.6,4.2),(0,.6,2.8),1.6,'#FF2A18')
     def anim(f):
+        n_=f; f=f*.66
         for i,e in enumerate(TL): v=min(1,max(0,(f-3-(i-6)*.80)/3.2)) if i>=6 else 0; e.rotation_euler=(math.pi*(1-(1-v)**2),0,0); e.location.y=.66-.35*math.sin(math.pi*v)
-        RL.energy=min(90,max(0,f-3)*5); look(Vector((-.3+.012*f,-9.9,2.75)),Vector((0,0,2.30)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(b=Q3((0,.6,2.8)))
+        RL.energy=min(90,max(0,f-3)*5); look(Vector((-.3+.012*f,-9.9,2.75)),Vector((0,0,2.30)),42,None); bpy.context.view_layer.update(); INFO[n_]=dict(b=Q3((0,.6,2.8)))
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.025; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=6; S.cycles.sample_clamp_indirect=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False
 R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 import time
