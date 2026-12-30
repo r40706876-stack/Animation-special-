@@ -1,0 +1,22 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague something urgent in everyday spoken Hindi. Fast, lively, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "मान ले, तेरा बीओ चार घंटे का है। महीने में सोलह सौ पॉइंट बने, बीस दिन काम हुआ, मतलब रोज़ के अस्सी!",
+    "पचहत्तर से नीचे होता, तो लाल! तू अस्सी पर है, तो पीला!",
+    "अब रोज़ दस पॉइंट और कमा ले, तो नब्बे! सीधा हरा! और जितना ऊपर चढ़ेगा, उतने प्लस!",
+    "पाँच घंटे वाले बीओ में, हरा एक सौ साढ़े बारह से शुरू होगा।",
+    "ये वीडियो साथ वाले बीपीएम को अभी भेजो!"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
