@@ -828,10 +828,21 @@ if SET=='gair':
         n_=f; f=f*.66
         for i,e in enumerate(TL): v=min(1,max(0,(f-3-(i-6)*.80)/3.2)) if i>=6 else 0; e.rotation_euler=(math.pi*(1-(1-v)**2),0,0); e.location.y=.66-.35*math.sin(math.pi*v)
         RL.energy=min(90,max(0,f-3)*5); look(Vector((-.3+.012*f,-9.9,2.75)),Vector((0,0,2.30)),42,None); bpy.context.view_layer.update(); INFO[n_]=dict(b=Q3((0,.6,2.8)))
+if SET=='fonh':
+    wd,go=studio('#2A2C66'); expo=.22
+    P=bpy.data.objects.new('ph',None); C.objects.link(P); PW,PH=2.5,4.7; ch=mat('dhatu','#E3B04A',.18,1,coat=1)
+    b=box((0,0,PH/2),(PW,.30,PH),ch,.13); b.parent=P; b=box((0,-.140,PH/2),(PW-.10,.05,PH-.10),mat('kaala','#050609',.12,coat=1),.02); b.parent=P
+    sm=mat('parda','#FF1A10',.4,emit=1); b=box((0,-.168,PH/2),(PW-.24,.012,PH-.30),sm,0); b.parent=P; sb=sm.node_tree.nodes['Principled BSDF']; [setattr(o_,'parent',P) for o_ in(box((PW/2+.02,0,3.3),(.05,.12,.55),ch,.015),box((PW/2+.02,0,2.55),(.05,.12,.30),ch,.015))]
+    L1=batti('aage',(.3,-1.0,2.6),(.0,-5,.2),2.2,'#FF1A10'); L1.shape='RECTANGLE'; L1.size_y=4; area((-3.2,-5.4,5.8),(0,0,2),2.6,300,'#FFE6C4'); area((3.4,-3.8,4.6),(0,.3,1.8),2.0,170,'#CFE0FF')
+    SCR=[Vector((sx*(PW-.24)/2,-.178,PH/2+sz*(PH-.30)/2)) for sz in(1,-1) for sx in(-1,1)]
+    def anim(f):   # 0-41 laal: gir kar tikta, phir camera ghoomta; 100+ neela
+        lal=f<100; u=(f if lal else f-100); d=u*1.0; c='#FF140A' if lal else '#2F7BFF'; k=.5+.5*math.cos(d*.55); sb.inputs['Base Color'].default_value=hx(c); sb.inputs['Emission Color'].default_value=hx(c); sb.inputs['Emission Strength'].default_value=2.4; L1.color=hx(c)[:3]; L1.energy=(200+190*k) if lal else 200
+        h=max(0,.55-.16*d-.03*d*d) if lal else 0; hil=(.05*math.exp(-max(0,d-3)*.35)*math.sin((d-3)*1.2) if d>3 else .05) if lal else 0; P.location=(.42,0,h); P.rotation_euler=(0,hil,-.20+.006*u)
+        kam(u,26,-.9,.5,10.3,9.75,2.5,1.9,2.10); bpy.context.view_layer.update(); INFO[f]=dict(scr=[Q3(P.matrix_world@v) for v in SCR])
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.025; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=6; S.cycles.sample_clamp_indirect=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False
 R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 import time
-SUB={'dojar':.5,'purana':.5,'teendas':.5,'had45':.66,'tijband':.5}.get(SET,1)
+SUB={'dojar':.5,'purana':.5,'teendas':.5,'had45':.66,'tijband':.5,'fonh':.5}.get(SET,1)
 for f in range(A,B,STEP):
     t=time.time(); S.frame_set(f); 
     if anim: anim(f*SUB if SUB!=1 else f)
