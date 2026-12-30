@@ -650,6 +650,21 @@ if SET=='mohar':
         elif f<=8: SS.location=(.05,.30,1.95); SS.rotation_euler=(0,.16,0)
         else: v=min(1,(f-8)/9.0); v=v*v; SS.location=Vector((.05,.30,1.95)).lerp(Vector((4.6,-3.6,3.4)),v); SS.rotation_euler=(.3*v,.16+.6*v,.5*v)
         MK.hide_render=f<6; PP.rotation_euler=(0,.012*math.exp(-(f-6)*.4)*math.sin((f-6)*1.5) if f>6 else 0,0); look(Vector((-.4+.02*f,-9.9,2.6)),Vector((0,0,2.25)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(m=Q3((.05,.4,1.95)))
+if SET=='raaz':
+    flat('#24345E',.35); expo=.25; fl=mat('farshK','#1C2234',.14,bump=.03,coat=.6); wl=mat('dwK','#3A1C5E',.9,bump=.12,scale=20,var=.12); go=mat('sona','#F2B437',.20,1,emit=.06); obj(mesh([(-30,-14,0),(30,-14,0),(30,4,0),(-30,4,0)],[(0,1,2,3)]),fl); box((0,4.0,5),(30,.1,12),wl)
+    lathe((0,.3,0),[(1.50,0),(1.50,.10),(1.34,.16),(1.34,.84),(1.46,.90),(1.46,1.0),(.02,1.0)],mat('sangm','#E9DFCF',.25,var=.10,scale=6,coat=.4),80); torus((0,.3,.90),1.47,.03,go); torus((0,.3,1.03),1.20,.035,mat('neon','#C04BFF',.4,emit=8))
+    E_=bpy.data.objects.new('e',None); C.objects.link(E_); E_.location=(0,.3,2.75); cu=bpy.data.curves.new('q','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.27; cu.bevel_resolution=8; cu.resolution_u=24; cu.use_fill_caps=True
+    pts=[(-.72,.55),(-.62,1.02),(-.18,1.30),(.30,1.24),(.70,.90),(.68,.42),(.36,.08),(.06,-.18),(.0,-.62)]; sp=cu.splines.new('NURBS'); sp.points.add(len(pts)-1); sp.use_endpoint_u=True; sp.order_u=4
+    for q,(x,z) in zip(sp.points,pts): q.co=(x,0,z,1)
+    a=bpy.data.objects.new('qm',cu); C.objects.link(a); a.data.materials.append(go); a.parent=E_; bpy.ops.mesh.primitive_uv_sphere_add(radius=.31,segments=48,ring_count=24,location=(0,0,-1.18)); o=bpy.context.object; o.data.materials.append(go); bpy.ops.object.shade_smooth(); o.parent=E_
+    random.seed(8); CH=[]
+    for i in range(26):
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(.018,.045),subdivisions=2,location=(0,0,0)); o=bpy.context.object; o.data.materials.append(mat('chin','#FFD36B',.4,emit=9)); CH.append((o,random.uniform(.9,2.0),random.uniform(0,6.28),random.uniform(1.2,4.4),random.choice((-1,1))))
+    area((-3.0,-5.5,5.6),(0,0,2.4),2.2,330,'#FFE9CF'); area((3.6,-2.5,4.6),(0,.3,2.6),1.8,260,'#C79BFF'); batti('pich',(0,2.2,3.4),(0,3.9,3.4),2.4,'#A63CFF').energy=330; batti('neeche',(0,-.6,1.15),(0,.3,2.6),.8,'#D27BFF').energy=60
+    def anim(f):   # 24 frame me jhoolta hua sawaal
+        p=f*2*math.pi/24; E_.rotation_euler=(0,.05*math.sin(p),.55*math.sin(p)); E_.location=(0,.3,2.78+.07*math.sin(p*1))
+        for o,r_,a0,z0,sg in CH: an=a0+sg*p; o.location=(r_*math.cos(an),.3+r_*.7*math.sin(an),z0+.10*math.sin(2*p+a0))
+        look(Vector((-.2+.4*math.sin(p*.5),-9.9,2.3)),Vector((0,0,2.1)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(q=Q3((0,0,2.78)))
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 
