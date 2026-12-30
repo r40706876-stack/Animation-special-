@@ -1,0 +1,41 @@
+name: Naya saal reel 3D
+on: {push: {branches: [reel/naya-saal], paths: ['ny3d/kaam.json']}}
+permissions: {contents: write}
+jobs:
+  soochi:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.a.outputs.m }}", b: "${{ steps.a.outputs.b }}", q: "${{ steps.a.outputs.q }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ny3d/kaam.json, sparse-checkout-cone-mode: false}
+      - id: a
+        run: python3 -c "import json;d=json.load(open('ny3d/kaam.json'));print('m='+json.dumps(d['kaam']));print('b='+d['branch']);print('q=%d %d'%(d['sc'],d['spp']))" >> $GITHUB_OUTPUT
+  chitra:
+    needs: soochi
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {k: "${{ fromJson(needs.soochi.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ny3d}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libraqm0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q pillow "numpy<2" ; pip install -q bpy==4.2.0 || pip install -q bpy==4.2.0 --extra-index-url https://download.blender.org/pypi/
+      - run: |
+          cd ny3d && python tex.py baloo.ttf tex; set -- ${{ matrix.k }} ; Q="${{ needs.soochi.outputs.q }}"; set -o pipefail
+          python -u ny.py $1 ../out $Q $2 $3 1 2>&1 | grep -vE "^(Fra|Saved| ?Time| *$)" | tail -70; ls ../out | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s-${{ strategy.job-index }}", path: out, retention-days: 3}
+  jodo:
+    needs: [soochi, chitra]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: o, merge-multiple: true}
+      - run: |
+          cd o && ls | wc -l && git init -q && git checkout -q -b x && git add . && git -c user.name=bot -c user.email=bot@x commit -qm "3d"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "x:${{ needs.soochi.outputs.b }}"
