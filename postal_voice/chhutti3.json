@@ -1,0 +1,23 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague something urgent in everyday spoken Hindi. Brisk, lively, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery. Pronounce every word clearly, especially the last word of each line.",
+   "texts": [
+    "जीडीएस भाई, साथ वाले की तीस छुट्टी! तेरी सिर्फ़ दस?",
+    "ये देख, विभाग का आदेश! नहीं पता, तो नुकसान तेरा!",
+    "पहले छह महीने में छुट्टी नहीं ली, तो ख़त्म! अब बची छुट्टी, आगे जुड़ती है।",
+    "जनवरी में दस, जुलाई में दस। उसने बचा ली! एक जनवरी को दस और मिली, पूरी तीस!",
+    "तूने सारी ले ली, इसलिए तेरी सिर्फ़ दस।",
+    "हाँ, पर पैंतालीस तक! उससे ऊपर बची, तो ख़त्म!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
