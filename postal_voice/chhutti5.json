@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague something urgent in everyday spoken Hindi. Brisk, lively, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery. Pronounce every word clearly, especially the last word of each line.",
+   "texts": [
+    "तेरी कितनी छुट्टी बची है? अभी कमेंट में लिख!"
+   ],
+   "takes": 3,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
