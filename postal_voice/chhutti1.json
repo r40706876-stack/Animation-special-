@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, worried, quick, natural and clear. Avoid a cartoon squeak.",
+   "texts": [
+    "क्या? उसकी तीस कैसे?",
+    "अच्छा! मतलब जितनी चाहो, जोड़ते जाओ?",
+    "और नौकरी छोड़ी, तो बची छुट्टी का पैसा मिलेगा?",
+    "अब ये अपने जीडीएस साथियों को शेयर करता हूँ!"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, telling a younger colleague something urgent in everyday spoken Hindi. Fast, lively, tense, one flow, no long pauses. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "जीडीएस भाई, एक जनवरी को साथ वाले के पास तीस छुट्टी! तेरे पास सिर्फ़ दस?",
+    "पहले छह महीने में छुट्टी नहीं ली, तो ख़त्म! पर अब नियम बदल गया, बची छुट्टी जुड़ती जाती है।",
+    "जनवरी में दस, जुलाई में दस। उसने एक भी नहीं ली, तो बीस! एक जनवरी को दस और, पूरे तीस!",
+    "हाँ, पर पैंतालीस तक! उससे ऊपर वाली, छह महीने में नहीं ली, तो ख़त्म!",
+    "नहीं! एक रुपया नहीं मिलेगा। इसलिए ज़रूरत हो, तो छुट्टी ले लेना!",
+    "और जितनी छुट्टी मिल सकती है, उससे ज़्यादा गायब रहा, तो नौकरी जा सकती है!"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
