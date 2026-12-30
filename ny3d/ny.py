@@ -147,7 +147,7 @@ if SHOT in('p1','p2','p3','p4','p5'):   # bada phone
     use('fon3');_o=anim;expo=.30;ladi((-4.4,4.4,4.6),(4.4,4.3,4.6),22,.5,0);ladi((-3.6,-1.2,5.6),(4.0,2.6,5.0),20,.55,2)
     NF=dict(p1=92,p2=120,p3=52,p4=106,p5=78)[SHOT];BL=[(.1,-3.0,11.5,2.6,0),(.9,2.4,12.2,2.8,2),(1.7,-1.4,12.4,2.5,1),(2.5,3.4,11.4,2.6,4),(3.2,-3.0,12.0,2.6,3)]
     if SHOT!='p4':[patakha(a_-(.5 if SHOT!='p1' else 0),*r) for a_,*r in BL]
-    dust=[];kird('G' if SHOT in('p2','p3','p5') else 'B',-1.10,-1.2,2.2,75,60,rc=dict(p1='#B07AFF',p2='#6E9BFF',p3='#8FE0C0',p4='#FF5A4A',p5='#8FE0C0')[SHOT]);um,ui,_=lmat('ui',0,1.25,0,.25);uo=uvplane(PW-.24,PH-.30,um,(0,-.180,.15));uo.parent=P;um.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.6
+    dust=[];kird('G' if SHOT in('p2','p3','p5') else 'B',-1.10,-1.2,2.2,75,60,rc=dict(p1='#B07AFF',p2='#6E9BFF',p3='#8FE0C0',p4='#FF5A4A',p5='#8FE0C0')[SHOT]);um,ui,_=lmat('ui',0,1.25,0,.25);uo=uvplane(PW-.24,PH-.30,um,(0,-.180,.15));uo.parent=P;um.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=0;um.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0
     _b=um.node_tree.nodes['Principled BSDF'];um.node_tree.links.remove(_b.inputs['Base Color'].links[0]);_b.inputs['Base Color'].default_value=(.01,.01,.012,1)
     if SHOT=='p1':
         for k in range(46):a_=random.uniform(0,6.28);bpy.ops.mesh.primitive_ico_sphere_add(radius=random.uniform(.015,.05),subdivisions=1,location=(0,0,-9));o=bpy.context.object;o.data.materials.append(mat('dhool','#C9A878',.9));dust.append((o,a_,random.uniform(1.2,4.2),random.uniform(1.5,4.2)))
@@ -167,7 +167,7 @@ if SHOT in('p1','p2','p3','p4','p5'):   # bada phone
         if SHOT=='p1':cp=Vector((-1.3+.5*smo(u),-9.0+.9*smo(u),.75+.55*smo(u)));tg=Vector((.02,0,2.25))
         if SHOT=='p2':cp=Vector((-2.6+2.4*smo(u),-9.0+.8*smo(u),1.0+.6*smo(u)));tg=Vector((-.02,0,2.15));rz=-.20
         if SHOT=='p3':cp=Vector((-.5+.2*u,-8.3+.9*smo(u),1.7));tg=Vector((-.02,0,2.15))
-        if SHOT=='p4':cp=Vector((-.2,-8.2+.7*smo(u*2.4),1.6));tg=Vector((.0,0,2.2))
+        if SHOT=='p4':cp=Vector((-.12,-9.7+.6*smo(u*2.4),1.6));tg=Vector((.06,0,2.15))
         if SHOT=='p5':cp=Vector((.9-1.1*smo(u),-8.9+.9*smo(u),1.55));tg=Vector((-.02,0,2.15))
         P.rotation_euler=(0,ry,rz);n=Vector((.10*shk*math.sin(f*2.9),0,.16*shk*math.cos(f*3.7)));cta(cp+hh(f,.8)+n,tg+hh(f,.5,4)+n)
         INFO.clear() if f==A else None;INFO.pop(100,None);setimg(ui,f'sp/{SHOT}_ui_{f:04d}.webp');INFO[f]=dict(fl=[a*.8+b*.25 for a,b in zip(fl,hx(c)[:3])])
