@@ -918,7 +918,7 @@ if SET=='charj':   # shakha daakghar: chhutti ki arzi, mohar, charge ka saamaan,
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.025; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=6; S.cycles.sample_clamp_indirect=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False
 R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 import time
-SUB={'dojar':.5,'purana':.5,'teendas':.5,'had45':.66,'tijband':.5,'fonh':.5,'charj':.5}.get(SET,1)
+SUB={'dojar':.5,'purana':.5,'teendas':.25,'had45':.66,'tijband':.5,'fonh':.5,'charj':.5}.get(SET,1)
 for f in range(A,B,STEP):
     t=time.time(); S.frame_set(f); 
     if anim: anim(f*SUB if SUB!=1 else f)
