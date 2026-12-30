@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "मज़ाक नहीं है! पुलिस ने भी चेतावनी दी है।",
+    "ये सच है! पुलिस ने खुद चेतावनी दी है।"
+   ]
+  }
+ }
+}
