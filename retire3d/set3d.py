@@ -690,6 +690,34 @@ if SET=='raaz':
         p=f*2*math.pi/24; E_.rotation_euler=(0,.05*math.sin(p),.55*math.sin(p)); E_.location=(0,.3,2.78+.07*math.sin(p*1))
         for o,r_,a0,z0,sg in CH: an=a0+sg*p; o.location=(r_*math.cos(an),.3+r_*.7*math.sin(an),z0+.10*math.sin(2*p+a0))
         look(Vector((-.2+.4*math.sin(p*.5),-9.9,2.3)),Vector((0,0,2.1)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(q=Q3((0,0,2.78)))
+if SET=='kitabein':
+    flat('#24345E',.35); expo=.25; fl=mat('farshK','#1C2234',.14,bump=.03,coat=.6); wl=mat('dwK','#4A3A20',.9,bump=.12,scale=20,var=.14); go=mat('sona','#F2B437',.25,1,emit=.05); obj(mesh([(-30,-14,0),(30,-14,0),(30,4,0),(-30,4,0)],[(0,1,2,3)]),fl); box((0,4.0,5),(30,.1,12),wl)
+    random.seed(21); BK=[]; CLB=['#7A1F1A','#23456E','#8A6420','#2E5B3A','#5A2B63','#6B4A2C']
+    for i in range(13):
+        e=bpy.data.objects.new('bk',None); C.objects.link(e); w_,d_,h_=random.uniform(1.75,2.25),random.uniform(1.2,1.5),random.uniform(.28,.40); c=mat('jl%d'%(i%6),CLB[i%6],.6,bump=.15,scale=30)
+        for q,(pz,ph) in enumerate(((h_/2-.03,.06),(-h_/2+.03,.06))): a=box((0,0,pz),(w_,d_,ph),c,.015); a.parent=e
+        a=box((0,-d_/2+.03,0),(w_,.06,h_),c,.02); a.parent=e; a=box((.0,.03,0),(w_-.10,d_-.10,h_-.10),mat('pn','#E9DDBE',.9),0); a.parent=e
+        for q in(-1,1): a=box((q*w_*.33,-d_/2-.004,0),(.05,.012,h_*.96),go,0); a.parent=e
+        a=box((0,-d_/2-.004,0),(w_*.36,.012,h_*.5),mat('lbl','#F4E9CC',.7),0); a.parent=e; BK.append((e,h_,random.uniform(-.16,.16),random.uniform(-.22,.22),random.uniform(-1,1),random.uniform(.6,1.3)))
+    area((-3.0,-5.5,5.8),(0,0,2.2),2.2,360,'#FFE9CF'); area((3.6,-2.5,5.0),(0,.3,2.6),1.8,190,'#A9C4FF'); batti('pich',(0,2.2,3.4),(0,3.9,3.4),2.4,'#FF9A3C').energy=190
+    def anim(f):   # 0-11 dagmagata dher; 12+ phat kar bikharta
+        z=0; d=f-12
+        for i,(e,h_,dx,ro,sg,sp) in enumerate(BK):
+            zc=z+h_/2; z+=h_; sw=.020*i*math.sin(f*2*math.pi/12) if d<0 else 0
+            if d<=0: e.location=(dx+sw*3,.4,zc); e.rotation_euler=(0,sw*.4,ro)
+            else: s_=(1 if i%2 else -1); e.location=(dx+s_*(.10+.030*i)*d*sp,.4-.055*d*(.5+.5*abs(sg)),max(.2,zc+(.16+.012*i)*d-.017*d*d)); e.rotation_euler=(.10*d*sg,s_*.09*d*sp,ro+.05*d*sg)
+        look(Vector((-.3+.015*f,-9.9,2.4)),Vector((0,0,2.15)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(t=Q3((0,.4,z)))
+if SET=='cinema':
+    flat('#24345E',.30); expo=.25; fl=mat('farshK','#1C2234',.12,bump=.03,coat=.7); wl=mat('dwK','#101A3C',.9,bump=.12,scale=20,var=.14); go=mat('sona','#F2B437',.22,1,emit=.06); red=mat('makhmal','#8E1018',.8,bump=.25,scale=40,var=.12); obj(mesh([(-30,-14,0),(30,-14,0),(30,5,0),(-30,5,0)],[(0,1,2,3)]),fl); box((0,4.6,5),(30,.1,14),wl)
+    SX,SZ,CZ=4.46,2.51,3.10; box((0,.62,CZ),(SX+.26,.20,SZ+.26),go,.05); box((0,.52,CZ),(SX+.10,.10,SZ+.10),mat('kaala','#07080D',.3),.02); sm=mat('parda','#BFD8FF',.4,emit=1.6); box((0,.46,CZ),(SX,.02,SZ),sm,0)
+    for sx in(-1,1):
+        for q in range(7): cyl((sx*(2.62+.17*q),.95+.10*(q%2),3.1),.13,6.2,red,24)
+    box((0,.9,6.05),(9,.5,.7),red,.12); [torus((-3.2+q*.8,.62,5.70),.30,.035,go,(math.pi/2,0,0)) for q in range(9)]
+    lathe((0,.6,0),[(2.7,0),(2.7,.16),(2.5,.24),(2.5,.62),(2.62,.70),(2.62,.78),(.02,.78)],mat('manch','#2B1A12',.25,var=.1,coat=.5),96); torus((0,.6,.74),2.63,.035,go)
+    for q in range(17): an=math.pi*(1+q/16.0); bpy.ops.mesh.primitive_uv_sphere_add(radius=.055,segments=16,ring_count=8,location=(2.56*math.cos(an),.6+2.56*math.sin(an),.42)); bpy.context.object.data.materials.append(mat('bulb','#FFD98A',.4,emit=9))
+    batti('sc',(0,.1,3.0),(0,-5,.4),3.6,'#BFD8FF').energy=230; area((-3.4,-5.5,5.8),(0,0,2.4),2.2,300,'#FFE9CF'); area((3.8,-4.5,5.4),(0,.3,2.6),1.8,190,'#FFD0A0'); S1=batti('g1',(-2.4,-1.2,6.6),(-2.2,3.5,1.5),.5,'#FFB347'); S2=batti('g2',(2.4,-1.2,6.6),(2.2,3.5,1.5),.5,'#7FA8FF'); S1.energy=S2.energy=200
+    def anim(f):
+        look(Vector((-.6+.03*f,-9.9,2.5)),Vector((0,0,2.35)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(scr=[Q3((sx*SX/2,.44,CZ+sz*SZ/2)) for sz in(1,-1) for sx in(-1,1)])
 if SET=='mez':
     flat('#4A5A9A',.55); expo=.45
     box((0,0,-.02),(1.8,1.2,.04),wood('mez','#4E2C14','#92602F',4,.35,(1,14,1)),.004); ph=mat('phone','#0D0F16',.18,.5,coat=1); 

@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman asking a younger colleague a real, worried QUESTION. Curious and alarmed, eyebrows raised, voice clearly rising at the end like a genuine question that waits for an answer. Natural low voice, lively, conversational. Not a statement, not shouting, not an announcer.",
+   "texts": [
+    "जीडीएस भाई, इस महीने काम कम हुआ, तो क्या तेरी सैलरी कटेगी?",
+    "जीडीएस भाई! इस महीने काम कम हुआ... तो क्या तेरी सैलरी कटेगी?"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}

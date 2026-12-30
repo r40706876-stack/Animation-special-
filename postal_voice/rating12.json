@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, natural low voice, challenging and convincing a younger colleague like a friend. Lively, confident, playful dare, quick, one flow. Not shouting. Avoid announcer delivery.",
+   "texts": [
+    "जीडीएस से एमटीएस, पोस्टमैन बनना है? तो रटना छोड़ो! हम चित्रों से पढ़ाते हैं।",
+    "भरोसा नहीं? तो आज ही फ़्री डेमो देखो, कोर्स लेने पर मजबूर हो जाओगे!"
+   ],
+   "takes": 2,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
