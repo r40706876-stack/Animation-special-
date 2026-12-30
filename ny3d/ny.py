@@ -1,4 +1,5 @@
 import re,sys,math,random,json,os
+if len(sys.argv)>1 and sys.argv[1]=='safe':exec(open('safe.py').read());sys.exit()
 SHOT=sys.argv[1];_a=sys.argv[:];SRC=open('set3d.py').read()
 head=SRC[:SRC.index("INFO={}; anim=None")];tail=SRC[SRC.index("R=S.render; R.engine"):SRC.index("import time\nfor f in range")]
 exec(head)
