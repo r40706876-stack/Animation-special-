@@ -62,7 +62,7 @@ board('tu10',(1300,690),'#C4101A',[('तू',190,'#FFFFFF',150),('10 छुट�
 board('saath30',(1300,690),'#0E7A34',[('साथ वाला',190,'#FFFFFF',150),('30 छुट्टी',290,'#FFE08A',450)],'#FFE08A')
 board('nypur',(1500,506),'#C4101A',[('पुराना नियम',250,'#FFFFFF',165),('30 जून: छुट्टी ख़त्म',130,'#FFE08A',385)],'#FFE08A')
 board('nynaya',(1500,506),'#0E7A34',[('नया नियम',250,'#FFFFFF',165),('बची छुट्टी जुड़ेगी',140,'#FFE08A',385)],'#FFE08A')
-for i,(a,b,c) in enumerate((('1 जनवरी','2026','#B3151B'),('1 जुलाई','2026','#17457A'),('1 जनवरी','2027','#0E7A3C'))): board(f'cj{i}',(900,900),'#FFFBEF',[(a,190,c,150),(b,130,'#30232B',310),('+10',400,c,620)],c)
+for i,(a,b,c) in enumerate((('1 जनवरी','हर साल','#B3151B'),('1 जुलाई','हर साल','#17457A'),('1 जनवरी','अगले साल','#0E7A3C'))): board(f'cj{i}',(900,900),'#FFFBEF',[(a,190,c,150),(b,130,'#30232B',310),('+10',400,c,620)],c)
 board('n45',(1220,440),'#C4101A',[('हद: 45',300,'#FFFFFF',225)],'#FFE08A')
 board('zero',(1300,550),'#C4101A',[('पैसा: ₹0',290,'#FFFFFF',285)],'#FFE08A')
 board('haazri',(1700,260),'#B3151B',[('GDS हाज़िरी',190,'#FFFFFF',132)])
@@ -71,3 +71,18 @@ for n,x,c,b in(('p_sahi','✓','#17803F','#EAF6E6'),('p_gair','✕','#FFFFFF','#
     if x=='✓': d.line([(70,140),(120,195),(215,75)],fill=c,width=34,joint='curve')
     else: d.line([(75,70),(205,200)],fill=c,width=38); d.line([(205,70),(75,200)],fill=c,width=38)
     im.save(f'{O}/{n}.png')
+
+# charge wala hook: chhutti ki arzi (bina mohar / mohar ke saath) aur "teri 10 chhutti" patti
+def arzi(n,mohar):
+    im=Image.new('RGB',(1100,1450),'#FFFDF6'); d=ImageDraw.Draw(im); d.rectangle((0,0,1100,235),fill='#A3151B'); d.text((550,122),'छुट्टी की अर्ज़ी',font=f(150),fill='#FFF3D0',anchor='mm')
+    for y,a,b in((350,'कितने दिन:','5 दिन'),(530,'कारण:','घर पर शादी')): d.text((70,y),a,font=f(92,700),fill='#4A3B33',anchor='lm'); d.text((1030,y),b,font=f(108),fill='#17457A',anchor='rm'); d.line((70,y+82,1030,y+82),fill='#D8CDB8',width=5)
+    d.rounded_rectangle((45,680,1055,1395),34,outline='#C4101A',width=11,fill='#FFF1EC'); d.text((550,790),'चार्ज किसे दिया?',font=f(140),fill='#C4101A',anchor='mm')
+    for y in(1010,1190): d.line((120,y,980,y),fill='#9B8C80',width=8)
+    if mohar:
+        s=Image.new('RGBA',(1000,470),(0,0,0,0)); e=ImageDraw.Draw(s); e.rounded_rectangle((14,14,986,456),46,outline=(214,16,26,255),width=22,fill=(255,241,236,225)); e.text((500,140),'पहले चार्ज',font=f(190),fill=(214,16,26,255),anchor='mm'); e.text((500,335),'दे के जा!',font=f(190),fill=(214,16,26,255),anchor='mm'); s=s.rotate(7,expand=True,resample=Image.BICUBIC); im.paste(s,(550-s.size[0]//2,1115-s.size[1]//2),s)
+    im.save(f'{O}/{n}.png')
+arzi('arzi0',0); arzi('arzi1',1)
+im=Image.new('RGB',(1500,500),'#0E6B36'); d=ImageDraw.Draw(im); d.rounded_rectangle((12,12,1488,488),26,outline='#FFE9A8',width=9); d.text((750,135),'तेरी 10 छुट्टी',font=f(170),fill='#FFFFFF',anchor='mm'); im.save(f'{O}/das.png')
+im=Image.new('RGB',(600,300),'#2E5E3E'); d=ImageDraw.Draw(im); d.text((300,150),'नकद',font=f(190),fill='#FFE9A8',anchor='mm'); im.save(f'{O}/nakad.png')
+im=Image.new('RGB',(700,180),'#FBF3DC'); d=ImageDraw.Draw(im); d.text((350,92),'रजिस्टर',font=f(130),fill='#7A0F18',anchor='mm'); im.save(f'{O}/rejis.png')
+im=Image.new('RGB',(600,300),'#B3151B'); d=ImageDraw.Draw(im); d.text((300,150),'डाक',font=f(200),fill='#FFF3D0',anchor='mm'); im.save(f'{O}/dakth.png')
