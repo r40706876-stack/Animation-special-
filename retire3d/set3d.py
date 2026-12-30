@@ -599,7 +599,7 @@ if SET=='kainchi':
         z=40 if d<0 else 1.0+max(0,4.6*(1-(d/5.0)**2))+(.12*math.exp(-(d-5)*.6)*abs(math.sin((d-5)*1.1)) if d>5 else 0); D.location=(0,.3,z); gk=d>=5; c='#19E05A' if gk else '#FF1A10'
         for l,b_,e0 in((RL,240,150),(FL_,90,90)): l.color=hx(c)[:3]; l.energy=(e0+b_*(.5+.5*math.cos(f*.52))) if not gk else (e0+b_*math.exp(-(d-5)*.12))
         look(Vector((-.5+.018*f,-9.9,2.25)),Vector((0,0,2.05)),42,None); bpy.context.view_layer.update(); INFO[f]=dict(cash=Q3((0,-.1,1.7)),k=Q3((0,-.4,3.2)))
-if SET=='seedhi':
+if SET=='rangseedhi':
     flat('#24345E',.45); expo=.25; fl=mat('farshK','#1C2234',.14,bump=.03,coat=.6); wl=mat('dwK','#2C3C6E',.9,bump=.12,scale=20,var=.12); go=mat('sona','#F2B437',.28,1,emit=.10); obj(mesh([(-30,-14,0),(30,-14,0),(30,12,0),(-30,12,0)],[(0,1,2,3)]),fl); box((0,9.5,6),(40,.1,14),wl)
     CL=['#E5140C','#FFB000','#5FCB2A','#22B040','#0F9447','#04703A']; ST=[]; HH,DD,WW=.66,.86,4.3
     for i,c in enumerate(CL):
@@ -615,9 +615,9 @@ if SET=='seedhi':
             on=min(1,max(0,g-(i+1)+1/6*1)) if g>=i+1-.01 else 0; on=min(1,on*1.6)
             nxt=min(1,max(0,(g-(i+2))*1.6)) if i<2 or (i==2) else 0
             if i<2: on*=1-nxt*.85
-            b_.inputs['Emission Strength'].default_value=.10+1.15*on; l.energy=120*on
-        TA.rotation_euler=(0,0,f*.16); look(Vector((-.35+.012*f,-9.9,4.05)),Vector((0,1.2,2.25)),42,None); bpy.context.view_layer.update()
-        INFO[f]=dict(pair=[Q3((-1.30,i*DD+.42,HH*(i+1))) for i in range(6)],lab=[Q3((.72,i*DD-.08,HH*(i+.5))) for i in range(6)],zam=Q3((-1.30,-.75,0)),up=[Q3((-1.30,i*DD+.42,HH*(i+1)+1)) for i in range(6)])
+            b_.inputs['Emission Strength'].default_value=.06+.52*on; l.energy=70*on
+        TA.rotation_euler=(0,0,.35*math.sin(f*.3)); look(Vector((-.35+.012*f,-9.9,4.05)),Vector((0,1.2,2.25)),42,None); bpy.context.view_layer.update()
+        INFO[f]=dict(pair=[Q3((-1.30,i*DD+.42,HH*(i+1))) for i in range(6)],lab=[Q3((.22,i*DD-.08,HH*(i+.5))) for i in range(6)],zam=Q3((-1.30,-.75,0)),up=[Q3((-1.30,i*DD+.42,HH*(i+1)+1)) for i in range(6)])
 if SET=='ghadi':
     flat('#24345E',.45); expo=.25; fl=mat('farshK','#1C2234',.14,bump=.03,coat=.6); wl=mat('dwK','#23506A',.9,bump=.12,scale=20,var=.12); go=mat('sona','#F2B437',.30,1,emit=.10); wd=wood('lakdi','#4E2C14','#92602F',2.2,.35); obj(mesh([(-30,-14,0),(30,-14,0),(30,4,0),(-30,4,0)],[(0,1,2,3)]),fl); box((0,4,5),(30,.1,12),wl)
     X90=(math.pi/2,0,0); cyl((0,.35,3.05),1.45,.34,go,96,X90,.05); cyl((0,.20,3.05),1.30,.10,mat('mukh','#FFF8E6',.4),96,X90,.01); ir=mat('kaala','#1B1D26',.4)
