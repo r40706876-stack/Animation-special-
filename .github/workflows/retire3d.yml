@@ -1,5 +1,5 @@
 name: Retire reel 3D set
-on: {push: {branches: [reel/gds-retire-3d], paths: ['retire3d/kaam.json']}}
+on: {push: {branches: [reel/gds-retire-3d, reel/gds-chhutti-3d], paths: ['retire3d/kaam.json']}}
 permissions: {contents: write}
 jobs:
   soochi:
