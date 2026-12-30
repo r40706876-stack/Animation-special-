@@ -1,0 +1,34 @@
+{
+ "out_branch": "postal-voice-naya-saal-bade",
+ "model": "gemini-3.8-flash-tts",
+ "voices": {
+  "amma": "Gacrux",
+  "chacha": "Algenib"
+ },
+ "styles": {
+  "amma": "Elderly Hindi village grandmother, about 75, clear voice. Shocked and close to tears, she has just found her money gone. Urgent, one breath, no long pauses. Natural, never theatrical.",
+  "chacha": "Hindi village uncle, about 65, deep heavy voice. Shaken and heartbroken, he has just found his savings gone. One breath, no long pauses. Natural, not a cartoon."
+ },
+ "lines": [
+  [
+   "amma",
+   "",
+   "मेरी पेंशन का सारा पैसा चला गया!"
+  ],
+  [
+   "amma",
+   "",
+   "हाय! मेरी सारी पेंशन चली गई!"
+  ],
+  [
+   "chacha",
+   "",
+   "बेटी की शादी के पैसे थे, सब साफ़!"
+  ],
+  [
+   "chacha",
+   "",
+   "बेटी की शादी के लिए जोड़े थे, सब चला गया!"
+  ]
+ ]
+}

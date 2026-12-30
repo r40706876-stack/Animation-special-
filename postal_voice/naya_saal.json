@@ -1,0 +1,39 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "मेरी पूरी तनख्वाह चली गई!",
+    "फ़ोटो होगी ना भैया? खोल लूँ?",
+    "पर भैया, ये तो मेरे दोस्त ने भेजा है!",
+    "ये वीडियो अभी, घर वाले ग्रुप में भेजता हूँ!"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "गलती बस एक! हैप्पी न्यू ईयर वाली फ़ाइल खोल दी।",
+    "इकतीस की रात मैसेज आएगा, हैप्पी न्यू ईयर! और साथ में, एक फ़ाइल।",
+    "रुक! नाम के आख़िर में देख, ए पी के। ये फ़ोटो नहीं, ऐप है!",
+    "इंस्टॉल की, तो ओटीपी ठग के पास, और खाता साफ़!",
+    "दोस्त का फ़ोन भी, ठग के कब्ज़े में हो सकता है! बधाई देखने के लिए, कुछ इंस्टॉल नहीं करना पड़ता।",
+    "गलती से खोल दी? तुरंत इंटरनेट बंद करो, दूसरे फ़ोन से बैंक को बताओ, और उन्नीस सौ तीस पर कॉल करो।",
+    "बारह बजने से पहले भेजना! किसी अपने का पैसा बच जाएगा।"
+   ]
+  }
+ }
+}
