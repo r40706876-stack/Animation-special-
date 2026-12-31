@@ -1,0 +1,39 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "भैया! डीए पाँच परसेंट बढ़ गया? मतलब, हर महीने छह सौ ज़्यादा?",
+    "तो पक्का कब होगा?"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "रुक! ये खबर आधी सच है, और आधी अफ़वाह।",
+    "सच ये है: ग्यारह महीने के सरकारी आँकड़ों से, डीए तिरसठ से अड़सठ बन रहा है।",
+    "पर मंज़ूर नहीं हुआ! आदेश अभी आया ही नहीं।",
+    "उनतीस जनवरी को आखिरी आँकड़ा, फिर सरकार की मंज़ूरी, फिर डाक विभाग का आदेश।",
+    "पिछली बार आदेश अप्रैल के आखिर में आया, पर लागू एक जनवरी से हुआ।",
+    "अड़सठ हुआ, तो बारह हज़ार की टीआरसीए पर छह सौ, और दस हज़ार पर पाँच सौ महीना।",
+    "जिस ग्रुप में अफ़वाह चल रही है, ये वीडियो वहीं भेज दो।",
+    "अपनी टीआरसीए कमेंट करो। कितने बढ़ेंगे, हम बता देंगे।",
+    "एमटीएस की तैयारी, चित्रों से, पोस्टल एज पर। आदेश आते ही बताएँगे, फॉलो कर लो!"
+   ]
+  }
+ }
+}
