@@ -86,3 +86,8 @@ im=Image.new('RGB',(1500,500),'#0E6B36'); d=ImageDraw.Draw(im); d.rounded_rectan
 im=Image.new('RGB',(600,300),'#2E5E3E'); d=ImageDraw.Draw(im); d.text((300,150),'नकद',font=f(190),fill='#FFE9A8',anchor='mm'); im.save(f'{O}/nakad.png')
 im=Image.new('RGB',(700,180),'#FBF3DC'); d=ImageDraw.Draw(im); d.text((350,92),'रजिस्टर',font=f(130),fill='#7A0F18',anchor='mm'); im.save(f'{O}/rejis.png')
 im=Image.new('RGB',(600,300),'#B3151B'); d=ImageDraw.Draw(im); d.text((300,150),'डाक',font=f(200),fill='#FFF3D0',anchor='mm'); im.save(f'{O}/dakth.png')
+
+# BPM haaziri reel
+board('pintu',(400,400),'#FFFFFF',[('तू',300,'#17457A',205)])
+board('btIN',(1000,608),'#0E8F3C',[('IN',470,'#FFFFFF',325)]); board('btOUT',(1000,608),'#0E8F3C',[('OUT',400,'#FFFFFF',325)]); board('btOUTr',(1000,608),'#D8101A',[('OUT',400,'#FFFFFF',325)]); board('btOUTs',(1000,608),'#4A5568',[('OUT',400,'#E8ECF2',325)])
+board('hzpoori',(1950,590),'#0E7A34',[('हाज़िरी पूरी',330,'#FFFFFF',300)],'#FFE08A'); board('hzadh',(1950,590),'#C4101A',[('हाज़िरी अधूरी',330,'#FFFFFF',300)],'#FFE08A')

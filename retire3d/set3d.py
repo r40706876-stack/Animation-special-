@@ -915,10 +915,99 @@ if SET=='charj':   # shakha daakghar: chhutti ki arzi, mohar, charge ka saamaan,
             else: e.location=p+Vector((.10*v*math.sin(i*2.3),-.16*v,.16*v-.085*v*v)); e.rotation_euler=(math.pi/2+v*.55,v*.35,v*.2)
         kam(f,87,-1.15,1.0,9.55,9.15,3.1,2.45,2.42,k*.6); bpy.context.view_layer.update(); M_=TK.matrix_world; N_=HB.matrix_world
         INFO[f]=dict(arzi=[Q3(M_@Vector((sx*AW/2,-.05,sz*AH/2))) for sz in(1,-1) for sx in(-1,1)],das=[Q3(N_@Vector((sx*1.77,-.02,BZ-8.2+sz*.59))) for sz in(1,-1) for sx in(-1,1)])
+def kamra():   # shakha daakghar ka kamra (charj wala)
+    flat('#CFE2F2',.40);  go=mat('sona','#F0A91E',.20,1,emit=.05); rn=random.Random(9)
+    w=mat('dw1','#F3E2BA',.9,bump=.2,scale=26,var=.08); r=mat('dw2','#9A2420',.6,bump=.12,scale=26,var=.1,coat=.2); wd=wood('lakdi','#5B3418','#94602F',2.2,.32); wd2=wood('lakdi2','#6F4422','#A87440',2.2,.34,(12,1,1)); iron=mat('loha','#2A2624',.4,.8)
+    for i in range(-6,7):
+        for j in range(-4,8): box((i*1.0,j*1.0,-.03),(.985,.985,.06),mat('farshC','#D9C7A2',.22,var=.12,coat=.5) if (i+j)%2 else mat('farshD','#9A3B30',.22,var=.12,coat=.5),.004)
+    for x0,x1,z0,z1 in((-7,-3.45,0,8.4),(-1.75,7,0,8.4),(-3.45,-1.75,5.35,8.4)): box(((x0+x1)/2,3.95,(z0+z1)/2),(x1-x0,.16,z1-z0),w,0)
+    for x0,x1 in((-7,-3.45),(-1.75,7)): box(((x0+x1)/2,3.85,.95),(x1-x0,.06,1.9),r,0); box(((x0+x1)/2,3.82,1.93),(x1-x0,.10,.09),wd)
+    for x in(-3.45,-1.75): box((x,3.85,2.7),(.16,.30,5.4),wd,.02)
+    box((-2.6,3.85,5.38),(1.9,.30,.16),wd,.02); d_=box((-3.62,3.30,2.65),(.09,1.6,5.2),wd2,.02,(0,0,.32))
+    # bahar: dhoop, ped, laal dabba
+    box((-2.6,9,-.02),(9,10,.02),mat('zameen','#D8B98A',.9,var=.15),0); o=box((-2.6,14,5),(16,.1,14),mat('aasman','#BFE0F7',.9,emit=.9),0); leaves((-3.6,8.6,4.6),1.7,5200,mat('patta0','#4E8F36',.55,var=.25,scale=6),.13); leaves((-1.2,9.6,4.2),1.6,4200,mat('patta1','#6BAA45',.55,var=.25,scale=6),.13); dabba(-2.55,5.6,2.0)
+    # chitthi ke khaane
+    cs=['#FFF4DC','#F6D9A0','#E98B72','#F2C36B','#BFD6F2','#F7EFD9','#D8564A','#9CC7A5']; X,Z=1.55,4.05; box((X,3.72,Z),(3.5,.36,3.5),mat('andhera2','#3A1F0E',.9),.01)
+    for a in range(9): box((X-1.75+a*.4375,3.48,Z),(.05,.40,3.5),wd,.004)
+    for b in range(7): box((X,3.48,Z-1.75+b*.583),(3.55,.42,.05),wd,.004)
+    for a in range(8):
+        for b in range(6):
+            for q in range(rn.randint(2,6)): c=rn.choice(cs); box((X-1.66+a*.4375+q*.064,3.42,Z-1.50+b*.583+rn.uniform(-.02,.02)),(.022,.2,.38+rn.uniform(-.07,.05)),mat('ch'+c,c,.8),0,(0,rn.uniform(-.16,.12),0))
+    # counter
+    box((0,.35,.60),(6.2,1.35,1.16),wd2,.02); box((0,.30,1.20),(6.4,1.55,.11),wd,.03)
+    for k in range(6): box((-2.55+k*1.02,-.345,.58),(.86,.04,.86),wd,.03)
+    return go,wd,wd2,iron
+if SET=='hzr':   # golu counter ke peeche, bada phone: "daakghar aao!"
+    go,wd,wd2,iron=kamra(); expo=-.06; BZ=5.28
+    HB=bpy.data.objects.new('hb',None); C.objects.link(HB); HB.location=(0,-.10,8.2)
+    for q in(box((0,.05,BZ-8.2),(4.05,.12,1.0),wd,.03),pic((0,-.022,BZ-8.2),3.86,.82,'naam',emit=.12),tube((-1.6,.05,BZ-7.7),(-1.6,.05,.6),.016,iron),tube((1.6,.05,BZ-7.7),(1.6,.05,.6),.016,iron)): q.parent=HB
+    P=bpy.data.objects.new('ph',None); C.objects.link(P); PW,PH=2.20,3.42; ch=mat('dhatu','#E3B04A',.18,1,coat=1)
+    for q in(box((0,0,PH/2),(PW,.26,PH),ch,.12),box((0,-.12,PH/2),(PW-.09,.05,PH-.09),mat('kaala','#050609',.12,coat=1),.02),box((PW/2+.02,0,2.4),(.05,.11,.45),ch,.015)): q.parent=P
+    sm=mat('parda','#FF1A10',.4,emit=1); q=box((0,-.150,PH/2),(PW-.20,.012,PH-.24),sm,0); q.parent=P; sb=sm.node_tree.nodes['Principled BSDF']
+    SCR=[Vector((sx*(PW-.20)/2,-.158,PH/2+sz*(PH-.24)/2)) for sz in(1,-1) for sx in(-1,1)]
+    # counter ka saamaan: mohar, chitthiyan, tarazu
+    laq=mat('laakh','#8E1118',.16,coat=1); lathe((-2.05,-.25,1.255),[(.001,0),(.13,0),(.13,.08),(.05,.14),(.05,.34),(.11,.46),(.09,.58),(.001,.62)],laq,32); [box((-.45+.02*k,-.20-.015*k,1.27+.028*k),(.62,.40,.024),mat('chi%d'%(k%3),['#FFF4DC','#F2C36B','#BFD6F2'][k%3],.8),.003,(0,0,.12*math.sin(k*2.2))) for k in range(8)]
+    l=bpy.data.lights.new('s','SUN'); l.energy=4.2; l.angle=.02; l.color=hx('#FFD79A')[:3]; o=bpy.data.objects.new('s',l); C.objects.link(o); o.rotation_euler=(Vector((.86,.62,-.62))).to_track_quat('-Z','Y').to_euler()
+    for q in range(5): g_=box((-6.2,-6.6+q*1.75,6.6),(.12,.16,5.2),wd); g_.visible_camera=False
+    for z in(4.6,6.2,7.8): g_=box((-6.2,-3,z),(.12,9,.14),wd); g_.visible_camera=False
+    for e_ in(area((-2.6,-6.2,5.8),(0,0,2.6),2.6,300,'#FFF0D8'),area((3.6,-4.4,4.8),(.4,.2,2.2),2.0,170,'#DCE9FF'),area((1.5,1.9,6.6),(1.5,3.6,4.2),1.8,90,'#FFC988')): e_.visible_camera=False
+    L1=batti('aage',(1.0,-.8,2.9),(-.6,-4,1.2),1.6,'#FF1A10')
+    def anim(f):   # 0-110 chauda drishya (laal), 120-215 phone ke paas (neela)
+        lal=f<120; c='#FF140A' if lal else '#2F7BFF'; k=.5+.5*math.cos(f*.55); sb.inputs['Base Color'].default_value=hx(c); sb.inputs['Emission Color'].default_value=hx(c); sb.inputs['Emission Strength'].default_value=2.2; L1.color=hx(c)[:3]; L1.energy=(60+110*k) if lal else 90
+        HB.rotation_euler=(.010*math.sin(f*.13),.012*math.sin(f*.10+1),0); P.location=(1.06,-.10,1.262); P.rotation_euler=(0,(.03*math.exp(-(f%16)*.35)*math.sin((f%16)*2.2)) if lal else 0,-.12+.02*math.sin(f*.07))
+        if lal: kam(f,110,-.95,.75,9.5,9.0,3.0,2.5,2.42)
+        else: u=min(1,(f-120)/95); u=u*(1.6-.6*u); look(Vector((1.5-1.5*u,-(7.9-.35*u),2.9-.2*u)),Vector((.50,.1,2.62)),42,.55)
+        bpy.context.view_layer.update(); INFO[f]=dict(scr=[Q3(P.matrix_world@v) for v in SCR],kt=[Q3((-3.2,1.075,1.255)),Q3((3.2,1.075,1.255))],ph=[Q3(P.matrix_world@Vector((sx*PW/2,-.13,z))) for z in(PH,0) for sx in(-1,1)])
+if SET=='ghera':   # daakghar ke chaaron taraf ghera, jagah ki pin bahar nikal jaati
+    wd,go=studio('#1F4F63'); expo=.20; sm_=mat('sangm','#E9DFCF',.25,var=.10,scale=6,coat=.4); T0=1.42
+    lathe((0,.4,0),[(2.06,0),(2.06,.12),(1.86,.20),(1.86,1.10),(2.04,1.18),(2.04,T0-.06),(.02,T0-.06)],sm_,96); torus((0,.4,1.26),2.05,.035,go); lathe((0,.4,0),[(1.98,T0-.07),(1.98,T0),(.02,T0)],mat('zam','#6FA244',.9,bump=.5,scale=30,var=.25),96)
+    n_=2600; V=[];F=[]
+    for q in range(n_):
+        an=random.uniform(0,6.283); r_=1.94*math.sqrt(random.random()); x,y=r_*math.cos(an),.4+r_*math.sin(an)
+        if abs(x)<.95 and -.15<y<1.35 or abs(x)<.16 and y<0: continue
+        k=len(V); hh=random.uniform(.03,.075); V+=[(x-.008,y,T0),(x+.008,y,T0),(x+random.uniform(-.02,.02),y,T0+hh)]; F.append((k,k+1,k+2))
+    obj(mesh(V,F),mat('ghaas','#7FB548',.7,var=.3)); box((0,-.80,T0+.006),(.34,1.5,.012),mat('raah','#D8B98A',.9,var=.2),0)
+    w=mat('chuna','#F6E6BE',.85,bump=.15,scale=22,var=.08); red=mat('geru','#A32A20',.8,var=.1); wh=mat('safed','#F8F3E6',.7); bl=mat('darw','#1F6C74',.45,coat=.4); B0=.62
+    box((0,B0,T0+.55),(1.62,.95,1.10),w,.015); box((0,B0,T0+.11),(1.66,.99,.22),red,.01); box((0,B0-.08,T0+1.13),(1.84,1.25,.10),wh,.02); box((0,B0-.52,T0+.06),(1.66,.34,.12),wh,.01)
+    for x in(-.76,-.30,.30,.76): cyl((x,B0-.62,T0+.60),.036,1.0,wh,20)
+    box((0,B0-.70,T0+1.32),(1.70,.07,.40),mat('patti','#7A1015',.5),.02); pic((0,B0-.74,T0+1.32),1.62,.345,'naam',rough=.35,emit=.10)
+    box((0,B0-.485,T0+.44),(.36,.03,.72),bl,.01); [(box((x,B0-.485,T0+.56),(.34,.03,.36),bl,.01),box((x,B0-.505,T0+.56),(.25,.02,.27),mat('kaanch','#20333B',.08,coat=1),.003)) for x in(-.53,.53)]
+    dabba(1.02,-.10,.42) if 0 else None; o0=len(C.objects); dabba(0,0,.44); D_=bpy.data.objects.new('dd',None); C.objects.link(D_); [setattr(q,'parent',D_) for q in list(C.objects)[o0:-1]]; D_.location=(-.98,-.18,T0)
+    for k,(x,y,R_) in enumerate(((-1.40,1.10,.42),(1.42,1.20,.46),(-1.62,.25,.26),(-1.05,1.75,.38),(1.02,1.85,.40))): tube((x,y,T0),(x,y,T0+R_*1.5),.04,mat('chhaal2','#5B4028',.9)); leaves((x,y,T0+R_*2.1),R_,2200,mat('patta%d'%(k%2),['#3E8A2F','#66AB3F'][k%2],.55,var=.25,scale=6),.055,.9)
+    rg=mat('ghera','#27B8FF',.35,emit=3); torus((0,.4,T0+.04),1.52,.036,rg); gb=rg.node_tree.nodes['Principled BSDF']
+    dw=bpy.data.materials.new('deewar'); dw.use_nodes=True; dp=dw.node_tree.nodes['Principled BSDF']; dp.inputs['Alpha'].default_value=.13; dp.inputs['Emission Strength'].default_value=.9; q=obj(mesh([(1.52*math.cos(2*math.pi*k/96),.4+1.52*math.sin(2*math.pi*k/96),T0+z) for z in(.04,.85) for k in range(96)],[(k,(k+1)%96,96+(k+1)%96,96+k) for k in range(96)]),dw,smooth=True); q.visible_shadow=False
+    PN=bpy.data.objects.new('pin',None); C.objects.link(PN); pm=mat('pinm','#1767D2',.18,coat=1,emit=.25); pb=pm.node_tree.nodes['Principled BSDF']; pr_=[(.001,0)]+[(.52*math.sin(a)*(1 if a<1.9 else 1)*(1-.0*a),1.02-.52*math.cos(a)) for a in[1.75+.09*k for k in range(16)]]
+    pr_=[(.001,0),(.06,.05),(.20,.32),(.38,.62),(.49,.84),(.52,1.02),(.49,1.20),(.40,1.36),(.25,1.48),(.10,1.535),(.001,1.545)]
+    for q in(lathe((0,0,0),pr_,pm,64),cyl((0,-.40,1.02),.36,.24,mat('dudh','#FFFFFF',.4,emit=.35),48,(math.pi/2,0,0),.03),pic((0,-.53,1.02),.50,.50,'pintu',emit=.35)): q.parent=PN
+    SH=cyl((0,0,T0+.012),.16,.008,mat('nishan','#FF2A18',.5,emit=1.5),32); area((-3.2,-5.4,5.8),(0,0,2),2.6,340,'#FFE6C4'); area((3.4,-3.8,4.8),(0,.3,1.8),2.0,190,'#CFE0FF'); area((0,2.6,6.2),(0,3.3,3),2.4,110,'#FFD79A'); RL=batti('laal',(1.6,-2.2,4.4),(1.0,.2,1.6),1.0,'#FF2A18')
+    def anim(f):   # 0-52 pin daakghar par; 58-68 phisal kar bahar; 118 tak
+        v=min(1,max(0,(f-58)/9.0)); v=v*v*(3-2*v); a=Vector((0,.05,T0+1.62)); b=Vector((1.56,-.66,T0+.05)); up=.55*math.sin(math.pi*v); h=.07*math.sin(f*.33)*(1-v); d=f-67; bo=.22*abs(math.sin(d*.62))*math.exp(-d*.25) if d>0 else 0
+        PN.location=a+(b-a)*v+Vector((0,0,up+h+bo)); PN.rotation_euler=(0,.35*math.sin(math.pi*v)+(.05*math.sin(d*.9)*math.exp(-d*.12) if d>0 else 0),.10*math.sin(f*.12)); e=min(1,max(0,(f-63)/4)); m_=lambda p,q:tuple(x+(y-x)*e for x,y in zip(hx(p),hx(q)))
+        for n in(gb,dp): n.inputs['Base Color'].default_value=m_('#27B8FF','#FF1E12'); n.inputs['Emission Color'].default_value=m_('#27B8FF','#FF1E12')
+        gb.inputs['Emission Strength'].default_value=2.6+1.4*math.sin(f*(.3+.35*e)); pb.inputs['Base Color'].default_value=m_('#1767D2','#D8101A'); pb.inputs['Emission Color'].default_value=m_('#1767D2','#D8101A'); RL.energy=e*(70+50*math.sin(f*.65)); SH.location=(1.56,-.66,T0+.012 if f>=66 else -40)
+        kam(f,118,-1.1,1.0,10.3,9.7,4.5,3.7,2.35); bpy.context.view_layer.update(); INFO[f]=dict(pin=Q3(PN.location+Vector((0,-.5,1.02))),po=Q3((0,B0-.74,T0+1.32)))
+if SET=='dobtn':   # IN aur OUT ke bade button
+    wd,go=studio('#4A2F66'); expo=.20; pl=mat('panel','#1B2433',.35,.3,coat=.6); BT=[]
+    for sx in(-1,1):
+        X=sx*1.17; box((X,.35,.45),(2.0,1.3,.90),wd,.05); box((X,.35,.93),(2.08,1.38,.08),go,.02); box((X,.30,2.18),(2.10,.34,2.40),pl,.12); torus((X,.10,2.18),.92,.05,go,(math.pi/2,0,0)); e=bpy.data.objects.new('b',None); C.objects.link(e); e.location=(X,.10,2.18)
+        m=mat('btn%d'%sx,'#0E8F3C',.22,coat=1,emit=.5); q=lathe((0,0,0),[(.86,0),(.86,.30),(.80,.40),(.66,.44),(.001,.44)],m,72,(math.pi/2,0,0)); q.parent=e; ps=[]
+        cu=bpy.data.curves.new('tx','FONT'); cu.body='IN' if sx<0 else 'OUT'; cu.size=.78 if sx<0 else .60; cu.extrude=.05; cu.bevel_depth=.014; cu.offset=.018; cu.align_x='CENTER'; cu.align_y='CENTER'; q=bpy.data.objects.new('tx',cu); C.objects.link(q); q.location=(0,-.47,0); q.rotation_euler=(math.pi/2,0,0); cu.materials.append(mat('safedA','#FFFFFF',.3,coat=1,emit=.5)); q.parent=e
+        BT.append((e,m.node_tree.nodes['Principled BSDF'],ps,batti('lb%d'%sx,(X,-1.5,2.4),(X,-6,.6),1.2,'#35FF7A')))
+    SN=bpy.data.objects.new('sn',None); C.objects.link(SN); SN.location=(0,.9,4.55); [setattr(q,'parent',SN) for q in(box((0,0,0),(4.1,.16,1.36),go,.05),)]
+    q=pic((0,-.09,0),3.9,1.18,'hzpoori',emit=.10); q.parent=SN; q=pic((0,.09,0),3.9,1.18,'hzadh',emit=.10); q.rotation_euler=(-math.pi/2,0,0); q.parent=SN; [tube((q*2.0,.9,4.6),(q*2.0,.9,7.8),.025,go) for q in(-1,1)]; tube((-2.05,.9,4.55),(2.05,.9,4.55),.03,go)
+    area((-3.2,-5.4,5.8),(0,0,2),2.6,340,'#FFE6C4'); area((3.4,-3.8,4.6),(0,.3,1.8),2.0,190,'#CFE0FF'); area((0,2.6,6.4),(0,3.3,3),2.4,110,'#C9A4FF')
+    def anim(f):   # 3 IN daba, 22 OUT daba (poori), 45 OUT bahar laal, 50-57 patti palti (adhoori)
+        for i,(e,p,ps,l) in enumerate(BT):
+            if i==0: d=min(1,max(0,(f-1)/2)); c='#0E8F3C' if f>=2.4 else '#4A5568'; on=f>=2.4
+            else:
+                d=min(1,max(0,(f-20)/2)) if f<45 else 1-min(1,(f-45)/2.2)+ (.25*math.exp(-(f-47)*.4)*math.sin((f-47)*1.6) if f>47 else 0); on=22<=f<45; c='#0E8F3C' if on else '#4A5568' if f<22 else '#D8101A'
+            e.location.y=.10+.24*d; p.inputs['Base Color'].default_value=hx(c); p.inputs['Emission Color'].default_value=hx(c); laal=c=='#D8101A'; p.inputs['Emission Strength'].default_value=.55 if on else (.7+.5*math.sin(f*.9) if laal else .05); l.color=hx('#35FF7A' if on else '#FF2A18')[:3]; l.energy=60 if on else (90+60*math.sin(f*.9) if laal else 0)
+        w=min(1,max(0,(f-50)/6.0)); SN.rotation_euler=(math.pi*(1-(1-w)**2)+(.10*math.exp(-(f-56)*.25)*math.sin((f-56)*1.1) if f>56 else 0),0,0); k=.08*math.exp(-(f-45)*.45)*math.sin((f-45)*2) if f>=45 else 0
+        kam(f,78,.95,-.8,10.3,9.5,3.2,2.5,2.42,k); bpy.context.view_layer.update(); INFO[f]=dict(o=Q3((1.17,-.35,2.18)),i=Q3((-1.17,-.35,2.18)))
 R=S.render; R.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=.025; S.cycles.use_denoising=True; S.cycles.denoiser='OPENIMAGEDENOISE'; S.cycles.max_bounces=6; S.cycles.diffuse_bounces=3; S.cycles.glossy_bounces=3; S.cycles.transmission_bounces=6; S.cycles.sample_clamp_indirect=6; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False
 R.resolution_x,R.resolution_y=1080,1920; R.resolution_percentage=SC; R.use_persistent_data=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=expo; R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 import time
-SUB={'dojar':.5,'purana':.5,'teendas':.25,'had45':.66,'tijband':.5,'fonh':.5,'charj':.5}.get(SET,1)
+SUB={'dojar':.5,'purana':.5,'teendas':.25,'had45':.66,'tijband':.5,'fonh':.5,'charj':.5,'ghera':.5,'dobtn':.5}.get(SET,1)
 for f in range(A,B,STEP):
     t=time.time(); S.frame_set(f); 
     if anim: anim(f*SUB if SUB!=1 else f)
