@@ -106,7 +106,7 @@ if SHOT=='F':
     mez('#2A130A','#643820');cf=mat('cif',rough=.7,img='cif.png',bump=.06,scale=80);af=mat('aof',rough=.7,img='aof.png',bump=.06,scale=80);A_=paper(1.4,1.98,af);X=paper(1.4,1.98,cf);Y=paper(1.4,1.98,af);P=pen();k=kalendar(-.85,2.0,.2,.8);q=simple(s=.72);q.location=(.55,1.85,.03);q.rotation_euler=(0,0,-.12)
     area((-3,2.5,3.6),(0,0,0),2.2,420,'#FFE3BE');area((3,-2.5,4),(0,0,0),2.4,170,'#CFE0FF');t0=wd(5,7)-2;t1=wd(5,8)+1;t2=wd(5,9)+1;d1=sparks(60,(-.74,-.1,.05),3,(.6,2),'#FFE0A0',.005,-2,8);d2=sparks(60,(.74,-.1,.05),4,(.6,2),'#FFE0A0',.005,-2,8)
     def land(o,x,t,f,r):
-        o.hide_render=f<t-8;u=cl((f-t+8)/8);h=(1-u)**2;k=max(0,f-t);w=.10*math.exp(-k/7)*math.cos(k*.6)
+        o.hide_render=f<t-8;u=cl((f-t+8)/8);h=(1-u)**2;k=max(0,f-t);w=.10*math.exp(-k/5)*abs(math.cos(k*.45))
         o.location=(x,-.1-1.2*h,.012+3.0*h);o.rotation_euler=(-.9*h,.25*h,r+.5*h);bend(o,lambda a,b:(a,b,(w+.5*h)*(a*a*.9+b*b*.35)+.012*max(0,a+b-1.2)**2))
     def anim(f):
         u=cl((f-t0)/12);e=ei(u);A_.location=(0+3.5*e,-.1+1.2*e,.012+2.4*e);A_.rotation_euler=(.2*e,1.3*e,.03+.8*e);s=1.32;A_.scale=(s,)*3;bend(A_,lambda a,b:(a,b,.9*e*a*a+.014*max(0,a+b-1.2)**2));A_.hide_render=u>=1
