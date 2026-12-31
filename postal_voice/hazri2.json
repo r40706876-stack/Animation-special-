@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, worried, quick, natural and clear. Avoid a cartoon squeak.",
+   "texts": [
+    "तो भैया, अब मैं क्या करूँ?",
+    "जिस बीपीएम के साथ यही होता है, उसे अभी भेज रहा हूँ!"
+   ],
+   "takes": 4,
+   "good": [
+    0.99,
+    0.99
+   ]
+  }
+ }
+}
