@@ -1,0 +1,19 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "इनमें से कौन सी बात, आपने पहली बार सुनी? कमेंट करो!",
+    "पार्ट दो जल्दी आएगा, फॉलो कर लो!"
+   ]
+  }
+ }
+}
