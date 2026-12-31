@@ -22,7 +22,7 @@ if SHOT=='s3':
     chn=mat('zanjeer','#8b8f96',.3,1);disp=empty((.25,1.7,2.72))
     def pn():
         box((0,.06,0),(1.72,.10,1.36),mat('dibba','#15171C',.7),.03);pic((0,.005,.50),1.60,.267,'dah',rough=.4);[tube((sx*.7,.06,.68),(sx*.7,.06,1.1),.010,chn) for sx in(-1,1)]
-    e=grp(pn,(.42,1.7,2.66));n63=pic((.42,1.695,2.56),1.10,.685,'d63',emit=.42);n68=pic((.42,1.694,2.56),1.10,.685,'d68',emit=.42);an=grp(lambda:(box((0,.02,0),(1.42,.03,.215),wood('lakdib','#3A2414','#6E4A28'),.006),pic((0,.002,0),1.38,.19,'anu')),(.42,1.63,2.09))
+    e=grp(pn,(.42,1.7,2.66));n63=pic((.42,1.695,2.56),1.10,.685,'d63',emit=.65);n68=pic((.42,1.694,2.56),1.10,.685,'d68',emit=.60);an=grp(lambda:(box((0,.02,0),(1.42,.03,.215),wood('lakdib','#3A2414','#6E4A28'),.006),pic((0,.002,0),1.38,.19,'anu')),(.42,1.63,2.09))
     V=[148.6,148.5,149.1,149.9,150.8,151.9,153.2,154.4,155.5,156.7,157.5];X=[-.12+k*.138 for k in range(12)];ST=[stack(X[k],1.60,1.055,int(round((v-147.2)/.62))+5,.056,.025,k) for k,v in enumerate(V)];t0,t1=W(2,.90),W(2,2.5)
     gl=mat('kaanchn','#DDF2FF',.03,trans=1);tb=lathe((X[11],1.60,1.055),[(.062,0),(.062,.62),(.057,.62),(.057,.012),(.0005,.012)],gl,40);T3=[]
     for n,k,w in(('jan',.35,W(2,1.0)),('nov',9.35,W(2,2.6)),('dis',11.35,W(2,2.9))):
@@ -33,7 +33,7 @@ if SHOT=='s3':
             for q,o in enumerate(s):t=t0+k*4.2+q*.55;z=max(0,1-(f-t)/6)**1.0;zz=o.get('z0');zz=zz if zz is not None else o.location.z;o['z0']=zz;o.hide_render=f<t;o.location.z=zz+.8*(z**1.6)
         for e2,w in T3:s=max(.001,bk((f-w)/8));e2.scale=(s,)*3
         u=cl((f-tf+5)/10);n63.rotation_euler=(math.pi/2+math.pi/2*cl(u*2),0,0);n68.rotation_euler=(math.pi/2-math.pi/2*(1-cl(u*2-1)),0,0);n63.hide_render=u>.5;n68.hide_render=u<=.5;s=max(.001,bk((f-tf-7)/9));an.scale=(s,)*3
-        v=ez((f-t0+6)/22);z=ez((f-tf+16)/18);p=lerp((-.10,-3.5,1.62),(.30,-3.1,1.70),v);p=lerp(p,(.34,-3.1,1.85),z);t=lerp((-.05,1.2,1.62),(.32,1.6,1.72),v);t=lerp(t,(.36,1.6,1.92),z);look(Vector(p)+hh(f),Vector(t),34,None)
+        v=ez((f-t0+6)/22);z=ez((f-tf+16)/18);p=lerp((-.10,-3.5,1.62),(.22,-3.2,1.70),v);p=lerp(p,(.25,-3.2,1.85),z);t=lerp((-.05,1.2,1.62),(.24,1.6,1.72),v);t=lerp(t,(.27,1.6,1.92),z);look(Vector(p)+hh(f),Vector(t),34,None)
 if SHOT=='s4':
     andar([("    for k in range(9): box((.35+","    for k in range(0): box((.35+")]);kird('B',.10,2.22,1.62,.46);br=mat('peetal','#C99A3E',.25,1,bump=.04,scale=60);wd=wood('trewood','#3E2210','#7A4A24',3,.3,(1,8,1));tx,ty,tz=.10,1.55,1.055
     box((tx,ty,tz+.010),(.86,.40,.02),wd,.004);[box((tx,ty+s*.20,tz+.05),(.88,.022,.10),wd,.005) for s in(-1,1)];[box((tx+s*.43,ty,tz+.05),(.022,.40,.10),wd,.005) for s in(-1,1)];box((tx,ty-.216,tz+.055),(.60,.010,.135),br,.004);pic((tx,ty-.2225,tz+.055),.575,.1265,'tray',rough=.3)
@@ -81,7 +81,7 @@ if SHOT=='s5':
 if SHOT=='s6':
     andar([("pic((-1.55,2.955,1.86),.52,.70,'cal',rough=.7)","pass"),("X,Z=.55,2.12; box(","X,Z=30,2.12; box(")]);kird('B',.10,.55,1.50);nl=mat('keel','#C9CCD0',.25,1);cy=2.88
     def cal3(n):box((0,.02,-.01),(.98,.03,1.28),mat('gattac','#8a7350',.9),.006);pic((0,.002,0),.95,1.254,n,rough=.6);[tube((-.42+q*.105,-.004,.60),(-.42+q*.105,-.004,.68),.008,nl) for q in range(9)];box((0,.0,.655),(.95,.02,.02),mat('laalrod','#8E1118',.4),.004);[tube((s*.35,.0,.67),(0,.0,.90),.005,nl) for s in(-1,1)];cyl((0,0,.90),.018,.05,nl,16,(math.pi/2,0,0))
-    c1=grp(lambda:cal3('c1'),(-.62,cy,2.42));c2=grp(lambda:cal3('c2'),(.78,cy,2.42));t1,t2=W(6,.60),W(6,2.45);ar=mat('teer','#E3A516',.35,coat=.6);AR=[]
+    c1=grp(lambda:cal3('c1'),(-.62,cy,2.42));c2=grp(lambda:cal3('c2'),(.78,cy,2.42));t1,t2=W(6,.28),W(6,2.45);ar=mat('teer','#E3A516',.35,coat=.6);AR=[]
     for k in range(20):
         a=k/19;x=lambda u:-.55+1.26*u;z=lambda u:3.16+.32*math.sin(math.pi*u);u0,u1=a*.92,(a+1/19)*.92;AR.append((tube((x(u0),cy-.06,z(u0)),(x(u1),cy-.06,z(u1)),.020,ar),a))
     tip=lathe((.72,cy-.06,3.17),[(.07,0),(.0005,.15)],ar,24,(0,math.pi*.82,0));area((.1,-1.2,3.0),(.1,2.9,2.3),1.6,48,'#FFE6C0')
@@ -97,7 +97,9 @@ if SHOT=='s7':
         x=sx*.375;pl=grp(lambda:(box((0,.03,-.03),(.05,.03,.26),wood('lakdib','#3A2414','#6E4A28'),.004),box((0,.012,.13),(.58,.018,.24),wood('lakdib','#3A2414','#6E4A28'),.006),pic((0,.001,.13),.565,.2157,img)),(x*1.1,-4.36,T0+.115),(-.06,0,0));g=[]
         for k in range(n):g.append(stack(x-.235+(k%3)*.10+(0 if k<3 else .0)+(.04 if k>2 else 0)+.13*0,-4.60-(.10 if k>2 else 0),T0,15,.042,.0115,k+n))
         t=txt(s,.125,.045,paint('harap','#0F8F45'),'baloo.ttf',800,.005);t.location=(x+.10*0,-4.86,T0+.012);t.rotation_euler=(math.pi/2-.18,0,0);P.append((pl,g,t,w,W(7,1.0) if sx<0 else W(7,3.65)))
+    DT=grp(lambda:setattr(txt('68%',.27,.09,gd,bev=.007),'location',(0,0,0)),(0,-4.72,T0));tq=W(7,1.0)
     def anim(f):
+        z,k=drop(f,-3,.9,6);v=1-ez((f-tq+3)/7);DT.location=(0,-4.72,T0+.004+z);DT.scale=(max(.001,v),)*3;DT.rotation_euler=(0,0,.10+3.0*(1-v));[setattr(o,'hide_render',v<=.01) for o in DT.children]
         for pl,g,t,w,wp in P:
             s=max(.001,bk((f-wp)/8));pl.scale=(s,)*3
             for k,st in enumerate(g):
@@ -117,7 +119,7 @@ if SHOT in('s8','s9'):
     for q in range(5):box((-.30+.004*q,-4.66,T0+.004+q*.006),(.22,.14,.005),mat('lif%d'%(q%3),['#E9D6A6','#F2E8D2','#D9B98A'][q%3],.85,bump=.2,scale=60),.001,(0,0,.2+.05*math.sin(q*3)))
     tube((-.36,-4.79,T0+.012),(-.24,-4.86,T0+.012),.006,mat('kalam','#16306F',.2,coat=1))
     if SHOT=='s8':kird('B',.42,-2.9,1.62);cut=[W(8,1.60),W(8,2.05)]
-    else:kird('G',-.52,-2.5,1.58);kird('B',.56,-2.45,1.66);cut=[W(9,.95)+q*4 for q in range(5)]+[W(9,1.40)+3,W(9,1.95)]
+    else:kird('G',-.52,-2.5,1.58);kird('B',.56,-2.45,1.66);cut=[W(9,.15)+q*6 for q in range(5)]+[W(9,1.30),W(9,1.95)]
     def anim(f):
         q=sum(f>=c for c in cut);q=min(q,n-1)
         for i,o in enumerate(SC_):o.hide_render=i!=q
@@ -126,7 +128,7 @@ if SHOT in('s8','s9'):
         else:p=lerp((-.03,-5.72,1.15),(.03,-5.54,1.12),u);t=(.02,-4.7,1.085)
         look(Vector(p)+hh(f,.35),Vector(t),44,5.6);cam.dof.focus_distance=(Vector((px,py,1.0))-Vector(p)).length
 if SHOT=='s10':
-    flat('#BFD6EA',.5);expo=.30;w=mat('deew','#A9C7C4',.9,bump=.25,scale=20,var=.07);wd=wood('lakdi','#5B3418','#94602F',2.2,.38);fl=wood('farshl','#6A4426','#A3743F',2.0,.3,(1,8,1));tk=mat('takhta','#EFE7D2',.6);iron=mat('loha','#2A2624',.4,.8)
+    flat('#BFD6EA',.5);expo=.45;w=mat('deew','#A9C7C4',.9,bump=.25,scale=20,var=.07);wd=wood('lakdi','#5B3418','#94602F',2.2,.38);fl=wood('farshl','#6A4426','#A3743F',2.0,.3,(1,8,1));tk=mat('takhta','#EFE7D2',.6);iron=mat('loha','#2A2624',.4,.8)
     for i in range(40):box((-3.2+i*.16,0,-.02),(.1585,7,.04),fl,.003)
     for a in((0,2.05,1.6,6.4,.1,3.2),(2.55,0,1.6,.1,7,3.2)):box(a[:3],a[3:],w,0)
     for y0,y1,z0,z1 in((-3.5,-.5,0,3.2),(1.4,2.1,0,3.2),(-.5,1.4,0,1.0),(-.5,1.4,2.5,3.2)):box((-2.25,(y0+y1)/2,(z0+z1)/2),(.1,y1-y0,z1-z0),w,0)
