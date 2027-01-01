@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-assistant-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "पोस्ट ऑफिस में खाता है? तो सुनो, वहाँ ये चार चीज़ें बदल गई हैं!",
+    "पहली। गाँव के डाकघर में, पहले सिर्फ़ वहीं का खाता चलता था। अब किसी भी डाकघर का खाता चलेगा।",
+    "दूसरी। पहले पर्ची भरनी पड़ती थी। अब अंगूठा लगाओ, और बीस हज़ार तक निकालो।",
+    "पचास हज़ार तक, वो भी बिना पर्ची!",
+    "तीसरी। पहले नॉमिनी जोड़ने डाकघर जाना पड़ता था। अब इंटरनेट बैंकिंग से, घर बैठे जोड़ो।",
+    "चौथी। RD पूरी हुए तीन साल हो गए, और पैसा नहीं निकाला, तो खाता फ्रीज। अब ये काम साल में दो बार होता है।",
+    "डरो मत! पासबुक, आधार, पैन लेकर डाकघर जाओ, पैसा मिल जाएगा।",
+    "घर में सबको भेज दो, और पार्ट तीन के लिए, फॉलो कर लो!"
+   ]
+  },
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "चार? जल्दी बताओ भैया!",
+    "और जमा करना हो तो?",
+    "अरे! पापा की पुरानी RD तो वहीं पड़ी है!",
+    "भैया, और क्या क्या बदला है?"
+   ]
+  }
+ }
+}
