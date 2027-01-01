@@ -145,3 +145,19 @@ if SHOT=='s10':
     kird('G',-.80,.55,1.50);kird('B',.86,.55,1.60);box((.05,1.975,2.62),(.78,.04,.78),wd,.012);pic((.05,1.952,2.62),.70,.70,'logo',rough=.4)
     def anim(f):
         simg(im,f'cls/{1+(f//2)%90:03d}.jpg');u=ez(f/110);p=lerp((.0,-3.0,1.62),(.03,-2.65,1.58),u);look(Vector(p)+hh(f,.7),Vector((.03,1.3,1.44)),28.5,None)
+if SHOT=='h1':
+    TW,TP=json.load(open('hook.json'))
+    andar();wd=wood('lakdib','#3A2414','#6E4A28');gd=gold();HK=[]
+    def pt(n):box((0,.02,.47),(.665,.03,.925),wd,.010);pic((0,.002,.47),.635,.889,n,rough=.5)
+    a=grp(lambda:pt('hk1'),(-.348,1.66,1.056),(0,0,.04));b=grp(lambda:pt('hk2'),(.348,1.66,1.056),(0,0,-.04))
+    for sx in(-1,1):HK.append([stack(sx*.352+(k-1.5)*.118,1.44+.03*(k%2),1.055,11,.053,.0125,k+5*sx) for k in range(4)])
+    ex=stack(.352+.06,1.30,1.055,9,.053,.0125,40);pl=txt('+₹600',.118,.045,paint('harap','#0F8F45'),'baloo.ttf',800,.006);pl.rotation_euler=(math.pi/2-.12,0,-.04)
+    tg=grp(lambda:(box((0,.01,0),(.50,.02,.222),mat('laaltag','#7A0E12',.5),.008),pic((0,-.002,0),.485,.2156,'pakka',rough=.35)),(.36,1.60,1.30));tw=TW;tp=TP;area((0,-1.4,2.9),(0,1.6,1.4),1.6,34,'#FFE9C8');d=puff(.35,1.3,4,26,'#D9B98A',.25)
+    def anim(f):
+        for k,st in enumerate(HK[0]+HK[1]):
+            for q,o in enumerate(st):t=-40;zz=o.get('z0');zz=zz if zz is not None else o.location.z;o['z0']=zz;u=max(0,1-(f-t)/6);o.hide_render=f<t;o.location.z=zz+.7*u**1.6
+        for q,o in enumerate(ex):t=tw-3+q*.8;zz=o.get('z0');zz=zz if zz is not None else o.location.z;o['z0']=zz;u=max(0,1-(f-t)/6);o.hide_render=f<t;o.location.z=zz+.8*u**1.6
+        z,k=drop(f,tw,.8,6);pl.location=(.33,1.16,1.060+z);pl.hide_render=f<tw;d((f-tw-6)/30)
+        u=cl((f-tp)/5);tg.scale=(max(.001,2.4-1.4*u*u),)*3;tg.location=(.37,1.60-.45*(1-u),1.275);tg.rotation_euler=(0,.16,0);[setattr(o,'hide_render',f<tp) for o in tg.children_recursive]
+        r=random.Random(f);sh=.012*(math.exp(-max(0,f-tp-5)/4)*(f>=tp+5)+math.exp(-max(0,f-tw-6)/4)*(f>=tw+6));u=eo(f/80);za,ka=drop(f,-5,.5,7);zb,kb=drop(f,-2,.6,7);a.location.z=1.056+za;b.location.z=1.056+zb;a.rotation_euler=(0,.03*ka*math.sin(f*1.1),.04);b.rotation_euler=(0,.03*kb*math.sin(f*1.1),-.04)
+        look(Vector((.02,-.98+.16*u,1.55))+hh(f,.5)+Vector((r.uniform(-1,1),0,r.uniform(-1,1)))*sh,Vector((.0,1.5,1.50)),31.5,5.6);cam.dof.focus_distance=2.35

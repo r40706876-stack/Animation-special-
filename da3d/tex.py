@@ -52,3 +52,7 @@ for k in range(8):   # 0..5 likhna, 6 bheja, 7 jawab
     if k>=7:
         RB(d,(110,400,690,640),26,'#E7F6EA');d.ellipse((132,424,212,504),fill='#A3151B');d.text((172,466),'P',font=f(50),fill='#FFFFFF',anchor='mm');d.text((232,464),'postal_edge',font=f(42),fill='#444444',anchor='lm');d.text((140,535),'DA 68% हुआ तो',font=f(46),fill='#444444',anchor='lm');d.text((140,596),'+₹600 महीना',font=f(74),fill='#17803F',anchor='lm')
     RB(d,(24,1355,596,1455),50,'#EFEFEF');n_=min(len(typ),[0,4,8,11,14,len(typ)][k]) if k<6 else 0;s_=typ[:n_];d.text((56,1405),s_ or 'अपनी TRCA लिखो…',font=f(52 if s_ else 46),fill='#111111' if s_ else '#9a9a9a',anchor='lm');RB(d,(612,1355,700,1455),44,'#2F6FAE');d.polygon([(640,1380),(682,1405),(640,1430)],fill='#FFFFFF');im.save(f'{O}/s9_{k}.png')
+def patti(n,c,top,num):
+    im=Image.new('RGB',(1000,1400),'#FFF6DC');d=ImageDraw.Draw(im);d.rectangle((0,0,1000,360),fill=c);d.text((500,195),top,font=f(185),fill='#FFFFFF',anchor='mm');d.text((500,520),'DA',font=f(210),fill='#3d1a06',anchor='mm');d.text((500,790),num,font=f(318),fill=c,anchor='mm');d.text((500,1040),'हर महीने',font=f(165),fill='#3d1a06',anchor='mm');im.save(f'{O}/{n}.png')
+patti('hk1','#A30F15','अभी 63%','₹7,560');patti('hk2','#0E6B32','68% हुआ तो','₹8,160')
+T('pakka',(900,400),'#C4161C',[('पक्का?',270,'#FFFFFF',205)],'#FFE1DC',16)
