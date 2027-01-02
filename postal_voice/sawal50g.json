@@ -1,0 +1,26 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery. Keep the same voice, same energy and same steady conversational speed in every line, like one continuous conversation.",
+   "takes": 2,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "और कल, तेरे भी जा सकते हैं!",
+    "इसलिए रोज़ सुबह सात बजे, चाय के साथ, एक मिनट, एक सवाल! ये सवाल पेपर में आया, तो दो नंबर पक्के! आज, पहला सवाल।",
+    "रुक! हाथ मत लगा। टिकट बेचना तेरा काम है, चिपकाना नहीं।",
+    "जिसकी चिट्ठी, उसी का हाथ!",
+    "तो जिसे अम्मा भेजे, वो चिपका दे। पोता हो, या पड़ोसी। बस, तू नहीं!",
+    "केरल के पेपर में, यही पूछा था! जवाब था, पूर्णतः निषिद्ध। यानी, सख़्त मना!",
+    "क्या तेरे साथी को ये पता है? ये नई बात, अपने जीडीएस साथी को भी बता दे!",
+    "और फॉलो कर ले, कल सुबह सात बजे, दूसरा सवाल!",
+    "पूरा सिलेबस, ऐसे ही चित्रों से सीखना है? तो हमारा वीडियो कोर्स है। पहले फ्री डेमो देख, समझ आए, तभी लेना।"
+   ]
+  }
+ }
+}
