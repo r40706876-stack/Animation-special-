@@ -1,0 +1,36 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "यही, कि डाकघर का कर्मचारी, ग्राहक की चिट्ठी पर टिकट चिपका सकता है? मैंने लिखा, हाँ!",
+    "पर भैया, अम्मा को तो ठीक से दिखता नहीं!",
+    "मतलब, टिकट मैं दूँगा, और चिपकाएँगी अम्मा!",
+    "इतनी छोटी सी बात में, दो नंबर कट गए!"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "अरे! पेपर में पूछा क्या था?",
+    "यहीं गलती हुई। तेरा काम है, टिकट बेचना। उसे चिपकाना, चिट्ठी भेजने वाले का काम है।",
+    "तो अम्मा अपने पोते से चिपकवा लें। भेजने वाला चिपकाए, या उसका भेजा आदमी, दोनों सही हैं। बस तू नहीं।",
+    "बिल्कुल सही! केरल के पेपर में यही पूछा था। जवाब था, पूर्णतः निषिद्ध। यानी, सख़्त मना।"
+   ]
+  }
+ }
+}
