@@ -10,7 +10,7 @@ jobs:
         with: {sparse-checkout: postal_voice}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper "av<16"
       - env: {BR: "${{ inputs.branches }}"}
         run: |
           mkdir -p /tmp/w /tmp/o
