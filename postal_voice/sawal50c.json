@@ -1,0 +1,32 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "यानी, एक हो गया! बचे, उनचास!"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "पर अब नहीं कटेंगे! एक मिनट में, तेरा एक सवाल पक्का हो गया।",
+    "ऐसे ही, रोज़ बस एक सवाल। पचास दिन, पचास सवाल! तेरे रोज़ के काम से, और असली पेपरों में आए हुए।",
+    "अब बीच में मत छोड़ना! फॉलो कर ले, ताकि कल वाला छूटे ना। और अपने साथ वाले जीडीएस को भी भेज दे, दोनों साथ में करो।"
+   ]
+  }
+ }
+}
