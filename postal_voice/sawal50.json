@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "अम्मा की चिट्ठी पर, टिकट मैंने चिपका दिया। और पेपर में, मेरे दो नंबर कट गए!",
+    "तो टिकट चिपकाएगा कौन?",
+    "अरे! ये तो मेरे साथ रोज़ होता है!"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "क्योंकि जो काम तू रोज़ करता है, पेपर उसी में फँसाता है।",
+    "इसलिए हम शुरू कर रहे हैं, पचास दिन, पचास सवाल! तेरे रोज़ के काम से, और असली पेपरों में आए हुए।",
+    "भेजने वाला, या उसका भेजा हुआ आदमी। डाकघर का कर्मचारी चिपकाए, तो सख़्त मना है।",
+    "केरल के पेपर में, यही पूछा था।",
+    "लेटर बॉक्स में दो सौ का नोट मिला, तो क्या करेगा? ग्राहक छुट्टा माँगे, तो देना तेरी ड्यूटी है?",
+    "रोज़ एक सवाल, चित्रों से, बिल्कुल ज़ीरो से। फॉलो कर लो, और अपने साथ वाले जीडीएस को भी भेज दो।",
+    "और पूरा सिलेबस ऐसे ही सीखना है, तो पोस्टल एज पर, पहले फ्री डेमो देखो।"
+   ]
+  }
+ }
+}
