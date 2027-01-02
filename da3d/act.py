@@ -29,7 +29,9 @@ def cl(x,a=0,b=1):return max(a,min(b,x))
 def ez(x):x=cl(x);return x*x*(3-2*x)
 # (shot,who): [(t_line-local film time, pose, expr)]
 S=lambda i:L[i]['s']
-A={('s1','G'):[(0,'rest',dict(smile=.3,brow_up=.3)),(S(1)+.25,'ptl',dict(turn=-.5,gaze=(-.8,.5),smile=.1,brow_up=.6)),(S(1)+1.5,'wow',dict(smile=-.1,brow_up=1.1)),(S(1)+2.9,'shrug',dict(smile=-.4,brow_sad=.7,turn=.3,gaze=(.6,.5)))],
+A={('s9','G'):[(0,'wow',dict(smile=-.4,brow_sad=.7,brow_up=.3)),(S(10)+1.6,'shrug',dict(smile=-.5,brow_sad=.9)),(S(11)+.1,'chin',dict(turn=.4,gaze=(.5,-.6),smile=-.1,brow_sad=.4)),(S(11)+4.9,'wow',dict(smile=1,brow_up=1.1,gaze=(.5,-.6),turn=.3))],
+ ('s9','B'):[(0,'rest',dict(turn=-.5,gaze=(-.8,.1),smile=.1,brow_sad=.3)),(S(11)+.0,'ptl',dict(turn=-.4,gaze=(-.7,-.6),smile=.1)),(S(11)+2.0,'stop',dict(smile=-.1,brow_sad=.2)),(S(11)+3.4,'up',dict(turn=.3,gaze=(.4,-.7),smile=.4)),(S(11)+4.9,'tell',dict(smile=.9,brow_up=.6))],
+ ('s1','G'):[(0,'rest',dict(smile=.3,brow_up=.3)),(S(1)+.25,'ptl',dict(turn=-.5,gaze=(-.8,.5),smile=.1,brow_up=.6)),(S(1)+1.5,'wow',dict(smile=-.1,brow_up=1.1)),(S(1)+2.9,'shrug',dict(smile=-.4,brow_sad=.7,turn=.3,gaze=(.6,.5)))],
  ('s2','B'):[(0,'tell',dict(smile=.5)),(S(2)+1.1,'pt',dict(smile=.5,turn=.6,gaze=(.8,-.4))),(S(2)+2.0,'up',dict(smile=.9,turn=.6,gaze=(.7,-.9),brow_up=.8))],
  ('s3','G'):[(0,'chin',dict(smile=.2,gaze=(-.5,.6),turn=-.3)),(S(3)+1.95,'upl',dict(smile=.4,turn=-.5,gaze=(-.8,.4),brow_up=.5)),(S(3)+3.7,'up',dict(smile=.9,turn=.5,gaze=(.8,.4),brow_up=.9)),(S(3)+5.0,'wow',dict(smile=1,gaze=(0,.6),brow_up=1.3))],
  ('s4','G'):[(0,'tell',dict(smile=.3,turn=.5,gaze=(.8,0))),(S(4)+1.55,'ptl',dict(smile=.3,turn=.3,gaze=(.6,0),brow_up=.6)),(S(5)+.05,'wow',dict(smile=1,brow_up=1.2,gaze=(0,.5)))],

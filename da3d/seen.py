@@ -118,3 +118,22 @@ if SHOT=='s8':
     kird('G',-.80,.55,1.50);kird('B',.86,.55,1.60);box((.05,1.975,2.62),(.78,.04,.78),wd,.012);pic((.05,1.952,2.62),.70,.70,'logo',rough=.4)
     def anim(f):
         simg(im,f'cls/{1+(f//2)%90:03d}.jpg');u=ez(f/110);p=lerp((.0,-3.0,1.62),(.03,-2.65,1.58),u);look(Vector(p)+hh(f,.7),Vector((.03,1.3,1.44)),28.5,None)
+
+if SHOT=='s9':   # gaadi aayi: laane ka paisa band, baantne ka hak bacha
+    bahar(150,-38);kird('G',-.62,-5.1,1.36);kird('B',.56,-5.0,1.46);YV=-1.75
+    def van():
+        r=mat('gaadil','#B3151B',.25,.1,coat=.8);k=mat('kaalag','#16161A',.5);gl=mat('sheesha','#22384A',.06,.2,coat=1);cr=mat('chamak','#C9CCD0',.2,1)
+        box((.42,0,.98),(1.75,1.02,1.12),r,.08);box((-.82,0,.78),(.80,1.0,.72),r,.10);box((-.70,0,1.22),(.62,.94,.52),r,.12);box((-.985,0,1.25),(.10,.80,.36),gl,.03,(0,-.22,0));box((-.74,-.475,1.25),(.38,.02,.32),gl,.02);pic((.42,-.513,1.02),1.50,.63,'dakgadi',rough=.35);box((.02,0,.40),(2.5,.96,.10),k,.02);cyl((-1.235,-.32,.72),.075,.04,mat('batti','#FFF3C8',.2,emit=1.5),24,(0,math.pi/2,0));cyl((-1.235,.32,.72),.075,.04,mat('batti','#FFF3C8',.2,emit=1.5),24,(0,math.pi/2,0));box((-1.24,0,.47),(.06,.98,.12),cr,.02)
+    V=grp(van);W_=[]
+    for x in(-.78,.86):
+        for y in(-.50,.50):W_.append(grp(lambda:(cyl((0,0,0),.30,.20,mat('tyrev','#15130F',.85,bump=.3,scale=60),40,(math.pi/2,0,0),.03),cyl((0,-.09,0),.16,.05,mat('chamak','#C9CCD0',.2,1),24,(math.pi/2,0,0)),[box((.10*math.cos(a),-.118,.10*math.sin(a)),(.09,.012,.028),mat('kaalag','#16161A',.5),.003,(0,-a,0)) for a in(0,1.257,2.513,3.77,5.03)]),(x,y,.30)))
+    for w in W_:w.parent=V
+    pl=lambda n:grp(lambda:(box((0,.03,0),(1.02,.03,.35),wood('lakdib','#3A2414','#6E4A28'),.008),pic((0,.012,0),.99,.3267,n,rough=.4)))
+    A_=grp(lambda:board3('lana',1.02,.571,post=2.02));B_=grp(lambda:board3('baant',1.02,.571,post=2.02));pb,ph=pl('band'),pl('hak');t0=W(10,.50);ta,tb=W(11,.16),W(11,3.52);tc,td=W(11,2.92),W(11,4.90);p1,p2=puff(-.80,-3.9,3,46),puff(.80,-3.9,4,46);dv=puff(.2,-2.4,8,60,R=.9)
+    def anim(f):
+        u=(f-t0+10)/34;e=1-(1-cl(u))**3;x=7.2-7.0*e;V.location=(x,YV,0);V.rotation_euler=(0,.022*math.exp(-max(0,f-t0-22)/8)*math.sin((f-t0-22)*.6)*(f>=t0+22),0);[w.rotation_euler.__setitem__(1,(x-7.2)/.30) for w in W_];dv((f-t0-18)/30);sh=0
+        for e_,x0,t,r0 in((A_,-.80,ta,.04),(B_,.80,tb,-.04)):
+            z,k=drop(f,t-6,3.2,6);e_.location=(x0,-3.9,z);e_.rotation_euler=(.08*k*math.sin((f-t)*1.1),.04*k*math.sin((f-t)*.9),r0);hide(e_,f<t-6);sh+=.02*math.exp(-max(0,f-t)/4)*(f>=t)
+        if f>=tc:A_.rotation_euler=(0,0,.04);A_.rotation_euler[1]=.10*(1-math.exp(-(f-tc)/6)*math.cos((f-tc)*.5))
+        for e_,x0,t,q in((pb,-.80,tc,1),(ph,.80,td,0)):v=cl((f-t)/5);s=max(.001,(2.2-1.2*v*v) if q else bk((f-t)/8));e_.location=(x0,-3.97,1.78);e_.scale=(s,)*3;e_.rotation_euler=(0,(.14 if q else .05*math.exp(-max(0,f-t)/7)*math.sin((f-t)*.7)),.04 if q else -.04);hide(e_,f<t);sh+=.018*math.exp(-max(0,f-t-5)/4)*(f>=t+5)*q
+        p1((f-ta)/30);p2((f-tb)/30);r=random.Random(f);v=ez((f-ta+20)/30);p=lerp((.05,-9.0,1.35),(.10,-8.75,1.48),v);look(Vector(p)+hh(f)+Vector((r.uniform(-1,1),0,r.uniform(-1,1)))*sh,Vector(lerp((.0,-4.4,1.30),(.0,-4.4,1.50),v)),33,None)
