@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "GDS भाई! काम बराबर, फिर भी उसे तेईस सौ चालीस ज़्यादा, और तुझे ज़ीरो?",
+    "और मैं एबीपीएम होकर, बीपीएम का काम करूँ तो?"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.9,
+    0.9
+   ],
+   "texts": [
+    "तू काउंटर भी देखता है, डाक बाँटता भी है, और लाता भी है?",
+    "तो इस एक्स्ट्रा काम का अलग पैसा है। नाम, कंबाइंड ड्यूटी अलाउंस।",
+    "डाक बाँटी, या डाक लाए, तो पैंतालीस रुपये रोज़। दोनों किए, तो नब्बे रोज़! महीने में तेईस सौ चालीस तक।",
+    "पचहत्तर रोज़! महीने में उन्नीस सौ पचास तक।",
+    "जो साथी अकेला पूरा बीओ चला रहा है, ये वीडियो उसे अभी भेज दो।",
+    "बीओ में अकेला बीपीएम है, तो मिलेगा। एबीपीएम भी है, तो तभी, जब वो छुट्टी पर हो, या पद खाली हो।",
+    "तुझे मिलता है? कमेंट में हाँ या ना लिख।",
+    "ऐसे ही हर नियम, चित्रों से सीखो, पोस्टल एज पर। फॉलो कर लो!"
+   ]
+  }
+ }
+}
