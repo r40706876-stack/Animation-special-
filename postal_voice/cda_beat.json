@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.8-flash-tts",
+ "voice": "hi-in-concierge-10",
+ "sets": {
+  "golu": {
+   "voice": "hi-in-assistant-10",
+   "style": "A youthful Hindi boy character in a short animation. Light higher register, curious, lively and natural. Sound like you're asking a real question. Quick, playful, clear. Avoid a cartoon squeak.",
+   "takes": 3,
+   "good": [
+    0.97
+   ],
+   "texts": [
+    "भैया! बीट मैकेनाइज़ेशन में मेरी सीडीए बंद हो गई!"
+   ]
+  },
+  "bhaiya": {
+   "voice": "hi-in-concierge-10",
+   "style": "Warm adult male Hindi postman, speaking to a curious youngster. Natural conversation, slightly brisk, clear with small pauses. Avoid announcer delivery.",
+   "takes": 3,
+   "good": [
+    0.97
+   ],
+   "texts": [
+    "डाक अब गाड़ी वाला लाए, तो लाने का पैसा बंद। पर गाँव में तू बाँट रहा है, तो पैंतालीस रोज़ का हक बनता है।"
+   ]
+  }
+ }
+}
