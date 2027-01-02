@@ -1,0 +1,41 @@
+name: CDA reel 3D
+on: {push: {branches: [reel/cda-2027-3d], paths: ['da3d/kaam.json']}}
+permissions: {contents: write}
+jobs:
+  soochi:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.a.outputs.m }}", b: "${{ steps.a.outputs.b }}", q: "${{ steps.a.outputs.q }}", st: "${{ steps.a.outputs.st }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: da3d/kaam.json, sparse-checkout-cone-mode: false}
+      - id: a
+        run: python3 -c "import json;d=json.load(open('da3d/kaam.json'));print('m='+json.dumps(d['kaam']));print('b='+d['branch']);print('q=%d %d'%(d['sc'],d['spp']));print('st=%d'%d['st'])" >> $GITHUB_OUTPUT
+  chitra:
+    needs: soochi
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {k: "${{ fromJson(needs.soochi.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: da3d}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq libraqm0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q pillow "numpy<2" "opencv-python-headless<4.11" ; pip install -q bpy==4.2.0 || pip install -q bpy==4.2.0 --extra-index-url https://download.blender.org/pypi/
+      - run: |
+          cd da3d; set -- ${{ matrix.k }} ; Q="${{ needs.soochi.outputs.q }}"; ST="${{ needs.soochi.outputs.st }}"; set -o pipefail
+          python -u da.py $1 ../out $Q $2 $3 $ST 2>&1 | grep -vE "^(Fra|Saved| ?Time| *$)" | tail -70 || true; ls ../out | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s-${{ strategy.job-index }}", path: out, retention-days: 3}
+  jodo:
+    needs: [soochi, chitra]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: o, merge-multiple: true}
+      - run: |
+          cd o && ls | wc -l && git init -q && git checkout -q -b x && git add . && git -c user.name=bot -c user.email=bot@x commit -qm "3d"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "x:${{ needs.soochi.outputs.b }}"
